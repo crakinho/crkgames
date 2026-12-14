@@ -90,7 +90,7 @@ body{min-height:clamp(380px,62vw,100vh)}</style>
 <body>
 <main>
 <h1 class="sr">CRK Games · Bairro Arcade</h1>
-<noscript><div style="position:relative;z-index:9;max-width:420px;margin:40px auto;padding:24px;background:#292047;border:4px solid #fff0c4"><p>O mapa precisa de JavaScript. Escolha um jogo:</p><ul><li><a href="rua-sem-fim/" style="color:#ffdb84">Rua Sem Fim</a></li><li><a href="dimas-lava-tudo/" style="color:#ffdb84">Dimas Lava Tudo</a></li><li><a href="perfect-90/" style="color:#ffdb84">Perfect 90</a></li></ul></div></noscript>
+<noscript><div style="position:relative;z-index:9;max-width:420px;margin:40px auto;padding:24px;background:#292047;border:4px solid #fff0c4"><p>O mapa precisa de JavaScript. Escolha um jogo:</p><ul><li><a href="perfect-90/" style="color:#ffdb84">Perfect 90</a></li><li><a href="dimas-lava-tudo/" style="color:#ffdb84">Dimas Lava Tudo</a></li><li><a href="rua-sem-fim/" style="color:#ffdb84">Rua Sem Fim</a></li></ul></div></noscript>
 <canvas id="map" aria-hidden="true"></canvas>
 <div id="targets" aria-label="Destinos"></div>
 <nav>
@@ -117,12 +117,12 @@ body{min-height:clamp(380px,62vw,100vh)}</style>
 // arte = arquivo transparente de 160 x 112. A base é um losango de 160 x 80.
 // link = caminho relativo ou URL do jogo. Deixe vazio para manter só a apresentação.
 window.BAIRRO = [
-  { id:"rua", nome:"Rua Sem Fim", fundo:"noite", arte:"assets/rua.png", link:"rua-sem-fim/",
-    tipo:"Exploração", texto:"Do outro lado do túnel, a noite nunca acaba. Siga com Toky e seu gato pelas luzes da cidade e procure os ecos das voltas anteriores." },
-  { id:"dimas", nome:"Dimas Lava Tudo", fundo:"praia", arte:"assets/dimas.png", link:"dimas-lava-tudo/",
-    tipo:"Simulação", texto:"Um carro cheio de espuma, um balde e a tarde inteira pela frente. Capriche na lavagem e passe no boteco pra jogar sinuca." },
   { id:"perfect", nome:"Perfect 90", fundo:"estadio", arte:"assets/perfect.png", link:"perfect-90/",
     tipo:"Futebol rítmico", texto:"Cada batida é uma jogada. Acerte a sequência de passes, desarmes e chutes até acertar a rede." },
+  { id:"dimas", nome:"Dimas Lava Tudo", fundo:"praia", arte:"assets/dimas.png", link:"dimas-lava-tudo/",
+    tipo:"Simulação", texto:"Um carro cheio de espuma, um balde e a tarde inteira pela frente. Capriche na lavagem e passe no boteco pra jogar sinuca." },
+  { id:"rua", nome:"Rua Sem Fim", fundo:"noite", arte:"assets/rua.png", link:"rua-sem-fim/",
+    tipo:"Exploração", texto:"Do outro lado do túnel, a noite nunca acaba. Siga com Toky e seu gato pelas luzes da cidade e procure os ecos das voltas anteriores." },
   { id:"praca", nome:"Praça", arte:"assets/praca.png", cenario:true }
 ];
 </script>
@@ -826,7 +826,7 @@ function init(){
   if(dirs[e.key]){
    e.preventDefault();travel=null;
    const ordered=[...games].sort((a,b)=>a.x-b.x),index=ordered.indexOf(focus);
-   focus=ordered[index<0?Math.floor(ordered.length/2):(index+dirs[e.key]+games.length)%games.length];if(handheld)chosen=focus;focus.btn.focus();update()
+   focus=ordered[index<0?ordered.indexOf(games[0]):(index+dirs[e.key]+games.length)%games.length];if(handheld)chosen=focus;focus.btn.focus();update()
   }else if(e.key==='Enter'&&focus&&document.activeElement===document.body){visit(focus)}
  });
  addEventListener('resize',()=>{travel=null;focus=mobileQuery.matches?chosen:null;setup()});
