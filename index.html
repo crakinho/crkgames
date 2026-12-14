@@ -770,7 +770,7 @@ function arrive(g){
  try{localStorage.setItem(save,JSON.stringify([...seen]))}catch{}
  beep([523,659,784]);
  const safeURL=g.link && !/[\u0000-\u001f]/.test(g.link) && (!/^[a-z][a-z0-9+.\-]*:/i.test(g.link.trim())||/^https?:\/\//i.test(g.link.trim()));
- const play=safeURL?'<a class="go" href="'+esc(g.link)+'">Jogar agora</a>':'<small>Jogo em preparação</small><button class="go" data-close>Voltar ao mapa</button>';
+ const play=g.id==='rua' && (/Android|iPhone|iPad|iPod|Mobile|IEMobile|Silk\//i.test(navigator.userAgent) || navigator.userAgentData?.mobile === true || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1) || (navigator.maxTouchPoints>0 && matchMedia('(pointer:coarse) and (hover:none)').matches && !/Windows NT|CrOS/.test(navigator.userAgent))) ? '<small>Somente no computador</small><p>Rua Sem Fim ainda não está disponível em celulares e tablets. Abra o site em um computador para jogar.</p><button class="go" data-close>Voltar ao mapa</button>' : safeURL?'<a class="go" href="'+esc(g.link)+'">Jogar agora</a>':'<small>Jogo em preparação</small><button class="go" data-close>Voltar ao mapa</button>';
  show('<img class="art" alt="" src="'+esc(g.arte)+'"><small>'+esc(g.tipo)+'</small><h2 id="title">'+esc(g.nome)+'</h2><p>'+esc(g.texto)+'</p>'+play)
 }
 function visit(g){
