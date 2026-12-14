@@ -49,7 +49,7 @@ main{touch-action:pan-y pinch-zoom}
 #next svg{transform:rotate(180deg)}
 #enter{color:var(--n);background:var(--gold);box-shadow:inset 0 3px var(--cream),inset 0 -4px #f46e61,0 4px var(--n)}
 #enter:active{box-shadow:inset 0 3px #f46e61}
-#caption{height:14px;max-width:100%;width:auto;image-rendering:pixelated;pointer-events:none}
+
 #tip{display:inline-block;padding:5px 11px;font-size:15px;font-weight:700;line-height:1.2;margin-bottom:12px;background:#19162fe8;border-radius:5px;white-space:nowrap;max-width:100%;text-overflow:ellipsis;overflow:hidden}
 #deck.chosen #tip{color:var(--gold)}
 .keys button:disabled{cursor:default}
@@ -73,7 +73,7 @@ dialog{max-height:calc(100dvh - 38px - env(safe-area-inset-top) - env(safe-area-
  #deck{width:min(48vw,315px);bottom:calc(8px + env(safe-area-inset-bottom))}
  .keys{grid-template-columns:45px minmax(0,1fr) 45px}
  .keys button{height:44px}
- #caption{height:12px}
+ 
  dialog{width:min(560px,87vw)}
  #inside:has(.art){display:grid;grid-template-columns:32% 1fr;column-gap:18px;align-items:center;padding:24px 32px 20px 20px}
  .art{display:block;margin:0;max-width:100%;grid-row:1/6}
@@ -82,10 +82,24 @@ dialog{max-height:calc(100dvh - 38px - env(safe-area-inset-top) - env(safe-area-
  .bio h2{margin-bottom:6px}
  .bio p{margin:5px 0 10px}
 }
-@media(max-width:360px){#caption{height:12px}#inside{padding:20px}.postcard{margin:-20px -20px 15px;width:calc(100% + 40px)}}
+@media(max-width:360px){#inside{padding:20px}.postcard{margin:-20px -20px 15px;width:calc(100% + 40px)}}
 
 
-body{min-height:clamp(380px,62vw,100vh)}</style>
+body{min-height:clamp(380px,62vw,100vh)}
+/* Keep pixel lettering on the map, and use native text in menus. */
+:root{font:16px/1.55 system-ui,sans-serif}
+dialog{width:min(440px,89vw)}
+#inside{color:var(--cream)}
+#inside h2{font-size:clamp(1.55rem,5vw,1.95rem);line-height:1.14;font-weight:800;letter-spacing:-.025em}
+#inside p{line-height:1.6;text-wrap:pretty}
+#inside small{font:700 .875rem/1.4 system-ui,sans-serif;text-transform:none;letter-spacing:.015em}
+#inside .go,#enter{font:750 1rem/1.25 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+#inside .go{min-height:48px;padding:14px 12px}
+#close{background:var(--n);box-shadow:0 0 0 1px var(--cream);top:8px;right:8px}
+#inside:has(.art) h2{padding-inline:12px}
+#deck .keys button{min-height:44px}
+#tip{line-height:1.35}
+</style>
 </head>
 <body>
 <main>
@@ -104,7 +118,7 @@ body{min-height:clamp(380px,62vw,100vh)}</style>
 <div id="tip"></div>
 <div class="keys">
 <button id="prev" aria-label="Jogo anterior"><svg viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M6 0h4v2H8v2H6v2H4v2h2v2h2v2h2v2H6v-2H4v-2H2V8H0V6h2V4h2V2h2z"/></svg></button>
-<button id="enter" aria-haspopup="dialog"><canvas id="caption" height="7" aria-hidden="true"></canvas></button>
+<button id="enter" aria-haspopup="dialog"><span id="caption">Ver jogos</span></button>
 <button id="next" aria-label="Próximo jogo"><svg viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M6 0h4v2H8v2H6v2H4v2h2v2h2v2h2v2H6v-2H4v-2H2V8H0V6h2V4h2V2h2z"/></svg></button>
 </div>
 </section>
@@ -549,7 +563,7 @@ function safeArea(){
 }
 function paintDeck(){
  if(!handheld||!games.length)return;
- const word=travel?'A CAMINHO...':chosen?'VER DETALHES':'VER JOGOS';
+ const word=travel?'A caminho…':chosen?'Ver detalhes':'Ver jogos';
  const hint=travel?'Indo para '+travel.g.nome:chosen?chosen.nome:'Toque no mapa ou deslize';
  const key=word+'|'+hint;
  if(deck.dataset.state===key)return;
@@ -557,8 +571,7 @@ function paintDeck(){
  deck.classList.toggle('chosen',!!chosen);
  $('#tip').textContent=hint;
  $('#enter').setAttribute('aria-label',travel?hint:chosen?'Ver detalhes de '+chosen.nome:'Ver jogos');
- const cap=$('#caption'),before=c;
- cap.width=word.length*6-1;c=cap.getContext('2d');label(word,0,0,0,false);c=before;
+ $('#caption').textContent=word;
 }
 function selectGame(g){
  if(travel||pop.open)return;
