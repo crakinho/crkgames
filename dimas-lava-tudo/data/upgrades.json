@@ -1,0 +1,66 @@
+[
+ {
+  "id": "isopor",
+  "minDay": 2,
+  "name": "Cadeira + isopor",
+  "desc": "cliente espera mais",
+  "price": 60,
+  "effect": {
+   "patienceMul": 0.7
+  }
+ },
+ {
+  "id": "kitpretinho",
+  "minDay": 3,
+  "name": "Kit pretinho de pneu",
+  "desc": "cliente pode pedir pretinho",
+  "price": 40,
+  "effect": {
+   "extra": "pretinho"
+  }
+ },
+ {
+  "id": "jato2",
+  "minDay": 3,
+  "name": "Mangueira de pressão",
+  "desc": "lava mais rápido",
+  "price": 120,
+  "effect": {
+   "washTimeMul": 0.75
+  }
+ },
+ {
+  "id": "tiao",
+  "minDay": 5,
+  "name": "Contratar o Tião",
+  "desc": "abre a 2ª rampa · salário R$ 120/semana",
+  "price": 100,
+  "effect": {
+   "unlockBay": "box2",
+   "wage": 120,
+   "helper": "tiao"
+  }
+ },
+ {
+  "id": "canhao",
+  "minDay": 8,
+  "name": "Canhão de espuma",
+  "desc": "lava bem mais rápido",
+  "price": 220,
+  "effect": {
+   "washTimeMul": 0.75
+  }
+ },
+ {
+  "id": "juninho",
+  "minDay": 12,
+  "name": "Contratar o Juninho do Naldo",
+  "desc": "abre a 3ª rampa · salário R$ 160/semana",
+  "price": 200,
+  "effect": {
+   "unlockBay": "box3",
+   "wage": 160,
+   "helper": "juninho"
+  }
+ }
+]

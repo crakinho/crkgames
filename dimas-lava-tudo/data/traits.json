@@ -1,0 +1,27 @@
+[
+ {
+  "id": "pressa",
+  "tag": "pressa",
+  "weight": 3,
+  "minDay": 2,
+  "limit": 45,
+  "patienceMul": 1.4,
+  "line": "Tô com pressa! Se sair em 45s pago dobrado."
+ },
+ {
+  "id": "exigente",
+  "tag": "exigente",
+  "weight": 2,
+  "minDay": 2,
+  "minQuality": 0.7,
+  "line": "Sou chato com carro. Se não ficar perfeito, não pago."
+ },
+ {
+  "id": "fiado",
+  "tag": "fiado",
+  "weight": 2,
+  "minDay": 3,
+  "neverPays": 0.25,
+  "line": "Lava aí que amanhã eu acerto, palavra!"
+ }
+]

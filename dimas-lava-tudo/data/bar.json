@@ -1,0 +1,170 @@
+{
+ "energy": 2,
+ "bets": [
+  20,
+  50
+ ],
+ "tomorrow": [
+  {
+   "id": "movimento",
+   "line": "Amanhã tem feira na praça. Vai lotar de carro sujo!",
+   "spawnMul": 0.7,
+   "short": "muito cliente"
+  },
+  {
+   "id": "pressa",
+   "line": "Abriu uma firma ali na avenida. Só gente apressada.",
+   "trait": "pressa",
+   "traitMul": 4,
+   "short": "gente com pressa"
+  },
+  {
+   "id": "exigente",
+   "line": "O pessoal do condomínio novo vem amanhã. Tudo chato.",
+   "trait": "exigente",
+   "traitMul": 4,
+   "short": "clientes exigentes"
+  },
+  {
+   "id": "fiado",
+   "line": "Dia de pagamento só semana que vem... vai ter fiado.",
+   "trait": "fiado",
+   "traitMul": 4,
+   "short": "muito fiado"
+  },
+  {
+   "id": "calmo",
+   "line": "Amanhã é feriado. Vai ser parado.",
+   "spawnMul": 1.4,
+   "short": "dia parado"
+  }
+ ],
+ "lines": {
+  "cachaca": [
+   "Desce mais uma, Osmazin!",
+   "Essa aqui é da boa, do alambique do meu tio."
+  ],
+  "fofocaNada": [
+   "Ih, hoje ninguém sabe de nada.",
+   "Tá todo mundo calado hoje."
+  ],
+  "indicacao": "Meu cunhado tem um Santana. Mandei ele lá amanhã cedo!",
+  "sinucaWin": "Ganhou do Nego Zé? Essa eu queria ver de novo!",
+  "sinucaLose": "Nego Zé limpou teu bolso, hein, Osmazin.",
+  "chegada": "Chegou o homem do lava-jato! O de sempre?",
+  "semEnergia": "Vai dormir, Osmazin. Amanhã tem serviço."
+ },
+ "campeonato": {
+  "entry": 30,
+  "prize": 150
+ },
+ "plateia": {
+  "voce": [
+   "Boa, Osmazin!",
+   "Essa foi limpa!",
+   "Olha o lava-jato jogando!",
+   "Tá com a mão quente hoje.",
+   "Eita, caiu redondinha!"
+  ],
+  "dupla": [
+   "Duas de uma vez?!",
+   "Que isso, Osmazin! Duas!",
+   "Essa vai pro quadro de troféus!"
+  ],
+  "erro": [
+   "Ixi... passou longe.",
+   "Nem relou, hein.",
+   "Tá com o taco torto?",
+   "Faltou giz nesse taco."
+  ],
+  "branca": [
+   "A branca foi passear!",
+   "Caiu a branca! Hahaha",
+   "Perdeu a vez, campeão."
+  ],
+  "opp": [
+   "Esse aí não perdoa.",
+   "Lá vem ele...",
+   "Eu avisei que ele joga.",
+   "Ai, ai, ai..."
+  ],
+  "oppErro": [
+   "Errou! Agora é contigo, Osmazin.",
+   "Vacilou!",
+   "Deixou mamão com açúcar."
+  ],
+  "ganhou": [
+   "É campeão! É campeão!",
+   "Paga uma rodada, Osmazin!",
+   "Naldo, desce uma pro vencedor!"
+  ],
+  "perdeu": [
+   "Fica pra próxima, Osmazin.",
+   "Hoje não foi teu dia.",
+   "O taco tava empenado, né?"
+  ]
+ },
+ "rivais": {
+  "negoze": {
+   "intro": [
+    "Mesa é minha casa, Osmazin. Entra devagar.",
+    "Três bolas. Sem choro depois.",
+    "Hoje eu tô de taco novo."
+   ],
+   "ganha": [
+    "Senta e aprende, menino.",
+    "Isso aqui não é lava-jato não, hein."
+   ],
+   "perde": [
+    "...Foi sorte. Foi sorte, né?",
+    "Tá bom, tá bom. Essa foi tua."
+   ]
+  },
+  "marreco": {
+   "intro": [
+    "Aposto que você erra a primeira!",
+    "Bora, bora, bora! Sem enrolar!",
+    "Marreco não perde duas seguidas!"
+   ],
+   "ganha": [
+    "QUACK! Paga o Marreco!",
+    "Eu falei! Eu FALEI!"
+   ],
+   "perde": [
+    "Roubado! A mesa é torta!",
+    "Revanche! Agora! Valendo o dobro!"
+   ]
+  },
+  "tiao": {
+   "intro": [
+    "Pera, qual é a branca mesmo?",
+    "Já te contei da vez que eu ganhei do Nego Zé?",
+    "Joga devagar que eu tô contando uma história."
+   ],
+   "ganha": [
+    "Eu?! Ganhei?! Naldo, anota aí!",
+    "Ninguém vai acreditar nisso."
+   ],
+   "perde": [
+    "Mas eu tava distraído contando o causo...",
+    "Tudo bem, o importante é a resenha."
+   ]
+  }
+ },
+ "avo": {
+  "historias": [
+   "Abri esse lava-jato em 86 com um balde e uma mangueira emprestada.",
+   "Tua vó lavava os carros comigo no sábado. Ela secava melhor que eu.",
+   "O Opala debaixo da lona? Um dia eu te conto. Um dia ele anda de novo.",
+   "O Naldo me deve uma cerveja desde a Copa de 94.",
+   "Lava-jato não é sabão, Osmazin. É conversa. O cliente volta pela conversa."
+  ],
+  "dicas": [
+   "Bate no meio da branca até aprender. Efeito é pra quem já sabe parar a bola.",
+   "Olha a bola, não o taco. O taco vai sozinho.",
+   "Força demais é desespero. Sinuca é paciência.",
+   "Antes de tacar, pensa onde a branca vai parar. É aí que se ganha.",
+   "O Nego Zé joga na defesa. Não dá bola fácil pra ele."
+  ]
+ }
+}

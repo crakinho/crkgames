@@ -1,0 +1,166 @@
+[
+ {
+  "day": 1,
+  "script": "tutorial",
+  "timed": false,
+  "patience": false,
+  "slots": 1,
+  "spawns": [
+   {
+    "at": 0.6,
+    "car": "gol",
+    "slot": 0
+   }
+  ]
+ },
+ {
+  "day": 2,
+  "timed": true,
+  "patience": true,
+  "slots": 2,
+  "specials": [
+   {
+    "at": 35,
+    "id": "patrao"
+   }
+  ]
+ },
+ {
+  "day": 3,
+  "timed": true,
+  "patience": true,
+  "slots": 3
+ },
+ {
+  "day": 4,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 40,
+    "id": "taxi"
+   }
+  ]
+ },
+ {
+  "day": 5,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 30,
+    "id": "fusca-noivos"
+   }
+  ]
+ },
+ {
+  "day": 6,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 25,
+    "id": "kombi-escola"
+   },
+   {
+    "at": 60,
+    "id": "taxi"
+   }
+  ]
+ },
+ {
+  "day": 7,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 30,
+    "id": "patrao"
+   }
+  ]
+ },
+ {
+  "day": 8,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 40,
+    "id": "opala-doutor"
+   }
+  ]
+ },
+ {
+  "day": 9,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 20,
+    "id": "kombi-escola"
+   },
+   {
+    "at": 55,
+    "id": "fusca-noivos"
+   }
+  ]
+ },
+ {
+  "day": 10,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 25,
+    "id": "opala-doutor"
+   },
+   {
+    "at": 55,
+    "id": "taxi"
+   }
+  ]
+ },
+ {
+  "day": 11,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 20,
+    "id": "patrao"
+   },
+   {
+    "at": 50,
+    "id": "kombi-escola"
+   }
+  ]
+ },
+ {
+  "day": 12,
+  "timed": true,
+  "patience": true,
+  "slots": 3,
+  "specials": [
+   {
+    "at": 20,
+    "id": "opala-doutor"
+   },
+   {
+    "at": 45,
+    "id": "fusca-noivos"
+   },
+   {
+    "at": 70,
+    "id": "taxi"
+   }
+  ]
+ }
+]

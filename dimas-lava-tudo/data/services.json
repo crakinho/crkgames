@@ -1,0 +1,38 @@
+[
+ {
+  "id": "basica",
+  "label": "Básica",
+  "price": 15,
+  "timeMul": 0.8,
+  "steps": [
+   "jato"
+  ],
+  "uses": {}
+ },
+ {
+  "id": "ducha",
+  "label": "Ducha",
+  "price": 25,
+  "timeMul": 1,
+  "steps": [
+   "jato"
+  ],
+  "uses": {
+   "shampoo": 1
+  }
+ },
+ {
+  "id": "completa",
+  "label": "Completa",
+  "price": 45,
+  "timeMul": 2.2,
+  "steps": [
+   "espuma",
+   "jato"
+  ],
+  "uses": {
+   "shampoo": 1,
+   "cera": 1
+  }
+ }
+]

@@ -1,0 +1,224 @@
+[
+ {
+  "id": "uno",
+  "name": "Unão Mil",
+  "length": 84,
+  "width": 44,
+  "color": "#f4f1e6",
+  "plate": true,
+  "dirt": 0.9,
+  "weight": 3,
+  "model": {
+   "type": "hatch",
+   "belt": 27,
+   "roof": 55,
+   "hood": 15,
+   "ws": 7,
+   "rear": 1,
+   "bevel": 2.5,
+   "bumper": "#2a2a2a"
+  },
+  "tier": 0.8,
+  "accept": 0.3,
+  "handling": {
+   "accel": 1.15,
+   "brake": 1.1,
+   "steer": 1.15,
+   "speed": 1.0,
+   "steerSpeed": 1.25,
+   "feel": "leve e esperto"
+  }
+ },
+ {
+  "id": "gol",
+  "name": "Golzinho Quadrado",
+  "length": 90,
+  "width": 45,
+  "color": "#e0412f",
+  "plate": true,
+  "dirt": 1.0,
+  "weight": 3,
+  "model": {
+   "type": "hatch",
+   "belt": 26,
+   "roof": 44,
+   "hood": 23,
+   "ws": 18,
+   "rear": 14,
+   "bevel": 4,
+   "bumper": "#8f322b"
+  },
+  "tier": 1.0,
+  "accept": 0.5,
+  "handling": {
+   "accel": 1.0,
+   "brake": 1.0,
+   "steer": 1.0,
+   "speed": 1.0,
+   "steerSpeed": 1.0,
+   "feel": "na mão"
+  }
+ },
+ {
+  "id": "chevette",
+  "name": "Chevetinho",
+  "length": 94,
+  "width": 44,
+  "color": "#e7b53a",
+  "plate": true,
+  "dirt": 1.1,
+  "weight": 2,
+  "model": {
+   "type": "sedan",
+   "belt": 25,
+   "roof": 44,
+   "hood": 30,
+   "ws": 12,
+   "rear": 12,
+   "trunk": 18,
+   "bevel": 2.5,
+   "bumper": "#c9ccce"
+  },
+  "tier": 0.9,
+  "accept": 0.4,
+  "handling": {
+   "accel": 0.95,
+   "brake": 0.9,
+   "steer": 1.05,
+   "speed": 0.95,
+   "steerSpeed": 0.8,
+   "feel": "volante duro"
+  }
+ },
+ {
+  "id": "monza",
+  "name": "Monzão",
+  "length": 102,
+  "width": 47,
+  "color": "#a3263b",
+  "plate": true,
+  "dirt": 1.2,
+  "weight": 2,
+  "model": {
+   "type": "sedan",
+   "belt": 26,
+   "roof": 45,
+   "hood": 26,
+   "ws": 17,
+   "rear": 17,
+   "trunk": 20,
+   "bevel": 3,
+   "bumper": "#2a2a2a"
+  },
+  "tier": 1.1,
+  "accept": 0.6,
+  "handling": {
+   "accel": 0.8,
+   "brake": 0.7,
+   "steer": 0.85,
+   "speed": 0.95,
+   "steerSpeed": 0.75,
+   "feel": "pesado, demora a parar"
+  }
+ },
+ {
+  "id": "santana",
+  "name": "Santanão",
+  "length": 106,
+  "width": 48,
+  "color": "#2f6db3",
+  "plate": true,
+  "dirt": 1.3,
+  "weight": 1,
+  "model": {
+   "type": "sedan",
+   "belt": 27,
+   "roof": 46,
+   "hood": 26,
+   "ws": 15,
+   "rear": 14,
+   "trunk": 22,
+   "bevel": 3,
+   "bumper": "#2a2a2a"
+  },
+  "tier": 1.3,
+  "accept": 0.8,
+  "handling": {
+   "accel": 0.85,
+   "brake": 0.75,
+   "steer": 0.78,
+   "speed": 1.0,
+   "steerSpeed": 0.7,
+   "feel": "barco: curva aberta"
+  }
+ },
+ {
+  "id": "fusca",
+  "name": "Besourão",
+  "color": "#2f5f8a",
+  "length": 84,
+  "width": 46,
+  "plate": true,
+  "dirt": 1.0,
+  "weight": 3,
+  "model": {
+   "type": "bug"
+  },
+  "tier": 0.8,
+  "accept": 0.35,
+  "handling": {
+   "accel": 0.9,
+   "brake": 0.9,
+   "steer": 1.1,
+   "speed": 0.85,
+   "steerSpeed": 1.1,
+   "feel": "pequeno e valente, fraco de arranque"
+  }
+ },
+ {
+  "id": "kombi",
+  "name": "Kombosa",
+  "color": "#c23a2e",
+  "length": 100,
+  "width": 50,
+  "plate": true,
+  "dirt": 1.4,
+  "weight": 2,
+  "model": {
+   "type": "van"
+  },
+  "tier": 1.1,
+  "accept": 0.4,
+  "handling": {
+   "accel": 0.7,
+   "brake": 0.65,
+   "steer": 0.8,
+   "speed": 0.8,
+   "steerSpeed": 0.65,
+   "feel": "caixote: lenta e comprida"
+  }
+ },
+ {
+  "id": "opala",
+  "name": "Opalão",
+  "color": "#1d1d22",
+  "length": 110,
+  "width": 50,
+  "plate": true,
+  "dirt": 1.1,
+  "weight": 1,
+  "model": {
+   "type": "coupe"
+  },
+  "tier": 1.4,
+  "accept": 0.75,
+  "handling": {
+   "accel": 1.2,
+   "brake": 0.75,
+   "steer": 0.75,
+   "speed": 1.1,
+   "steerSpeed": 0.7,
+   "feel": "forte, comprido, curva aberta"
+  }
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "id": "shampoo",
+  "name": "Galão de shampoo",
+  "label": "shampoo",
+  "pack": 8,
+  "price": 25,
+  "start": 6
+ },
+ {
+  "id": "cera",
+  "name": "Pote de cera",
+  "label": "cera",
+  "pack": 5,
+  "price": 30,
+  "start": 2
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "_como_trocar": "Coloque a foto em assets/textures/ e preencha 'photo' com o caminho. Sem foto, usa a textura procedural. 'tile' = tamanho da textura em unidades do mundo.",
+ "chao": {
+  "procedural": "concrete",
+  "photo": null,
+  "tile": 260
+ },
+ "reboco": {
+  "procedural": "plaster",
+  "photo": null,
+  "tile": 230
+ },
+ "azulejo": {
+  "procedural": "tile",
+  "photo": null,
+  "tile": 110
+ },
+ "pilar": {
+  "procedural": "concrete",
+  "photo": null,
+  "tile": 120
+ },
+ "grama": {
+  "procedural": "grass",
+  "photo": null,
+  "tile": 320
+ },
+ "terra": {
+  "procedural": "dirt",
+  "photo": null,
+  "tile": 200
+ }
+}

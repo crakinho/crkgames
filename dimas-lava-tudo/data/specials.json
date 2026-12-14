@@ -1,0 +1,77 @@
+[
+ {
+  "id": "patrao",
+  "car": "santana",
+  "color": "#161616",
+  "tag": "patrão",
+  "service": "completa",
+  "price": 120,
+  "patienceMul": 0.3,
+  "rule": "noScrape",
+  "lines": {
+   "arrive": "Esse Santana é do patrão. Nem um arranhão, hein!",
+   "fail": "Ralou o carro do patrão... vai sair sem pagar.",
+   "win": "O patrão vai gostar. Pagou bem!"
+  }
+ },
+ {
+  "id": "kombi-escola",
+  "car": "kombi",
+  "color": "#e2b63a",
+  "tag": "van da escola",
+  "service": "completa",
+  "price": 90,
+  "patienceMul": 0.5,
+  "rule": "noScrape",
+  "lines": {
+   "arrive": "É a Kombosa da escolinha. As crianças tão esperando, rapidinho e sem ralar!",
+   "fail": "Ralou a van das crianças... a diretora não pagou.",
+   "win": "A diretora adorou! Disse que vai indicar."
+  }
+ },
+ {
+  "id": "opala-doutor",
+  "car": "opala",
+  "color": "#7a1f1c",
+  "tag": "carro do doutor",
+  "service": "completa",
+  "price": 150,
+  "patienceMul": 0.4,
+  "rule": "noScrape",
+  "lines": {
+   "arrive": "O Opalão do Doutor Ademar. Esse carro vale mais que o lava-jato, Osmazin.",
+   "fail": "Riscou o Opalão do Doutor. Ele foi embora bufando.",
+   "win": "O Doutor deixou gorjeta e tudo. Chique!"
+  }
+ },
+ {
+  "id": "fusca-noivos",
+  "car": "fusca",
+  "color": "#f6f3ea",
+  "tag": "carro dos noivos",
+  "service": "completa",
+  "price": 80,
+  "patienceMul": 0.6,
+  "rule": "noScrape",
+  "lines": {
+   "arrive": "Besourão dos noivos! Casamento é daqui a pouco, capricha!",
+   "fail": "Ralou o carro do casamento... a noiva chorou.",
+   "win": "Os noivos saíram buzinando! Que beleza."
+  }
+ },
+ {
+  "id": "taxi",
+  "car": "santana",
+  "color": "#f2f2ee",
+  "tag": "taxista",
+  "service": "ducha",
+  "price": 45,
+  "patienceMul": 0.35,
+  "rule": "noScrape",
+  "lines": {
+   "arrive": "Taxista com pressa: ducha rápida que ele tem corrida!",
+   "fail": "Arranhou o táxi. O taxista xingou até a sétima geração.",
+   "win": "O taxista pagou e ainda deixou o cartão: 'precisando, liga'."
+  }
+ }
+]
