@@ -506,17 +506,26 @@ function setup(){
 function place(el,x,y,w,h){
  Object.assign(el.style,{left:100*x/W+'%',top:100*y/H+'%',width:100*w/W+'%',height:100*h/H+'%'})
 }
-const wordmark=[
-'..111111..1111111...11...111',
-'.1111111..11111111..11..111.',
-'111.......11....11..11.111..',
-'111.......11....11..11111...',
-'111.......1111111...1111....',
-'111.......111111....11111...',
-'111.......11..111...11.111..',
-'.1111111..11...111..11..111.',
-'..111111..11....111.11...111'
+const logoLetters=[
+ ['..11111111..','.1111111111.','111111111111','1111....1111','1111........','1111........','1111........','1111....1111','111111111111','.1111111111.','..11111111..'],
+ ['1111111111..','11111111111.','111111111111','1111....1111','111111111111','11111111111.','1111111111..','1111.1111...','1111..1111..','1111...1111.','1111....1111'],
+ ['1111....1111','1111...1111.','1111..1111..','1111.1111...','11111111....','1111111.....','11111111....','1111.1111...','1111..1111..','1111...1111.','1111....1111']
 ];
+function drawLogo(x,y){
+ const u=logoSize;
+ function drawLetters(dx,dy,color){
+  logoLetters.forEach((letter,i)=>sprite(letter,x+(1+i*13+dx)*u,y+(4+dy)*u,[0,color],u));
+ }
+ for(let dy=-1;dy<=3;dy++)for(let dx=-1;dx<=2;dx++)drawLetters(dx,dy,0);
+ drawLetters(1,2,10);
+ drawLetters(0,0,9);
+ const mark=['..1..','..1..','11111','..1..','..1..'];
+ for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)sprite(mark,x+(38+i)*u,y+(1+j)*u,[0,0],u);
+ sprite(mark,x+38*u,y+u,[0,8],u);
+ const captionX=x+19*u,captionY=y+19*u;
+ rect(captionX-16*u,captionY-u,32*u,9*u,0);
+ label('GAMES',captionX,captionY,8,true,u);
+}
 const glyphs={
  off:['.........','...1.....','..11..1.1','.111...1.','.111..1.1','..11.....','...1.....'],
  on:['......1..','...1...1.','..11.1..1','.111..1.1','.111.1..1','..11...1.','...1..1..','......1..'],
@@ -652,25 +661,22 @@ function layoutHud(){
  const y=pad+Math.round(screenPad.Top/scale),x=pad+Math.round(screenPad.Left/scale);
  btnSize=Math.max(19*hudScale,Math.ceil((handheld?44:39)/scale));
  const gap=handheld?Math.max(3,Math.round(6/scale)):4;
- logoSize=handheld?Math.max(2,Math.min(4,Math.floor((innerWidth<360?77:104)/(28*scale)))):(hudScale===2?3:2);
+ logoSize=Math.max(1,Math.floor((innerWidth<360?92:124)/(44*scale)));
  const available=W-pad*2-Math.round((screenPad.Left+screenPad.Right)/scale);
- icons[1].hidden=!document.fullscreenEnabled||available<28*logoSize+(btnSize+gap)*3+gap;
+ icons[1].hidden=!document.fullscreenEnabled||available<44*logoSize+(btnSize+gap)*3+gap;
  let right=W-pad-Math.round(screenPad.Right/scale);
  for(let b of [...icons].reverse()){
    if(b.hidden)continue;
    b.xx=right-btnSize;place(b,b.xx,y,btnSize,btnSize);right=b.xx-gap
  }
  const lower=handheld&&!compactWide;
- let starY=lower?y+Math.max(logoSize*10+10*hudScale,btnSize)+5:H-pad-12*hudScale-Math.round(screenPad.Bottom/scale);
+ let starY=lower?y+Math.max(logoSize*28,btnSize)+5:H-pad-12*hudScale-Math.round(screenPad.Bottom/scale);
  count.yy=starY;
  place(count,x-2,starY+3*hudScale-Math.max(10*hudScale,22/scale),Math.max(41*hudScale,58/scale),Math.max(20*hudScale,44/scale))
 }
 function hud(){
  const s=hudScale,x=pad+Math.round(screenPad.Left/scale),y=pad+Math.round(screenPad.Top/scale);
- for(let i=0;i<4;i++)sprite(wordmark,x+i%2,y+Math.floor(i/2)+2,[0,0],logoSize);
- sprite(wordmark,x,y+2,[0,11],logoSize);sprite(wordmark,x,y,[0,9],logoSize);
- const mx=x+14*logoSize,my=y+10*logoSize+1;
- label('GAMES',mx,my+1,0,true,s);label('GAMES',mx,my,8,true,s);
+ drawLogo(x,y);
  for(let i=0;i<3;i++){
   let b=icons[i];if(b.hidden)continue;
   let on=hot===b||b.matches(':focus-visible'),a=b.xx,L=btnSize;
