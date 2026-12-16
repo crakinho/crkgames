@@ -1,0 +1,211 @@
+=== Balanço antes da v0.6: 108 partidas (12 sementes × 3 perfis × 3 dificuldades), 180 s
+{
+ "easy": {
+  "ataquesUsuario": "-",
+  "ataquesCPU": "-",
+  "movimentosCPU": "-",
+  "possesCPU": "-",
+  "duracaoPosseCPU": "- s",
+  "recuperacoesUsuarioPorPartida": {},
+  "recuperacoesCPUPorPartida": {},
+  "partidas": 36,
+  "golsUsuario": "4.11",
+  "golsCPU": "0.03",
+  "golsTotal": "4.14",
+  "chutesUsuario": "7.6",
+  "chutesCPU": "0.1",
+  "grandesChancesUsuario": "2.1",
+  "grandesChancesCPU": "0.0",
+  "alternancias": "15.4",
+  "posseUsuario": "73%",
+  "faltas": "1.36",
+  "penaltisPorPartida": "1.19",
+  "semPenalti": "25%",
+  "penaltisUsuario": 43,
+  "penaltisCPU": 0,
+  "conversao": "84%",
+  "conversaoPorTier": {
+   "bad": "0/2",
+   "great": "1/1",
+   "perfect": "35/35",
+   "awful": "0/5"
+  },
+  "faltasDuplicadas": 0,
+  "holdPorPista": [
+   "3.6%",
+   "53.7%",
+   "4.8%",
+   "7.0%"
+  ],
+  "holdElegiveisPorPista": [
+   "0.0%",
+   "0.0%",
+   "0.0%",
+   "0.0%"
+  ],
+  "holdPorAcao": {},
+  "acordes": "0.0",
+  "causasFalta": {},
+  "porPerfil": {
+   "intermediate": "gols 2.25x0.08 · chutes 6.7x0.4 · pên 0.50",
+   "advanced": "gols 4.42x0.00 · chutes 8.7x0.0 · pên 1.42",
+   "perfect": "gols 5.67x0.00 · chutes 7.5x0.0 · pên 1.67"
+  }
+ },
+ "normal": {
+  "ataquesUsuario": "-",
+  "ataquesCPU": "-",
+  "movimentosCPU": "-",
+  "possesCPU": "-",
+  "duracaoPosseCPU": "- s",
+  "recuperacoesUsuarioPorPartida": {},
+  "recuperacoesCPUPorPartida": {},
+  "partidas": 36,
+  "golsUsuario": "4.19",
+  "golsCPU": "0.31",
+  "golsTotal": "4.50",
+  "chutesUsuario": "8.7",
+  "chutesCPU": "0.6",
+  "grandesChancesUsuario": "3.1",
+  "grandesChancesCPU": "0.1",
+  "alternancias": "18.5",
+  "posseUsuario": "69%",
+  "faltas": "2.11",
+  "penaltisPorPartida": "1.89",
+  "semPenalti": "11%",
+  "penaltisUsuario": 68,
+  "penaltisCPU": 0,
+  "conversao": "93%",
+  "conversaoPorTier": {
+   "bad": "0/2",
+   "perfect": "61/61",
+   "great": "2/2",
+   "awful": "0/3"
+  },
+  "faltasDuplicadas": 0,
+  "holdPorPista": [
+   "3.0%",
+   "48.8%",
+   "3.0%",
+   "6.8%"
+  ],
+  "holdElegiveisPorPista": [
+   "0.0%",
+   "0.0%",
+   "0.0%",
+   "0.0%"
+  ],
+  "holdPorAcao": {},
+  "acordes": "6.8",
+  "causasFalta": {},
+  "porPerfil": {
+   "intermediate": "gols 1.58x0.92 · chutes 6.6x1.6 · pên 1.33",
+   "advanced": "gols 5.00x0.00 · chutes 9.4x0.2 · pên 2.33",
+   "perfect": "gols 6.00x0.00 · chutes 10.1x0.1 · pên 2.00"
+  }
+ },
+ "hard": {
+  "ataquesUsuario": "-",
+  "ataquesCPU": "-",
+  "movimentosCPU": "-",
+  "possesCPU": "-",
+  "duracaoPosseCPU": "- s",
+  "recuperacoesUsuarioPorPartida": {},
+  "recuperacoesCPUPorPartida": {},
+  "partidas": 36,
+  "golsUsuario": "4.69",
+  "golsCPU": "0.67",
+  "golsTotal": "5.36",
+  "chutesUsuario": "9.0",
+  "chutesCPU": "1.6",
+  "grandesChancesUsuario": "3.5",
+  "grandesChancesCPU": "0.4",
+  "alternancias": "24.1",
+  "posseUsuario": "67%",
+  "faltas": "1.92",
+  "penaltisPorPartida": "1.78",
+  "semPenalti": "17%",
+  "penaltisUsuario": 63,
+  "penaltisCPU": 1,
+  "conversao": "89%",
+  "conversaoPorTier": {
+   "great": "0/1",
+   "awful": "0/5",
+   "perfect": "56/56",
+   "bad": "1/2"
+  },
+  "faltasDuplicadas": 0,
+  "holdPorPista": [
+   "2.8%",
+   "42.7%",
+   "3.3%",
+   "2.3%"
+  ],
+  "holdElegiveisPorPista": [
+   "0.0%",
+   "0.0%",
+   "0.0%",
+   "0.0%"
+  ],
+  "holdPorAcao": {},
+  "acordes": "14.3",
+  "causasFalta": {},
+  "porPerfil": {
+   "intermediate": "gols 0.83x1.75 · chutes 4.0x4.1 · pên 0.58",
+   "advanced": "gols 5.42x0.25 · chutes 10.8x0.7 · pên 2.58",
+   "perfect": "gols 7.83x0.00 · chutes 12.1x0.1 · pên 2.17"
+  }
+ },
+ "todas": {
+  "ataquesUsuario": "-",
+  "ataquesCPU": "-",
+  "movimentosCPU": "-",
+  "possesCPU": "-",
+  "duracaoPosseCPU": "- s",
+  "recuperacoesUsuarioPorPartida": {},
+  "recuperacoesCPUPorPartida": {},
+  "partidas": 108,
+  "golsUsuario": "4.33",
+  "golsCPU": "0.33",
+  "golsTotal": "4.67",
+  "chutesUsuario": "8.4",
+  "chutesCPU": "0.8",
+  "grandesChancesUsuario": "2.9",
+  "grandesChancesCPU": "0.2",
+  "alternancias": "19.3",
+  "posseUsuario": "70%",
+  "faltas": "1.80",
+  "penaltisPorPartida": "1.62",
+  "semPenalti": "18%",
+  "penaltisUsuario": 174,
+  "penaltisCPU": 1,
+  "conversao": "89%",
+  "conversaoPorTier": {
+   "bad": "1/6",
+   "great": "3/4",
+   "perfect": "152/152",
+   "awful": "0/13"
+  },
+  "faltasDuplicadas": 0,
+  "holdPorPista": [
+   "3.2%",
+   "48.4%",
+   "3.7%",
+   "5.4%"
+  ],
+  "holdElegiveisPorPista": [
+   "0.0%",
+   "0.0%",
+   "0.0%",
+   "0.0%"
+  ],
+  "holdPorAcao": {},
+  "acordes": "7.0",
+  "causasFalta": {},
+  "porPerfil": {
+   "intermediate": "gols 1.56x0.92 · chutes 5.8x2.0 · pên 0.81",
+   "advanced": "gols 4.94x0.08 · chutes 9.6x0.3 · pên 2.11",
+   "perfect": "gols 6.50x0.00 · chutes 9.9x0.1 · pên 1.94"
+  }
+ }
+}

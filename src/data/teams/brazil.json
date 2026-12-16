@@ -1,0 +1,28 @@
+{
+  "id": "bra",
+  "name": "BRASIL",
+  "short": "BRA",
+  "description": "FINTAS, SÍNCOPES, DRIBLES E IMPROVISO",
+  "crest": "crest_bra",
+  "formation": "4-3-3",
+  "rhythm": {"schools": ["trick", "groove"], "motif": "ginga", "special": "super-run"},
+  "style": {"vertical": 0.02, "press": 2, "longShot": 1},
+  "lineFormation": "3-4-3",
+  "kit": { "shirt": "#e9cf83", "shirtShade": "#c9ac62", "trim": "#91ae80", "shorts": "#a5bedf", "shortsShade": "#7f97bd", "socks": "#f4efde", "socksShade": "#c9c3b0" },
+  "keeperKit": { "shirt": "#e0a0e0", "shirtShade": "#aa79aa", "trim": "#29343e", "shorts": "#29343e", "shortsShade": "#1c232b", "socks": "#e0a0e0", "socksShade": "#aa79aa", "gloves": "#f4efde" },
+  "arcade": {"kit": {"shirt": "#ffd422", "shirtShade": "#e0a012", "trim": "#139c4a", "shorts": "#1f52d8", "shortsShade": "#163b9e", "socks": "#f8f8f8", "socksShade": "#c3cbd8"}, "keeperKit": {"shirt": "#ff4dff", "shirtShade": "#c13ac1", "trim": "#1c232b", "shorts": "#1c232b", "shortsShade": "#10141a", "socks": "#ff4dff", "socksShade": "#c13ac1", "gloves": "#ffffff"}},
+  "alt": {"kit": {"shirt": "#a5bedf", "shirtShade": "#7f97bd", "trim": "#e9cf83", "shorts": "#f4efde", "shortsShade": "#c9c3b0", "socks": "#a5bedf", "socksShade": "#7f97bd"}, "arcade": {"shirt": "#1f52d8", "shirtShade": "#163b9e", "trim": "#ffd422", "shorts": "#f8f8f8", "shortsShade": "#c3cbd8", "socks": "#1f52d8", "socksShade": "#163b9e"}},
+  "players": [
+    { "number": 1, "name": "MURALHINHA", "role": "GK", "speed": 6.4, "appearance": { "body": "tall", "hair": "short", "skin": "#c98e6c", "hairColor": "#2a1d15" } },
+    { "number": 2, "name": "ZECÃO", "role": "RB", "speed": 7.1, "appearance": { "body": "stocky", "hair": "buzz", "skin": "#8d5a3b", "hairColor": "#1c1410" } },
+    { "number": 3, "name": "DIMAS", "role": "CB", "speed": 6.6, "appearance": { "body": "tall", "hair": "short", "skin": "#f0c09a", "hairColor": "#6b4a32" } },
+    { "number": 4, "name": "BIGODE", "role": "CB", "speed": 6.5, "appearance": { "body": "stocky", "hair": "bigode", "skin": "#c98e6c", "hairColor": "#2a1d15" } },
+    { "number": 5, "name": "TIQUINHO", "role": "LB", "speed": 7.2, "appearance": { "body": "normal", "hair": "curly", "skin": "#5e3a26", "hairColor": "#1c1410" } },
+    { "number": 6, "name": "TOPETE", "role": "DM", "speed": 6.8, "appearance": { "body": "normal", "hair": "topete", "skin": "#e8b48c", "hairColor": "#3a2a1e" } },
+    { "number": 7, "name": "CARLINHOS", "role": "CM", "speed": 7.0, "appearance": { "body": "normal", "hair": "short", "skin": "#f0c09a", "hairColor": "#c9a15a" } },
+    { "number": 8, "name": "JULIOS JONAS", "role": "AM", "speed": 6.9, "appearance": { "body": "tall", "hair": "long", "skin": "#c98e6c", "hairColor": "#2a1d15" } },
+    { "number": 9, "name": "NEIDINHO", "role": "ST", "speed": 7.3, "appearance": { "body": "normal", "hair": "topete", "skin": "#e8b48c", "hairColor": "#d9b46a" } },
+    { "number": 10, "name": "JOJO", "role": "RW", "speed": 7.5, "appearance": { "body": "normal", "hair": "afro", "skin": "#5e3a26", "hairColor": "#1c1410" } },
+    { "number": 11, "name": "ZINZINHO", "role": "LW", "speed": 7.4, "appearance": { "body": "stocky", "hair": "buzz", "skin": "#8d5a3b", "hairColor": "#1c1410" } }
+  ]
+}

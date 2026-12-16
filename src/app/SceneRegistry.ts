@@ -1,0 +1,17 @@
+import { BootScene } from "../scenes/BootScene"
+import { HUDScene } from "../scenes/HUDScene"
+import { MainMenuScene } from "../scenes/MainMenuScene"
+import { MatchScene } from "../scenes/MatchScene"
+import { PreloadScene } from "../scenes/PreloadScene"
+import { ResultsScene } from "../scenes/ResultsScene"
+import { CalibrationScene } from "../scenes/CalibrationScene"
+import { SettingsScene } from "../scenes/SettingsScene"
+import { TeamSelectScene } from "../scenes/TeamSelectScene"
+import { TrainingScene } from "../scenes/TrainingScene"
+import { TutorialScene } from "../scenes/TutorialScene"
+import { CupScene } from "../scenes/CupScene"
+import { DuelScene } from "../scenes/DuelScene"
+import { ChampionScene } from "../scenes/ChampionScene"
+import { StatisticsScene } from "../scenes/StatisticsScene"
+
+export const SCENES = [BootScene, PreloadScene, MainMenuScene, TeamSelectScene, SettingsScene, CalibrationScene, TutorialScene, TrainingScene, MatchScene, HUDScene, ResultsScene, CupScene, DuelScene, ChampionScene, StatisticsScene]

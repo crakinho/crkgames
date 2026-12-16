@@ -1,0 +1,44 @@
+{
+ "desktop-landscape": {
+  "loadMs": 815,
+  "fpsAvg": 60,
+  "frameMsP50": 16.7,
+  "frameMsP95": 16.7,
+  "frameMsP99": 16.8,
+  "longFrames50ms": 0,
+  "frames": 2399,
+  "heapMB0": 11.4,
+  "heapMB1": 13.5,
+  "displayObjects0": 182,
+  "displayObjects1": 200,
+  "inputHandledMs": 0.29,
+  "inputToFrameMs": 20.25,
+  "canvasEnd": [
+   960,
+   540
+  ],
+  "autoLite": false,
+  "errors": []
+ },
+ "mobile-portrait": {
+  "loadMs": 2376,
+  "fpsAvg": 50,
+  "frameMsP50": 16.7,
+  "frameMsP95": 33.4,
+  "frameMsP99": 50.1,
+  "longFrames50ms": 26,
+  "frames": 2002,
+  "heapMB0": 11.9,
+  "heapMB1": 17.9,
+  "displayObjects0": 179,
+  "displayObjects1": 250,
+  "inputHandledMs": 1.37,
+  "inputToFrameMs": 16.62,
+  "canvasEnd": [
+   270,
+   584
+  ],
+  "autoLite": true,
+  "errors": []
+ }
+}

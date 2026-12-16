@@ -1,0 +1,68 @@
+=== base2
+celula easy/intermediate: gols 1.58x0.75 · chutes 3.7x3.8 · GC 0.5x0.6 · sem pên 100%
+celula easy/advanced: gols 3.00x0.25 · chutes 5.8x3.8 · GC 0.6x0.1 · sem pên 92%
+celula easy/perfect: gols 3.58x0.00 · chutes 6.2x3.7 · GC 0.8x0.0 · sem pên 92%
+celula normal/intermediate: gols 0.75x1.25 · chutes 4.9x4.4 · GC 1.1x0.2 · sem pên 92%
+celula normal/advanced: gols 3.00x0.08 · chutes 9.2x2.8 · GC 1.3x0.0 · sem pên 75%
+celula normal/perfect: gols 4.25x0.00 · chutes 8.3x3.4 · GC 1.3x0.0 · sem pên 75%
+celula hard/intermediate: gols 0.50x1.75 · chutes 2.1x6.4 · GC 0.8x1.3 · sem pên 92%
+celula hard/advanced: gols 2.92x0.25 · chutes 8.3x4.6 · GC 1.8x0.3 · sem pên 67%
+celula hard/perfect: gols 6.33x0.00 · chutes 9.9x4.4 · GC 2.6x0.0 · sem pên 67%
+easy gols 2.72x0.33 tot 3.06 rolando - chutes 5.2x3.7 GC 0.6x0.2 semPen 94% pen 0.06 conv 100% posse 69% canc 7.5 acordes 0.0 0x0 0 semGolCPU 69% ataques 5.7x3.8 movCPU 4.7 contidas - encerradas -
+  placares "4-0:11 3-0:6 2-0:6 2-1:3 1-1:3 0-1:2 3-1:2 1-0:1 3-2:1 5-0:1"
+  origens [{},{}]
+  faixas [{},{}]
+  ultimoPasse "- x -"
+  recU {"defesa do goleiro":3.15,"reinício":0.45,"defesa certa contra o drible":0.59,"passe interceptado":1.23,"bola solta":0.35,"CARRINHO certo":0.06,"DISPUTA certa":0.03}
+  recC {"passe interceptado":0.87,"reinício":3.25,"toque perdido após erros seguidos":0.03,"bola solta":1.57,"desarme após erros seguidos":0.31,"defesa do goleiro":0.03}
+  hold eleg 18.5%,23.0%,19.1%,20.7% | todas 17.2%,20.2%,19.0%,14.3%
+normal gols 2.67x0.44 tot 3.11 rolando - chutes 7.5x3.5 GC 1.2x0.1 semPen 81% pen 0.19 conv 100% posse 68% canc 17.1 acordes 7.9 0x0 2 semGolCPU 75% ataques 8.1x3.8 movCPU 6.1 contidas - encerradas -
+  placares "3-0:8 5-0:6 4-0:4 1-0:3 2-0:3 0-2:2 0-0:2 0-1:2 2-1:2 2-4:1 1-3:1 3-1:1"
+  origens [{},{}]
+  faixas [{},{}]
+  ultimoPasse "- x -"
+  recU {"reinício":0.55,"defesa do goleiro":2.98,"defesa certa contra o drible":1.07,"DISPUTA certa":1.24,"passe interceptado":1.84,"bola solta":0.72,"CARRINHO certo":0.03}
+  recC {"desarme após erros seguidos":0.89,"reinício":4.27,"passe interceptado":1.57,"bola solta":1.68,"defesa do goleiro":0.09,"SUPER CORRIDA perdida":0.06}
+  hold eleg 18.5%,22.5%,18.4%,20.3% | todas 17.0%,18.0%,15.0%,9.5%
+hard gols 3.25x0.67 tot 3.92 rolando - chutes 6.8x5.1 GC 1.7x0.5 semPen 75% pen 0.25 conv 78% posse 67% canc 35.9 acordes 12.4 0x0 1 semGolCPU 64% ataques 8.4x5.7 movCPU 7.7 contidas - encerradas -
+  placares "2-0:4 7-0:4 4-0:3 5-0:3 1-1:2 0-3:2 0-1:2 0-2:2 1-0:2 3-0:2 8-0:2 2-2:1"
+  origens [{},{}]
+  faixas [{},{}]
+  ultimoPasse "- x -"
+  recU {"defesa certa contra o drible":1.45,"defesa do goleiro":4.12,"reinício":0.94,"passe interceptado":1.58,"bola solta":0.93,"DISPUTA certa":1.6,"CARRINHO certo":0.12}
+  recC {"desarme após erros seguidos":2.92,"reinício":4.34,"passe interceptado":2.33,"bola solta":1.25,"SUPER CORRIDA perdida":0.15,"defesa do goleiro":0.06}
+  hold eleg 18.4%,22.2%,18.2%,19.5% | todas 17.0%,15.9%,16.1%,8.6%
+=== final
+celula easy/intermediate: gols 1.42x1.50 · chutes 4.9x4.2 · GC 0.8x1.7 · sem pên 92%
+celula easy/advanced: gols 2.75x0.08 · chutes 5.4x2.3 · GC 0.6x1.5 · sem pên 100%
+celula easy/perfect: gols 4.25x0.00 · chutes 5.9x2.4 · GC 1.1x1.5 · sem pên 100%
+celula normal/intermediate: gols 1.42x1.58 · chutes 4.7x4.6 · GC 1.3x2.0 · sem pên 75%
+celula normal/advanced: gols 3.67x0.08 · chutes 8.7x2.3 · GC 1.7x1.2 · sem pên 83%
+celula normal/perfect: gols 5.67x0.00 · chutes 10.3x1.0 · GC 2.5x0.7 · sem pên 83%
+celula hard/intermediate: gols 1.00x2.25 · chutes 2.6x7.1 · GC 0.8x3.6 · sem pên 100%
+celula hard/advanced: gols 4.75x0.17 · chutes 8.1x3.3 · GC 3.6x1.0 · sem pên 58%
+celula hard/perfect: gols 7.50x0.00 · chutes 10.3x1.5 · GC 4.8x0.3 · sem pên 58%
+easy gols 2.81x0.53 tot 3.33 rolando 3.31 chutes 5.4x3.0 GC 0.8x1.6 semPen 97% pen 0.03 conv 100% posse 67% canc 7.2 acordes 0.0 0x0 1 semGolCPU 67% ataques 5.7x3.8 movCPU 6.2 contidas 8.17 encerradas 1.86
+  placares "4-0:11 3-0:5 2-1:4 2-0:4 1-1:3 5-0:3 2-2:2 1-4:1 0-2:1 3-2:1 0-0:1"
+  origens [{"construção por passes":3.28,"rebote":0.84,"jogada individual":0.35,"chute de fora":0.3,"cruzamento":0.45,"pênalti":0.03},{"jogada individual":0.21,"construção por passes":1.38,"último passe":0.5,"cruzamento":0.68,"chute de fora":0.32,"rebote":0.06}]
+  faixas [{"dificil":2.09,"clara":0.87,"favoravel":2.59},{"favoravel":0.96,"clara":1.61,"dificil":0.53}]
+  ultimoPasse "0.00 x 0.67"
+  recU {"defesa do goleiro":2.16,"DISPUTA certa":0.06,"reinício":0.71,"bola solta":0.41,"defesa certa contra o drible":0.81,"passe interceptado":1.24,"CARRINHO certo":0.15}
+  recC {"passe interceptado":0.67,"bola solta":1.57,"reinício":3.39,"desarme após erros seguidos":0.06,"SUPER CORRIDA perdida":0.06}
+  hold eleg 18.4%,22.9%,19.4%,20.0% | todas 17.1%,20.2%,19.2%,14.3%
+normal gols 3.58x0.56 tot 4.14 rolando 4.00 chutes 7.9x2.6 GC 1.8x1.3 semPen 81% pen 0.19 conv 71% posse 68% canc 14.1 acordes 8.1 0x0 0 semGolCPU 64% ataques 7.6x3.5 movCPU 6.6 contidas 6.33 encerradas 0.69
+  placares "4-0:10 6-0:6 0-2:3 5-0:3 3-2:2 2-1:2 3-0:2 1-2:1 2-2:1 3-1:1 0-1:1 1-1:1"
+  origens [{"construção por passes":4.48,"jogada individual":0.74,"pênalti":0.21,"chute de fora":0.33,"cruzamento":0.51,"rebote":1.29,"contra-ataque":0.03},{"jogada individual":0.59,"cruzamento":0.59,"construção por passes":0.8,"último passe":0.33,"chute de fora":0.47,"rebote":0.03}]
+  faixas [{"favoravel":3.34,"dificil":2.72,"clara":1.88},{"clara":1.33,"favoravel":0.75,"dificil":0.67}]
+  ultimoPasse "0.00 x 0.42"
+  recU {"reinício":1,"defesa certa contra o drible":1.28,"defesa do goleiro":1.66,"passe interceptado":1.45,"DISPUTA certa":2.55,"bola solta":0.27,"CARRINHO certo":0.27}
+  recC {"desarme após erros seguidos":0.88,"reinício":4.43,"defesa do goleiro":0.06,"bola solta":2.06,"passe interceptado":1.17,"SUPER CORRIDA perdida":0.03}
+  hold eleg 18.7%,21.9%,16.8%,18.3% | todas 17.3%,17.8%,13.7%,8.9%
+hard gols 4.42x0.81 tot 5.22 rolando 4.94 chutes 7.0x3.9 GC 3.0x1.6 semPen 72% pen 0.28 conv 100% posse 67% canc 30.9 acordes 14.4 0x0 0 semGolCPU 64% ataques 8.8x5.4 movCPU 8.6 contidas 7.17 encerradas 0.61
+  placares "5-0:6 6-0:5 3-1:3 0-3:3 8-0:3 7-0:3 9-0:2 1-5:1 1-3:1 0-4:1 2-1:1 1-1:1"
+  origens [{"jogada individual":0.61,"cruzamento":0.18,"construção por passes":4.58,"contra-ataque":0.09,"chute de fora":0.3,"rebote":0.62,"pênalti":0.3,"último passe":0.09},{"jogada individual":1.02,"último passe":0.39,"contra-ataque":0.18,"chute de fora":1.07,"cruzamento":0.53,"construção por passes":0.86,"rebote":0.06,"cruzamento de cabeça":0.03}]
+  faixas [{"dificil":1.4,"favoravel":2.61,"clara":3.05},{"favoravel":0.97,"clara":1.67,"dificil":1.43}]
+  ultimoPasse "0.08 x 0.53"
+  recU {"defesa do goleiro":2.34,"passe interceptado":2.41,"reinício":1.68,"defesa certa contra o drible":1.08,"DISPUTA certa":3.39,"CARRINHO certo":0.12,"bola solta":0.33}
+  recC {"desarme após erros seguidos":2.82,"passe interceptado":2.51,"reinício":5.11,"bola solta":1.02,"defesa do goleiro":0.03,"SUPER CORRIDA perdida":0.09}
+  hold eleg 18.4%,22.4%,21.0%,19.3% | todas 16.9%,16.1%,18.3%,9.4%

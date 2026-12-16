@@ -1,0 +1,16 @@
+{
+  "id": "4-3-3",
+  "comment": "Defensive shape for a team attacking +x. x and y are fractions of length and width.",
+  "slots": {
+    "GK": [0.04, 0.5],
+    "RB": [0.2, 0.84],
+    "CB": [[0.16, 0.62], [0.16, 0.38]],
+    "LB": [0.2, 0.16],
+    "DM": [0.31, 0.5],
+    "CM": [0.4, 0.68],
+    "AM": [0.43, 0.33],
+    "ST": [0.55, 0.5],
+    "RW": [0.5, 0.84],
+    "LW": [0.5, 0.16]
+  }
+}

@@ -1,0 +1,154 @@
+{
+ "bra": {
+  "schools": [
+   "trick",
+   "groove"
+  ],
+  "opponent": "ita",
+  "styled": {
+   "phrases": 143,
+   "main": 0.413,
+   "second": 0.264
+  },
+  "neutral": {
+   "phrases": 145,
+   "main": 0.4,
+   "second": 0.19
+  },
+  "mainGain": 0.032,
+  "secondGain": 0.389
+ },
+ "arg": {
+  "schools": [
+   "precision",
+   "rush"
+  ],
+  "opponent": "esp",
+  "styled": {
+   "phrases": 140,
+   "main": 0.336,
+   "second": 0.221
+  },
+  "neutral": {
+   "phrases": 149,
+   "main": 0.253,
+   "second": 0.168
+  },
+  "mainGain": 0.328,
+  "secondGain": 0.315
+ },
+ "ger": {
+  "schools": [
+   "power",
+   "balance"
+  ],
+  "opponent": "fra",
+  "styled": {
+   "phrases": 138,
+   "main": 0.138,
+   "second": 0.295
+  },
+  "neutral": {
+   "phrases": 148,
+   "main": 0.095,
+   "second": 0.307
+  },
+  "mainGain": 0.453,
+  "secondGain": -0.039
+ },
+ "ita": {
+  "schools": [
+   "wall",
+   "precision"
+  ],
+  "opponent": "jpn",
+  "styled": {
+   "phrases": 136,
+   "main": 0,
+   "second": 0.297
+  },
+  "neutral": {
+   "phrases": 147,
+   "main": 0,
+   "second": 0.285
+  },
+  "mainGain": null,
+  "secondGain": 0.042
+ },
+ "esp": {
+  "schools": [
+   "flow",
+   "precision"
+  ],
+  "opponent": "ned",
+  "styled": {
+   "phrases": 140,
+   "main": 0.23,
+   "second": 0.378
+  },
+  "neutral": {
+   "phrases": 138,
+   "main": 0.232,
+   "second": 0.344
+  },
+  "mainGain": -0.009,
+  "secondGain": 0.099
+ },
+ "fra": {
+  "schools": [
+   "power",
+   "rush"
+  ],
+  "opponent": "bra",
+  "styled": {
+   "phrases": 143,
+   "main": 0.126,
+   "second": 0.168
+  },
+  "neutral": {
+   "phrases": 138,
+   "main": 0.138,
+   "second": 0.167
+  },
+  "mainGain": -0.087,
+  "secondGain": 0.006
+ },
+ "jpn": {
+  "schools": [
+   "rush",
+   "flow"
+  ],
+  "opponent": "arg",
+  "styled": {
+   "phrases": 138,
+   "main": 0.196,
+   "second": 0.217
+  },
+  "neutral": {
+   "phrases": 144,
+   "main": 0.174,
+   "second": 0.2
+  },
+  "mainGain": 0.126,
+  "secondGain": 0.085
+ },
+ "ned": {
+  "schools": [
+   "balance",
+   "trick"
+  ],
+  "opponent": "ger",
+  "styled": {
+   "phrases": 144,
+   "main": 0.324,
+   "second": 0.344
+  },
+  "neutral": {
+   "phrases": 139,
+   "main": 0.232,
+   "second": 0.362
+  },
+  "mainGain": 0.397,
+  "secondGain": -0.05
+ }
+}

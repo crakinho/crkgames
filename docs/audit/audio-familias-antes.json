@@ -1,0 +1,483 @@
+{
+  "families": [
+    {
+      "family": "tabela",
+      "inst": "guitar",
+      "side": "attack",
+      "phrases": 4,
+      "notes": 5,
+      "rests": 3,
+      "rangeSemitones": 7,
+      "clashesPerBar": 0.25,
+      "sharesInstrumentWith": [
+        "guitar"
+      ],
+      "maskedPerBar": 2.5,
+      "twins": []
+    },
+    {
+      "family": "saida",
+      "inst": "bass",
+      "side": "attack",
+      "phrases": 3,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 7,
+      "clashesPerBar": 0.88,
+      "sharesInstrumentWith": [
+        "bass"
+      ],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "inversao",
+      "inst": "keys",
+      "side": "attack",
+      "phrases": 2,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 12,
+      "clashesPerBar": 0.63,
+      "sharesInstrumentWith": [],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "triangulo",
+      "inst": "guitar",
+      "side": "attack",
+      "phrases": 2,
+      "notes": 5,
+      "rests": 3,
+      "rangeSemitones": 6,
+      "clashesPerBar": 1.25,
+      "sharesInstrumentWith": [
+        "guitar"
+      ],
+      "maskedPerBar": 2,
+      "twins": []
+    },
+    {
+      "family": "pivo",
+      "inst": "bass",
+      "side": "attack",
+      "phrases": 1,
+      "notes": 5,
+      "rests": 3,
+      "rangeSemitones": 8,
+      "clashesPerBar": 0.88,
+      "sharesInstrumentWith": [
+        "bass"
+      ],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "ginga",
+      "inst": "guitar",
+      "side": "attack",
+      "phrases": 3,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 6,
+      "clashesPerBar": 0.63,
+      "sharesInstrumentWith": [
+        "guitar"
+      ],
+      "maskedPerBar": 2,
+      "twins": []
+    },
+    {
+      "family": "arrancada",
+      "inst": "lead",
+      "side": "attack",
+      "phrases": 4,
+      "notes": 5,
+      "rests": 3,
+      "rangeSemitones": 12,
+      "clashesPerBar": 0.63,
+      "sharesInstrumentWith": [
+        "lead"
+      ],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "pedalada",
+      "inst": "guitar",
+      "side": "attack",
+      "phrases": 1,
+      "notes": 5,
+      "rests": 3,
+      "rangeSemitones": 7,
+      "clashesPerBar": 0.25,
+      "sharesInstrumentWith": [
+        "guitar"
+      ],
+      "maskedPerBar": 2.5,
+      "twins": []
+    },
+    {
+      "family": "caneta",
+      "inst": "lead",
+      "side": "attack",
+      "phrases": 1,
+      "notes": 3,
+      "rests": 5,
+      "rangeSemitones": 5,
+      "clashesPerBar": 1,
+      "sharesInstrumentWith": [
+        "lead"
+      ],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "corte",
+      "inst": "bass",
+      "side": "attack",
+      "phrases": 2,
+      "notes": 3,
+      "rests": 5,
+      "rangeSemitones": 7,
+      "clashesPerBar": 0.38,
+      "sharesInstrumentWith": [
+        "bass"
+      ],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "contra",
+      "inst": "brass",
+      "side": "attack",
+      "phrases": 4,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 12,
+      "clashesPerBar": 0.75,
+      "sharesInstrumentWith": [
+        "brass"
+      ],
+      "maskedPerBar": 0.17,
+      "twins": []
+    },
+    {
+      "family": "corredor",
+      "inst": "lead",
+      "side": "attack",
+      "phrases": 2,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 8,
+      "clashesPerBar": 1.5,
+      "sharesInstrumentWith": [
+        "lead"
+      ],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "finalizacao",
+      "inst": "brass",
+      "side": "attack",
+      "phrases": 2,
+      "notes": 3,
+      "rests": 5,
+      "rangeSemitones": 5,
+      "clashesPerBar": 0.38,
+      "sharesInstrumentWith": [
+        "brass"
+      ],
+      "maskedPerBar": 0.17,
+      "twins": []
+    },
+    {
+      "family": "cruzamento",
+      "inst": "keys",
+      "side": "attack",
+      "phrases": 2,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 12,
+      "clashesPerBar": 1.38,
+      "sharesInstrumentWith": [],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "cavadinha",
+      "inst": "lead",
+      "side": "attack",
+      "phrases": 1,
+      "notes": 3,
+      "rests": 5,
+      "rangeSemitones": 8,
+      "clashesPerBar": 0.75,
+      "sharesInstrumentWith": [
+        "lead"
+      ],
+      "maskedPerBar": 0.08,
+      "twins": []
+    },
+    {
+      "family": "cruzado",
+      "inst": "guitar",
+      "side": "attack",
+      "phrases": 2,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 9,
+      "clashesPerBar": 1.38,
+      "sharesInstrumentWith": [
+        "guitar"
+      ],
+      "maskedPerBar": 1,
+      "twins": []
+    },
+    {
+      "family": "canhao",
+      "inst": "brass",
+      "side": "attack",
+      "phrases": 2,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 12,
+      "clashesPerBar": 0.75,
+      "sharesInstrumentWith": [],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "visao",
+      "inst": "keys",
+      "side": "attack",
+      "phrases": 1,
+      "notes": 5,
+      "rests": 3,
+      "rangeSemitones": 8,
+      "clashesPerBar": 1,
+      "sharesInstrumentWith": [],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "bola-parada",
+      "inst": "keys",
+      "side": "attack",
+      "phrases": 3,
+      "notes": 3,
+      "rests": 5,
+      "rangeSemitones": 7,
+      "clashesPerBar": 0.88,
+      "sharesInstrumentWith": [],
+      "maskedPerBar": 0,
+      "twins": [
+        "recompor"
+      ]
+    },
+    {
+      "family": "muralha",
+      "inst": "bass",
+      "side": "defense",
+      "phrases": 1,
+      "notes": 5,
+      "rests": 3,
+      "rangeSemitones": 3,
+      "clashesPerBar": 1.13,
+      "sharesInstrumentWith": [
+        "bass"
+      ],
+      "maskedPerBar": 1.19,
+      "twins": []
+    },
+    {
+      "family": "pressao",
+      "inst": "bass",
+      "side": "defense",
+      "phrases": 4,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 2,
+      "clashesPerBar": 1,
+      "sharesInstrumentWith": [
+        "bass"
+      ],
+      "maskedPerBar": 0.88,
+      "twins": [
+        "ultima"
+      ]
+    },
+    {
+      "family": "cobertura",
+      "inst": "keys",
+      "side": "defense",
+      "phrases": 2,
+      "notes": 3,
+      "rests": 5,
+      "rangeSemitones": 5,
+      "clashesPerBar": 0.25,
+      "sharesInstrumentWith": [],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "bote",
+      "inst": "bass",
+      "side": "defense",
+      "phrases": 2,
+      "notes": 3,
+      "rests": 5,
+      "rangeSemitones": 5,
+      "clashesPerBar": 0.25,
+      "sharesInstrumentWith": [
+        "bass"
+      ],
+      "maskedPerBar": 0.5,
+      "twins": []
+    },
+    {
+      "family": "recompor",
+      "inst": "keys",
+      "side": "defense",
+      "phrases": 1,
+      "notes": 3,
+      "rests": 5,
+      "rangeSemitones": 5,
+      "clashesPerBar": 0.63,
+      "sharesInstrumentWith": [],
+      "maskedPerBar": 0,
+      "twins": [
+        "bola-parada"
+      ]
+    },
+    {
+      "family": "carrinho",
+      "inst": "bass",
+      "side": "defense",
+      "phrases": 1,
+      "notes": 2,
+      "rests": 6,
+      "rangeSemitones": 9,
+      "clashesPerBar": 0.75,
+      "sharesInstrumentWith": [
+        "bass"
+      ],
+      "maskedPerBar": 0.63,
+      "twins": []
+    },
+    {
+      "family": "goleiro",
+      "inst": "brass",
+      "side": "critical",
+      "phrases": 5,
+      "notes": 2,
+      "rests": 6,
+      "rangeSemitones": 5,
+      "clashesPerBar": 0.13,
+      "sharesInstrumentWith": [],
+      "maskedPerBar": 0,
+      "twins": []
+    },
+    {
+      "family": "ultima",
+      "inst": "bass",
+      "side": "critical",
+      "phrases": 2,
+      "notes": 4,
+      "rests": 4,
+      "rangeSemitones": 2,
+      "clashesPerBar": 1,
+      "sharesInstrumentWith": [
+        "bass"
+      ],
+      "maskedPerBar": 1,
+      "twins": [
+        "pressao"
+      ]
+    }
+  ],
+  "schools": [
+    {
+      "school": "groove",
+      "label": "GROOVE",
+      "phrases": 24,
+      "notesPerBeat": 0.7,
+      "restShare": 0.33,
+      "holdShare": 0.12,
+      "chordShare": 0.02,
+      "families": 14
+    },
+    {
+      "school": "power",
+      "label": "POWER",
+      "phrases": 7,
+      "notesPerBeat": 0.58,
+      "restShare": 0.42,
+      "holdShare": 0.05,
+      "chordShare": 0.36,
+      "families": 7
+    },
+    {
+      "school": "flow",
+      "label": "FLOW",
+      "phrases": 18,
+      "notesPerBeat": 0.68,
+      "restShare": 0.33,
+      "holdShare": 0.22,
+      "chordShare": 0.02,
+      "families": 12
+    },
+    {
+      "school": "precision",
+      "label": "PRECISION",
+      "phrases": 28,
+      "notesPerBeat": 0.73,
+      "restShare": 0.28,
+      "holdShare": 0.04,
+      "chordShare": 0.08,
+      "families": 16
+    },
+    {
+      "school": "rush",
+      "label": "RUSH",
+      "phrases": 6,
+      "notesPerBeat": 0.87,
+      "restShare": 0.29,
+      "holdShare": 0.05,
+      "chordShare": 0,
+      "families": 5
+    },
+    {
+      "school": "wall",
+      "label": "WALL",
+      "phrases": 18,
+      "notesPerBeat": 0.79,
+      "restShare": 0.22,
+      "holdShare": 0.05,
+      "chordShare": 0.01,
+      "families": 8
+    },
+    {
+      "school": "trick",
+      "label": "TRICK",
+      "phrases": 26,
+      "notesPerBeat": 0.71,
+      "restShare": 0.32,
+      "holdShare": 0.1,
+      "chordShare": 0.02,
+      "families": 16
+    },
+    {
+      "school": "balance",
+      "label": "BALANCE",
+      "phrases": 0,
+      "notesPerBeat": 0,
+      "restShare": 0,
+      "holdShare": 0,
+      "chordShare": 0,
+      "families": 0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "esp",
+  "name": "ESPANHA",
+  "short": "ESP",
+  "crest": "crest_esp",
+  "description": "POSSE, CONDUÇÃO LONGA E PASSES",
+  "formation": "4-3-3",
+  "lineFormation": "3-4-3",
+  "rhythm": {"schools": ["flow", "precision"], "motif": "triangulo", "special": "vision-pass"},
+  "style": {"vertical": -0.08, "press": 8, "longShot": 0},
+  "kit": {"shirt": "#e08a86", "shirtShade": "#bd6763", "trim": "#e9cf83", "shorts": "#4d5f82", "shortsShade": "#3a4866", "socks": "#4d5f82", "socksShade": "#3a4866"},
+  "keeperKit": {"shirt": "#a6e0b8", "shirtShade": "#7eaa8b", "trim": "#29343e", "shorts": "#29343e", "shortsShade": "#1c232b", "socks": "#a6e0b8", "socksShade": "#7eaa8b", "gloves": "#f4efde"},
+  "arcade": {"kit": {"shirt": "#e3262f", "shirtShade": "#a8141c", "trim": "#ffd21f", "shorts": "#1b2a6b", "shortsShade": "#111b47", "socks": "#1b2a6b", "socksShade": "#111b47"}, "keeperKit": {"shirt": "#7dff5a", "shirtShade": "#5fc144", "trim": "#1c232b", "shorts": "#1c232b", "shortsShade": "#10141a", "socks": "#7dff5a", "socksShade": "#5fc144", "gloves": "#ffffff"}},
+  "alt": {"kit": {"shirt": "#f4efde", "shirtShade": "#c9c3b0", "trim": "#e08a86", "shorts": "#f4efde", "shortsShade": "#c9c3b0", "socks": "#e08a86", "socksShade": "#bd6763"}, "arcade": {"shirt": "#fafafa", "shirtShade": "#c9ced8", "trim": "#e3262f", "shorts": "#fafafa", "shortsShade": "#c3cbd8", "socks": "#e3262f", "socksShade": "#a8141c"}},
+  "players": [
+    {"number": 1, "name": "CANDADO", "role": "GK", "speed": 6.4, "appearance": {"body": "tall", "hair": "short", "skin": "#e8b48c", "hairColor": "#2a1d15"}},
+    {"number": 2, "name": "PERICO", "role": "RB", "speed": 7.1, "appearance": {"body": "normal", "hair": "curly", "skin": "#e8b48c", "hairColor": "#3a2a1e"}},
+    {"number": 3, "name": "ROCALLA", "role": "CB", "speed": 6.6, "appearance": {"body": "tall", "hair": "short", "skin": "#f0c09a", "hairColor": "#6b4a32"}},
+    {"number": 4, "name": "MURALLÓN", "role": "CB", "speed": 6.5, "appearance": {"body": "stocky", "hair": "bigode", "skin": "#e8b48c", "hairColor": "#1c1410"}},
+    {"number": 5, "name": "VELOZ", "role": "LB", "speed": 7.2, "appearance": {"body": "normal", "hair": "buzz", "skin": "#8d5a3b", "hairColor": "#1c1410"}},
+    {"number": 6, "name": "ANCLITA", "role": "DM", "speed": 6.8, "appearance": {"body": "normal", "hair": "short", "skin": "#f0c09a", "hairColor": "#3a2a1e"}},
+    {"number": 7, "name": "TIQUI", "role": "CM", "speed": 7.0, "appearance": {"body": "normal", "hair": "long", "skin": "#e8b48c", "hairColor": "#2a1d15"}},
+    {"number": 8, "name": "TACA", "role": "AM", "speed": 6.9, "appearance": {"body": "normal", "hair": "topete", "skin": "#e8b48c", "hairColor": "#1c1410"}},
+    {"number": 9, "name": "ARIETE", "role": "ST", "speed": 7.3, "appearance": {"body": "tall", "hair": "buzz", "skin": "#c98e6c", "hairColor": "#2a1d15"}},
+    {"number": 10, "name": "DUENDE", "role": "RW", "speed": 7.5, "appearance": {"body": "normal", "hair": "curly", "skin": "#f0c09a", "hairColor": "#8a5a2a"}},
+    {"number": 11, "name": "RELÁMPAGO", "role": "LW", "speed": 7.4, "appearance": {"body": "normal", "hair": "afro", "skin": "#5e3a26", "hairColor": "#1c1410"}}
+  ]
+}

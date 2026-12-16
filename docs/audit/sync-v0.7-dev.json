@@ -1,0 +1,49 @@
+{
+ "label": "v0.7-dev",
+ "audioContext": "running",
+ "clockOffset": {
+  "driftMsOver45s": 1.48,
+  "jitter": {
+   "n": 2701,
+   "mean": 2.2,
+   "p50": 1.92,
+   "p95": 5.13,
+   "min": 0,
+   "max": 18.01
+  }
+ },
+ "outputTimestampGapMs": {
+  "n": 2701,
+  "mean": -35.23,
+  "p50": -35.07,
+  "p95": -30.84,
+  "min": -41.66,
+  "max": -17.03
+ },
+ "music": {
+  "events": 1115,
+  "lateShare": 0
+ },
+ "renderAtTargetMs": {
+  "n": 27,
+  "mean": 8.26,
+  "p50": 7.37,
+  "p95": 16.5,
+  "min": 0.94,
+  "max": 16.68
+ },
+ "touch": {
+  "judged": 19,
+  "deltaMs": {
+   "n": 19,
+   "mean": 15.32,
+   "p50": 16,
+   "p95": 33,
+   "min": 1,
+   "max": 33
+  },
+  "judgements": {
+   "perfect": 19
+  }
+ }
+}

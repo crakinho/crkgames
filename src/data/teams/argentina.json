@@ -1,0 +1,28 @@
+{
+  "id": "arg",
+  "name": "ARGENTINA",
+  "short": "ARG",
+  "description": "TRIANGULAÇÕES, PASSE CURTO, ALTERNÂNCIA",
+  "crest": "crest_arg",
+  "formation": "4-3-3",
+  "rhythm": {"schools": ["precision", "rush"], "motif": "tabela", "special": "vision-pass"},
+  "style": {"vertical": 0.0, "press": 5, "longShot": 0},
+  "lineFormation": "4-4-2",
+  "kit": { "shirt": "#a5c8e6", "shirtShade": "#7fa3c6", "trim": "#f4efde", "shorts": "#4d5f82", "shortsShade": "#3a4866", "socks": "#f4efde", "socksShade": "#c9c3b0" },
+  "keeperKit": { "shirt": "#a0dca0", "shirtShade": "#79a779", "trim": "#29343e", "shorts": "#29343e", "shortsShade": "#1c232b", "socks": "#a0dca0", "socksShade": "#79a779", "gloves": "#e9cf83" },
+  "arcade": {"kit": {"shirt": "#6cbdff", "shirtShade": "#3b8fdc", "stripe": "#ffffff", "trim": "#1c2a5e", "shorts": "#1c2340", "shortsShade": "#10152a", "socks": "#f8f8f8", "socksShade": "#c3cbd8"}, "keeperKit": {"shirt": "#1fe08a", "shirtShade": "#17aa68", "trim": "#1c232b", "shorts": "#1c232b", "shortsShade": "#10141a", "socks": "#1fe08a", "socksShade": "#17aa68", "gloves": "#ffe14a"}},
+  "alt": {"kit": {"shirt": "#5e5a8a", "shirtShade": "#47446e", "trim": "#a5c8e6", "shorts": "#5e5a8a", "shortsShade": "#47446e", "socks": "#5e5a8a", "socksShade": "#47446e"}, "arcade": {"shirt": "#3a2a7a", "shirtShade": "#271c56", "trim": "#6cbdff", "shorts": "#3a2a7a", "shortsShade": "#271c56", "socks": "#3a2a7a", "socksShade": "#271c56"}},
+  "players": [
+    { "number": 1, "name": "EL MURO", "role": "GK", "speed": 6.4, "appearance": { "body": "tall", "hair": "long", "skin": "#f0c09a", "hairColor": "#3a2a1e" } },
+    { "number": 2, "name": "CARLITOS", "role": "RB", "speed": 7.1, "appearance": { "body": "normal", "hair": "short", "skin": "#e8b48c", "hairColor": "#6b4a32" } },
+    { "number": 3, "name": "CABEZA", "role": "CB", "speed": 6.5, "appearance": { "body": "tall", "hair": "buzz", "skin": "#f0c09a", "hairColor": "#2a1d15" } },
+    { "number": 4, "name": "MONTAÑA", "role": "CB", "speed": 6.4, "appearance": { "body": "stocky", "hair": "bigode", "skin": "#c98e6c", "hairColor": "#2a1d15" } },
+    { "number": 5, "name": "LUCHITO", "role": "LB", "speed": 7.2, "appearance": { "body": "normal", "hair": "curly", "skin": "#e8b48c", "hairColor": "#3a2a1e" } },
+    { "number": 6, "name": "NICOLITO", "role": "DM", "speed": 6.8, "appearance": { "body": "stocky", "hair": "short", "skin": "#f0c09a", "hairColor": "#8a5a2a" } },
+    { "number": 7, "name": "PABLITO", "role": "CM", "speed": 7.0, "appearance": { "body": "normal", "hair": "long", "skin": "#e8b48c", "hairColor": "#6b4a32" } },
+    { "number": 8, "name": "TONCITO", "role": "AM", "speed": 6.9, "appearance": { "body": "normal", "hair": "topete", "skin": "#c98e6c", "hairColor": "#1c1410" } },
+    { "number": 9, "name": "MARAVILLA", "role": "ST", "speed": 7.3, "appearance": { "body": "normal", "hair": "long", "skin": "#f0c09a", "hairColor": "#2a1d15" } },
+    { "number": 10, "name": "EL RAYO", "role": "RW", "speed": 7.6, "appearance": { "body": "tall", "hair": "afro", "skin": "#8d5a3b", "hairColor": "#1c1410" } },
+    { "number": 11, "name": "PEPITO", "role": "LW", "speed": 7.3, "appearance": { "body": "normal", "hair": "short", "skin": "#f0c09a", "hairColor": "#c9a15a" } }
+  ]
+}

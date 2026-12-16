@@ -1,0 +1,909 @@
+{
+ "method": "tests/simulation/identity.test.ts: each team at home against all 7 opponents, perfect agent, Reverse, Normal; styled vs neutral (team weights off); membership measured per side (0.11 P2). Seed set A = 11,12; seed set B = 21,22,23.",
+ "runs": {
+  "A-w15-125": {
+   "bra": {
+    "schools": [
+     "trick",
+     "groove"
+    ],
+    "styled": {
+     "attackPhrases": 505,
+     "main": 0.328,
+     "second": 0.246,
+     "distinct": 42,
+     "familyRepeat": 0.004,
+     "ownSpecialShare": 0.02,
+     "goalsFor": 3.571,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 486,
+     "main": 0.272,
+     "second": 0.188,
+     "distinct": 42,
+     "familyRepeat": 0.012,
+     "ownSpecialShare": 0.027,
+     "goalsFor": 2.714,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.206,
+    "secondGain": 0.309
+   },
+   "arg": {
+    "schools": [
+     "precision",
+     "rush"
+    ],
+    "styled": {
+     "attackPhrases": 491,
+     "main": 0.354,
+     "second": 0.171,
+     "distinct": 42,
+     "familyRepeat": 0.027,
+     "ownSpecialShare": 0.014,
+     "goalsFor": 3.286,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 466,
+     "main": 0.308,
+     "second": 0.193,
+     "distinct": 41,
+     "familyRepeat": 0.017,
+     "ownSpecialShare": 0.002,
+     "goalsFor": 2.714,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.149,
+    "secondGain": -0.114
+   },
+   "ger": {
+    "schools": [
+     "power",
+     "balance"
+    ],
+    "styled": {
+     "attackPhrases": 457,
+     "main": 0.132,
+     "second": 0.281,
+     "distinct": 41,
+     "familyRepeat": 0.02,
+     "ownSpecialShare": 0.024,
+     "goalsFor": 3.143,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 487,
+     "main": 0.123,
+     "second": 0.266,
+     "distinct": 41,
+     "familyRepeat": 0.012,
+     "ownSpecialShare": 0.029,
+     "goalsFor": 2.714,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.073,
+    "secondGain": 0.056
+   },
+   "ita": {
+    "schools": [
+     "wall",
+     "precision"
+    ],
+    "styled": {
+     "attackPhrases": 482,
+     "main": 0.29,
+     "second": 0.321,
+     "distinct": 42,
+     "familyRepeat": 0.027,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.143,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 484,
+     "main": 0.232,
+     "second": 0.305,
+     "distinct": 42,
+     "familyRepeat": 0.014,
+     "ownSpecialShare": 0,
+     "goalsFor": 2.786,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.25,
+    "secondGain": 0.052
+   },
+   "esp": {
+    "schools": [
+     "flow",
+     "precision"
+    ],
+    "styled": {
+     "attackPhrases": 492,
+     "main": 0.228,
+     "second": 0.293,
+     "distinct": 42,
+     "familyRepeat": 0.02,
+     "ownSpecialShare": 0.006,
+     "goalsFor": 3.429,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 486,
+     "main": 0.188,
+     "second": 0.306,
+     "distinct": 42,
+     "familyRepeat": 0.008,
+     "ownSpecialShare": 0.01,
+     "goalsFor": 2.5,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.213,
+    "secondGain": -0.042
+   },
+   "fra": {
+    "schools": [
+     "power",
+     "rush"
+    ],
+    "styled": {
+     "attackPhrases": 481,
+     "main": 0.119,
+     "second": 0.202,
+     "distinct": 42,
+     "familyRepeat": 0.033,
+     "ownSpecialShare": 0.031,
+     "goalsFor": 4.071,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 466,
+     "main": 0.111,
+     "second": 0.17,
+     "distinct": 41,
+     "familyRepeat": 0.017,
+     "ownSpecialShare": 0.017,
+     "goalsFor": 2.643,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.072,
+    "secondGain": 0.188
+   },
+   "jpn": {
+    "schools": [
+     "rush",
+     "flow"
+    ],
+    "styled": {
+     "attackPhrases": 486,
+     "main": 0.216,
+     "second": 0.2,
+     "distinct": 41,
+     "familyRepeat": 0.012,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.5,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 491,
+     "main": 0.173,
+     "second": 0.204,
+     "distinct": 41,
+     "familyRepeat": 0.016,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.071,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.249,
+    "secondGain": -0.02
+   },
+   "ned": {
+    "schools": [
+     "balance",
+     "trick"
+    ],
+    "styled": {
+     "attackPhrases": 473,
+     "main": 0.31,
+     "second": 0.224,
+     "distinct": 40,
+     "familyRepeat": 0.032,
+     "ownSpecialShare": 0.002,
+     "goalsFor": 2.143,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 494,
+     "main": 0.281,
+     "second": 0.266,
+     "distinct": 42,
+     "familyRepeat": 0.014,
+     "ownSpecialShare": 0.004,
+     "goalsFor": 2.786,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.103,
+    "secondGain": -0.158
+   }
+  },
+  "A-w3-2": {
+   "bra": {
+    "schools": [
+     "trick",
+     "groove"
+    ],
+    "styled": {
+     "attackPhrases": 478,
+     "main": 0.374,
+     "second": 0.312,
+     "distinct": 42,
+     "familyRepeat": 0.015,
+     "ownSpecialShare": 0.031,
+     "goalsFor": 3.857,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 486,
+     "main": 0.256,
+     "second": 0.198,
+     "distinct": 41,
+     "familyRepeat": 0.027,
+     "ownSpecialShare": 0.025,
+     "goalsFor": 2.929,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.461,
+    "secondGain": 0.576
+   },
+   "arg": {
+    "schools": [
+     "precision",
+     "rush"
+    ],
+    "styled": {
+     "attackPhrases": 489,
+     "main": 0.407,
+     "second": 0.217,
+     "distinct": 42,
+     "familyRepeat": 0.027,
+     "ownSpecialShare": 0.012,
+     "goalsFor": 3.357,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 489,
+     "main": 0.275,
+     "second": 0.182,
+     "distinct": 41,
+     "familyRepeat": 0.016,
+     "ownSpecialShare": 0.002,
+     "goalsFor": 2.857,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.48,
+    "secondGain": 0.192
+   },
+   "ger": {
+    "schools": [
+     "power",
+     "balance"
+    ],
+    "styled": {
+     "attackPhrases": 475,
+     "main": 0.154,
+     "second": 0.314,
+     "distinct": 42,
+     "familyRepeat": 0.025,
+     "ownSpecialShare": 0.034,
+     "goalsFor": 3.143,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 480,
+     "main": 0.124,
+     "second": 0.247,
+     "distinct": 42,
+     "familyRepeat": 0.035,
+     "ownSpecialShare": 0.031,
+     "goalsFor": 2.714,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.242,
+    "secondGain": 0.271
+   },
+   "ita": {
+    "schools": [
+     "wall",
+     "precision"
+    ],
+    "styled": {
+     "attackPhrases": 478,
+     "main": 0.433,
+     "second": 0.418,
+     "distinct": 42,
+     "familyRepeat": 0.029,
+     "ownSpecialShare": 0,
+     "goalsFor": 2.786,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 482,
+     "main": 0.25,
+     "second": 0.314,
+     "distinct": 42,
+     "familyRepeat": 0.029,
+     "ownSpecialShare": 0,
+     "goalsFor": 2.786,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.732,
+    "secondGain": 0.331
+   },
+   "esp": {
+    "schools": [
+     "flow",
+     "precision"
+    ],
+    "styled": {
+     "attackPhrases": 495,
+     "main": 0.284,
+     "second": 0.352,
+     "distinct": 42,
+     "familyRepeat": 0.045,
+     "ownSpecialShare": 0.006,
+     "goalsFor": 3.714,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 481,
+     "main": 0.215,
+     "second": 0.303,
+     "distinct": 42,
+     "familyRepeat": 0.035,
+     "ownSpecialShare": 0.017,
+     "goalsFor": 2.857,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.321,
+    "secondGain": 0.162
+   },
+   "fra": {
+    "schools": [
+     "power",
+     "rush"
+    ],
+    "styled": {
+     "attackPhrases": 473,
+     "main": 0.155,
+     "second": 0.235,
+     "distinct": 40,
+     "familyRepeat": 0.034,
+     "ownSpecialShare": 0.049,
+     "goalsFor": 3,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 478,
+     "main": 0.1,
+     "second": 0.176,
+     "distinct": 42,
+     "familyRepeat": 0.034,
+     "ownSpecialShare": 0.021,
+     "goalsFor": 3.071,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.55,
+    "secondGain": 0.335
+   },
+   "jpn": {
+    "schools": [
+     "rush",
+     "flow"
+    ],
+    "styled": {
+     "attackPhrases": 462,
+     "main": 0.258,
+     "second": 0.277,
+     "distinct": 40,
+     "familyRepeat": 0.035,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.286,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 463,
+     "main": 0.164,
+     "second": 0.213,
+     "distinct": 41,
+     "familyRepeat": 0.03,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.071,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.573,
+    "secondGain": 0.3
+   },
+   "ned": {
+    "schools": [
+     "balance",
+     "trick"
+    ],
+    "styled": {
+     "attackPhrases": 484,
+     "main": 0.361,
+     "second": 0.251,
+     "distinct": 42,
+     "familyRepeat": 0.029,
+     "ownSpecialShare": 0.004,
+     "goalsFor": 2.857,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 481,
+     "main": 0.248,
+     "second": 0.253,
+     "distinct": 42,
+     "familyRepeat": 0.029,
+     "ownSpecialShare": 0.006,
+     "goalsFor": 2.714,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.456,
+    "secondGain": -0.008
+   }
+  },
+  "B-w15-125": {
+   "bra": {
+    "schools": [
+     "trick",
+     "groove"
+    ],
+    "styled": {
+     "attackPhrases": 720,
+     "main": 0.317,
+     "second": 0.272,
+     "distinct": 42,
+     "familyRepeat": 0.024,
+     "ownSpecialShare": 0.031,
+     "goalsFor": 3.619,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 746,
+     "main": 0.276,
+     "second": 0.259,
+     "distinct": 42,
+     "familyRepeat": 0.016,
+     "ownSpecialShare": 0.008,
+     "goalsFor": 3.095,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.149,
+    "secondGain": 0.05
+   },
+   "arg": {
+    "schools": [
+     "precision",
+     "rush"
+    ],
+    "styled": {
+     "attackPhrases": 720,
+     "main": 0.355,
+     "second": 0.196,
+     "distinct": 42,
+     "familyRepeat": 0.022,
+     "ownSpecialShare": 0.015,
+     "goalsFor": 3.571,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 729,
+     "main": 0.308,
+     "second": 0.159,
+     "distinct": 42,
+     "familyRepeat": 0.026,
+     "ownSpecialShare": 0.007,
+     "goalsFor": 2.667,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.153,
+    "secondGain": 0.233
+   },
+   "ger": {
+    "schools": [
+     "power",
+     "balance"
+    ],
+    "styled": {
+     "attackPhrases": 706,
+     "main": 0.138,
+     "second": 0.253,
+     "distinct": 42,
+     "familyRepeat": 0.026,
+     "ownSpecialShare": 0.033,
+     "goalsFor": 2.857,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 743,
+     "main": 0.106,
+     "second": 0.27,
+     "distinct": 42,
+     "familyRepeat": 0.016,
+     "ownSpecialShare": 0.036,
+     "goalsFor": 3.048,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.302,
+    "secondGain": -0.063
+   },
+   "ita": {
+    "schools": [
+     "wall",
+     "precision"
+    ],
+    "styled": {
+     "attackPhrases": 741,
+     "main": 0.321,
+     "second": 0.321,
+     "distinct": 42,
+     "familyRepeat": 0.036,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.286,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 746,
+     "main": 0.233,
+     "second": 0.302,
+     "distinct": 42,
+     "familyRepeat": 0.013,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.095,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.378,
+    "secondGain": 0.063
+   },
+   "esp": {
+    "schools": [
+     "flow",
+     "precision"
+    ],
+    "styled": {
+     "attackPhrases": 718,
+     "main": 0.256,
+     "second": 0.331,
+     "distinct": 41,
+     "familyRepeat": 0.028,
+     "ownSpecialShare": 0.014,
+     "goalsFor": 3.381,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 743,
+     "main": 0.233,
+     "second": 0.298,
+     "distinct": 41,
+     "familyRepeat": 0.015,
+     "ownSpecialShare": 0.008,
+     "goalsFor": 2.952,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.099,
+    "secondGain": 0.111
+   },
+   "fra": {
+    "schools": [
+     "power",
+     "rush"
+    ],
+    "styled": {
+     "attackPhrases": 733,
+     "main": 0.143,
+     "second": 0.176,
+     "distinct": 42,
+     "familyRepeat": 0.023,
+     "ownSpecialShare": 0.027,
+     "goalsFor": 2.905,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 728,
+     "main": 0.108,
+     "second": 0.168,
+     "distinct": 42,
+     "familyRepeat": 0.025,
+     "ownSpecialShare": 0.022,
+     "goalsFor": 3.143,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.324,
+    "secondGain": 0.048
+   },
+   "jpn": {
+    "schools": [
+     "rush",
+     "flow"
+    ],
+    "styled": {
+     "attackPhrases": 701,
+     "main": 0.23,
+     "second": 0.232,
+     "distinct": 42,
+     "familyRepeat": 0.017,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.476,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 724,
+     "main": 0.167,
+     "second": 0.211,
+     "distinct": 42,
+     "familyRepeat": 0.024,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.333,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.377,
+    "secondGain": 0.1
+   },
+   "ned": {
+    "schools": [
+     "balance",
+     "trick"
+    ],
+    "styled": {
+     "attackPhrases": 723,
+     "main": 0.283,
+     "second": 0.25,
+     "distinct": 42,
+     "familyRepeat": 0.026,
+     "ownSpecialShare": 0.001,
+     "goalsFor": 2.571,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 733,
+     "main": 0.268,
+     "second": 0.271,
+     "distinct": 42,
+     "familyRepeat": 0.015,
+     "ownSpecialShare": 0.007,
+     "goalsFor": 2.857,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.056,
+    "secondGain": -0.077
+   }
+  },
+  "B-w3-2": {
+   "bra": {
+    "schools": [
+     "trick",
+     "groove"
+    ],
+    "styled": {
+     "attackPhrases": 727,
+     "main": 0.391,
+     "second": 0.333,
+     "distinct": 40,
+     "familyRepeat": 0.014,
+     "ownSpecialShare": 0.03,
+     "goalsFor": 3.333,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 748,
+     "main": 0.278,
+     "second": 0.251,
+     "distinct": 41,
+     "familyRepeat": 0.02,
+     "ownSpecialShare": 0.021,
+     "goalsFor": 2.857,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.406,
+    "secondGain": 0.327
+   },
+   "arg": {
+    "schools": [
+     "precision",
+     "rush"
+    ],
+    "styled": {
+     "attackPhrases": 696,
+     "main": 0.382,
+     "second": 0.25,
+     "distinct": 42,
+     "familyRepeat": 0.033,
+     "ownSpecialShare": 0.007,
+     "goalsFor": 2.619,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 727,
+     "main": 0.306,
+     "second": 0.157,
+     "distinct": 42,
+     "familyRepeat": 0.029,
+     "ownSpecialShare": 0.006,
+     "goalsFor": 2.952,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.248,
+    "secondGain": 0.592
+   },
+   "ger": {
+    "schools": [
+     "power",
+     "balance"
+    ],
+    "styled": {
+     "attackPhrases": 705,
+     "main": 0.199,
+     "second": 0.321,
+     "distinct": 42,
+     "familyRepeat": 0.023,
+     "ownSpecialShare": 0.043,
+     "goalsFor": 2.857,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 730,
+     "main": 0.085,
+     "second": 0.279,
+     "distinct": 41,
+     "familyRepeat": 0.018,
+     "ownSpecialShare": 0.026,
+     "goalsFor": 2.857,
+     "goalsAgainst": 0
+    },
+    "mainGain": 1.341,
+    "secondGain": 0.151
+   },
+   "ita": {
+    "schools": [
+     "wall",
+     "precision"
+    ],
+    "styled": {
+     "attackPhrases": 722,
+     "main": 0.389,
+     "second": 0.394,
+     "distinct": 42,
+     "familyRepeat": 0.031,
+     "ownSpecialShare": 0,
+     "goalsFor": 3,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 738,
+     "main": 0.24,
+     "second": 0.291,
+     "distinct": 41,
+     "familyRepeat": 0.022,
+     "ownSpecialShare": 0,
+     "goalsFor": 2.952,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.621,
+    "secondGain": 0.354
+   },
+   "esp": {
+    "schools": [
+     "flow",
+     "precision"
+    ],
+    "styled": {
+     "attackPhrases": 717,
+     "main": 0.317,
+     "second": 0.325,
+     "distinct": 42,
+     "familyRepeat": 0.022,
+     "ownSpecialShare": 0.007,
+     "goalsFor": 3.381,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 735,
+     "main": 0.244,
+     "second": 0.281,
+     "distinct": 41,
+     "familyRepeat": 0.02,
+     "ownSpecialShare": 0.014,
+     "goalsFor": 2.619,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.299,
+    "secondGain": 0.157
+   },
+   "fra": {
+    "schools": [
+     "power",
+     "rush"
+    ],
+    "styled": {
+     "attackPhrases": 709,
+     "main": 0.193,
+     "second": 0.21,
+     "distinct": 41,
+     "familyRepeat": 0.027,
+     "ownSpecialShare": 0.045,
+     "goalsFor": 3.143,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 733,
+     "main": 0.099,
+     "second": 0.175,
+     "distinct": 42,
+     "familyRepeat": 0.022,
+     "ownSpecialShare": 0.012,
+     "goalsFor": 3.333,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.949,
+    "secondGain": 0.2
+   },
+   "jpn": {
+    "schools": [
+     "rush",
+     "flow"
+    ],
+    "styled": {
+     "attackPhrases": 694,
+     "main": 0.327,
+     "second": 0.274,
+     "distinct": 42,
+     "familyRepeat": 0.033,
+     "ownSpecialShare": 0,
+     "goalsFor": 2.714,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 742,
+     "main": 0.175,
+     "second": 0.236,
+     "distinct": 42,
+     "familyRepeat": 0.02,
+     "ownSpecialShare": 0,
+     "goalsFor": 3.81,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.869,
+    "secondGain": 0.161
+   },
+   "ned": {
+    "schools": [
+     "balance",
+     "trick"
+    ],
+    "styled": {
+     "attackPhrases": 726,
+     "main": 0.345,
+     "second": 0.262,
+     "distinct": 42,
+     "familyRepeat": 0.022,
+     "ownSpecialShare": 0.008,
+     "goalsFor": 3.238,
+     "goalsAgainst": 0
+    },
+    "neutral": {
+     "attackPhrases": 728,
+     "main": 0.274,
+     "second": 0.282,
+     "distinct": 41,
+     "familyRepeat": 0.021,
+     "ownSpecialShare": 0.004,
+     "goalsFor": 2.714,
+     "goalsAgainst": 0
+    },
+    "mainGain": 0.259,
+    "secondGain": -0.071
+   }
+  }
+ }
+}

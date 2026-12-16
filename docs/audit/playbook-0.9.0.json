@@ -1,0 +1,68 @@
+{
+ "easy": {
+  "0.9": {
+   "notesPerMin": 67.33,
+   "idle": 9.77,
+   "phrases": 48.67,
+   "uniquePhrases": 28,
+   "familyRepeat": 0.03,
+   "phraseBeats": 6.4,
+   "phraseShare": 0.96,
+   "goals": "3-0 1-0 1-0"
+  },
+  "0.8": {
+   "notesPerMin": 62.33,
+   "idle": 12.73,
+   "phrases": 0,
+   "uniquePhrases": 0,
+   "familyRepeat": 0,
+   "phraseBeats": 0,
+   "phraseShare": 0,
+   "goals": "0-0 3-0 1-0"
+  }
+ },
+ "normal": {
+  "0.9": {
+   "notesPerMin": 86,
+   "idle": 17.13,
+   "phrases": 55.67,
+   "uniquePhrases": 33,
+   "familyRepeat": 0,
+   "phraseBeats": 6.47,
+   "phraseShare": 0.97,
+   "goals": "1-0 3-0 2-0"
+  },
+  "0.8": {
+   "notesPerMin": 83,
+   "idle": 12.03,
+   "phrases": 0,
+   "uniquePhrases": 0,
+   "familyRepeat": 0,
+   "phraseBeats": 0,
+   "phraseShare": 0,
+   "goals": "2-0 6-0 2-0"
+  }
+ },
+ "hard": {
+  "0.9": {
+   "notesPerMin": 139.33,
+   "idle": 19.67,
+   "phrases": 69.33,
+   "uniquePhrases": 35,
+   "familyRepeat": 0.01,
+   "phraseBeats": 6.27,
+   "phraseShare": 0.98,
+   "goals": "4-0 2-0 2-0"
+  },
+  "0.8": {
+   "notesPerMin": 148,
+   "idle": 14.33,
+   "phrases": 0,
+   "uniquePhrases": 0,
+   "familyRepeat": 0,
+   "phraseBeats": 0,
+   "phraseShare": 0,
+   "goals": "2-1 1-0 2-0"
+  }
+ }
+}

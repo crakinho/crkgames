@@ -1,0 +1,28 @@
+{
+  "id": "ger",
+  "name": "ALEMANHA",
+  "short": "ALE",
+  "crest": "crest_ger",
+  "description": "ACORDES, ESTRUTURA E CHUTES FORTES",
+  "formation": "4-3-3",
+  "lineFormation": "4-4-2",
+  "rhythm": {"schools": ["power", "balance"], "motif": "canhao", "special": "power-shot"},
+  "style": {"vertical": 0.04, "press": 0, "longShot": 3},
+  "kit": {"shirt": "#ecebe6", "shirtShade": "#c9c6bd", "trim": "#2a2d33", "shorts": "#2a2d33", "shortsShade": "#1c1f24", "socks": "#ecebe6", "socksShade": "#c9c6bd"},
+  "keeperKit": {"shirt": "#9ad6c0", "shirtShade": "#72b39c", "trim": "#29343e", "shorts": "#29343e", "shortsShade": "#1c232b", "socks": "#9ad6c0", "socksShade": "#72b39c", "gloves": "#f4efde"},
+  "arcade": {"kit": {"shirt": "#fafafa", "shirtShade": "#c9ced8", "trim": "#15171c", "shorts": "#15171c", "shortsShade": "#0b0c0f", "socks": "#fafafa", "socksShade": "#c3cbd8"}, "keeperKit": {"shirt": "#2fd3a6", "shirtShade": "#1a9e7a", "trim": "#1c232b", "shorts": "#1c232b", "shortsShade": "#10141a", "socks": "#2fd3a6", "socksShade": "#1a9e7a", "gloves": "#ffffff"}},
+  "alt": {"kit": {"shirt": "#6a6e78", "shirtShade": "#50535c", "trim": "#e9cf83", "shorts": "#6a6e78", "shortsShade": "#50535c", "socks": "#6a6e78", "socksShade": "#50535c"}, "arcade": {"shirt": "#26282f", "shirtShade": "#15161b", "trim": "#ffd21f", "shorts": "#26282f", "shortsShade": "#15161b", "socks": "#26282f", "socksShade": "#15161b"}},
+  "players": [
+    {"number": 1, "name": "KLOTZMANN", "role": "GK", "speed": 6.4, "appearance": {"body": "tall", "hair": "short", "skin": "#f0c09a", "hairColor": "#e6c878"}},
+    {"number": 2, "name": "FLINK", "role": "RB", "speed": 7.1, "appearance": {"body": "normal", "hair": "buzz", "skin": "#c98e6c", "hairColor": "#2a1d15"}},
+    {"number": 3, "name": "EISENBERG", "role": "CB", "speed": 6.6, "appearance": {"body": "tall", "hair": "short", "skin": "#f0c09a", "hairColor": "#6b4a32"}},
+    {"number": 4, "name": "BRUMMER", "role": "CB", "speed": 6.5, "appearance": {"body": "stocky", "hair": "buzz", "skin": "#8d5a3b", "hairColor": "#1c1410"}},
+    {"number": 5, "name": "WINKEL", "role": "LB", "speed": 7.2, "appearance": {"body": "normal", "hair": "curly", "skin": "#e8b48c", "hairColor": "#8a5a2a"}},
+    {"number": 6, "name": "HAMMERL", "role": "DM", "speed": 6.8, "appearance": {"body": "stocky", "hair": "short", "skin": "#f0c09a", "hairColor": "#c9a15a"}},
+    {"number": 7, "name": "TAKTMANN", "role": "CM", "speed": 7.0, "appearance": {"body": "normal", "hair": "topete", "skin": "#e8b48c", "hairColor": "#3a2a1e"}},
+    {"number": 8, "name": "KNALLER", "role": "AM", "speed": 6.9, "appearance": {"body": "tall", "hair": "long", "skin": "#f0c09a", "hairColor": "#e6c878"}},
+    {"number": 9, "name": "DONNER", "role": "ST", "speed": 7.3, "appearance": {"body": "tall", "hair": "buzz", "skin": "#5e3a26", "hairColor": "#1c1410"}},
+    {"number": 10, "name": "BLITZEL", "role": "RW", "speed": 7.5, "appearance": {"body": "normal", "hair": "afro", "skin": "#8d5a3b", "hairColor": "#1c1410"}},
+    {"number": 11, "name": "SPRINGER", "role": "LW", "speed": 7.4, "appearance": {"body": "normal", "hair": "short", "skin": "#f0c09a", "hairColor": "#a8502a"}}
+  ]
+}

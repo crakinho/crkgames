@@ -1,0 +1,33 @@
+{
+  "name": "perfect-90",
+  "version": "0.6.6",
+  "private": true,
+  "type": "module",
+  "description": "Perfect 90 â€” futebol arcade de ritmo e sintonia coletiva",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "sim": "vitest run tests/simulation --reporter=verbose",
+    "assets": "node tools/generate-assets/build-assets.mjs",
+    "sim:report": "REPORT=1 vitest run tests/simulation/report.test.ts",
+    "sim:audit": "AUDIT=1 vitest run tests/simulation/audit.test.ts",
+    "perf": "node tools/perf/perf.mjs",
+    "sync": "node tools/perf/sync.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.15.30",
+    "pngjs": "^7.0.0",
+    "three": "^0.170.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.1",
+    "vitest": "3.2.4"
+  }
+}

@@ -1,0 +1,44 @@
+{
+ "easy": {
+  "notesPerMin": 68,
+  "groupsPerMin": 68,
+  "passMs": 638,
+  "flightSpeed": 17,
+  "playerSpeed": 3.72,
+  "sprintSpeed": 7.6,
+  "carrierSpeed": 3.78,
+  "possPerMin": 6.33,
+  "shotsPerMin": 3.22,
+  "idle": 27.7,
+  "play": 86.2,
+  "goals": "1-0 2-0 1-0"
+ },
+ "normal": {
+  "notesPerMin": 97,
+  "groupsPerMin": 95,
+  "passMs": 587,
+  "flightSpeed": 19.5,
+  "playerSpeed": 4.66,
+  "sprintSpeed": 8.94,
+  "carrierSpeed": 5.09,
+  "possPerMin": 6.89,
+  "shotsPerMin": 3.56,
+  "idle": 25,
+  "play": 84.5,
+  "goals": "3-0 2-0 2-0"
+ },
+ "hard": {
+  "notesPerMin": 150,
+  "groupsPerMin": 144,
+  "passMs": 474,
+  "flightSpeed": 21.2,
+  "playerSpeed": 5.27,
+  "sprintSpeed": 10.51,
+  "carrierSpeed": 5.54,
+  "possPerMin": 9.78,
+  "shotsPerMin": 3.22,
+  "idle": 21.9,
+  "play": 86.5,
+  "goals": "1-0 3-0 2-0"
+ }
+}

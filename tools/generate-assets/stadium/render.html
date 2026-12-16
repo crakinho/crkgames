@@ -1,0 +1,28 @@
+<!doctype html><html><body style="margin:0"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three"
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
+const P = window.PARAMS
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(1)
+renderer.setSize(P.w, P.h)
+renderer.setClearColor(0x000000, 0)
+document.body.appendChild(renderer.domElement)
+const scene = new THREE.Scene()
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f7ea8, 2.3))
+const sun = new THREE.DirectionalLight(0xffffff, 2.2)
+sun.position.set(-30, 60, 50)
+scene.add(sun)
+window.renderStand = async (name) => {
+  const g = await new GLTFLoader().loadAsync(`/models/${name}.glb`)
+  g.scene.traverse((o) => { if (o.isMesh) { const c = o.material.color; o.material = new THREE.MeshLambertMaterial({ color: c, emissive: o.material.emissive, vertexColors: false }) } })
+  scene.add(g.scene)
+  const cam = new THREE.OrthographicCamera(-P.mw / 2, P.mw / 2, P.mh * 0.85, -P.mh * 0.15, 0.1, 400)
+  cam.position.set(0, 14, 60)
+  cam.lookAt(0, 6, 0)
+  renderer.render(scene, cam)
+  scene.remove(g.scene)
+  return renderer.domElement.toDataURL("image/png")
+}
+window.ready = true
+</script></body></html>

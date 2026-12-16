@@ -1,0 +1,28 @@
+{
+  "id": "jpn",
+  "name": "JAPÃO",
+  "short": "JPN",
+  "crest": "crest_jpn",
+  "description": "MOVIMENTAÇÃO, ALTERNÂNCIA E CONTINUIDADE",
+  "formation": "4-3-3",
+  "lineFormation": "3-4-3",
+  "rhythm": {"schools": ["rush", "flow"], "motif": "corredor", "special": "total-press"},
+  "style": {"vertical": 0.05, "press": 10, "longShot": 0},
+  "kit": {"shirt": "#6f86c9", "shirtShade": "#5569a8", "trim": "#f4efde", "shorts": "#f4efde", "shortsShade": "#c9c3b0", "socks": "#6f86c9", "socksShade": "#5569a8"},
+  "keeperKit": {"shirt": "#bfe6a6", "shirtShade": "#98c27e", "trim": "#29343e", "shorts": "#29343e", "shortsShade": "#1c232b", "socks": "#bfe6a6", "socksShade": "#98c27e", "gloves": "#f4efde"},
+  "arcade": {"kit": {"shirt": "#1638c8", "shirtShade": "#0e2690", "trim": "#ffffff", "shorts": "#f8f8f8", "shortsShade": "#c3cbd8", "socks": "#1638c8", "socksShade": "#0e2690"}, "keeperKit": {"shirt": "#4dffb4", "shirtShade": "#1fc480", "trim": "#1c232b", "shorts": "#1c232b", "shortsShade": "#10141a", "socks": "#4dffb4", "socksShade": "#1fc480", "gloves": "#1c232b"}},
+  "alt": {"kit": {"shirt": "#f4efde", "shirtShade": "#c9c3b0", "trim": "#6f86c9", "shorts": "#6f86c9", "shortsShade": "#5569a8", "socks": "#f4efde", "socksShade": "#c9c3b0"}, "arcade": {"shirt": "#fafafa", "shirtShade": "#c9ced8", "trim": "#1638c8", "shorts": "#1638c8", "shortsShade": "#0e2690", "socks": "#fafafa", "socksShade": "#c3cbd8"}},
+  "players": [
+    {"number": 1, "name": "KABEMARU", "role": "GK", "speed": 6.4, "appearance": {"body": "tall", "hair": "short", "skin": "#e8b48c", "hairColor": "#1c1410"}},
+    {"number": 2, "name": "HAYATE", "role": "RB", "speed": 7.3, "appearance": {"body": "normal", "hair": "buzz", "skin": "#e8b48c", "hairColor": "#1c1410"}},
+    {"number": 3, "name": "IWAMARU", "role": "CB", "speed": 6.6, "appearance": {"body": "tall", "hair": "short", "skin": "#f0c09a", "hairColor": "#1c1410"}},
+    {"number": 4, "name": "GANKO", "role": "CB", "speed": 6.5, "appearance": {"body": "stocky", "hair": "buzz", "skin": "#e8b48c", "hairColor": "#2a1d15"}},
+    {"number": 5, "name": "TSUBAME", "role": "LB", "speed": 7.3, "appearance": {"body": "normal", "hair": "long", "skin": "#f0c09a", "hairColor": "#1c1410"}},
+    {"number": 6, "name": "KUSABI", "role": "DM", "speed": 7.0, "appearance": {"body": "normal", "hair": "short", "skin": "#e8b48c", "hairColor": "#1c1410"}},
+    {"number": 7, "name": "NAGARE", "role": "CM", "speed": 7.1, "appearance": {"body": "normal", "hair": "topete", "skin": "#f0c09a", "hairColor": "#3a2a1e"}},
+    {"number": 8, "name": "KAZEMARU", "role": "AM", "speed": 7.0, "appearance": {"body": "normal", "hair": "curly", "skin": "#e8b48c", "hairColor": "#1c1410"}},
+    {"number": 9, "name": "IKAZUCHI", "role": "ST", "speed": 7.2, "appearance": {"body": "normal", "hair": "short", "skin": "#c98e6c", "hairColor": "#1c1410"}},
+    {"number": 10, "name": "HIBANA", "role": "RW", "speed": 7.6, "appearance": {"body": "normal", "hair": "topete", "skin": "#f0c09a", "hairColor": "#8a5a2a"}},
+    {"number": 11, "name": "SHIPPU", "role": "LW", "speed": 7.5, "appearance": {"body": "normal", "hair": "long", "skin": "#e8b48c", "hairColor": "#1c1410"}}
+  ]
+}

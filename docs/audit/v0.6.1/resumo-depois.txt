@@ -1,0 +1,583 @@
+=== v061-final.json
+{
+ "celula easy/intermediate": "gols 1.42x1.50 · chutes 4.9x4.2 · GC 0.8x1.7 · sem pên 92%",
+ "celula easy/advanced": "gols 2.75x0.08 · chutes 5.4x2.3 · GC 0.6x1.5 · sem pên 100%",
+ "celula easy/perfect": "gols 4.25x0.00 · chutes 5.9x2.4 · GC 1.1x1.5 · sem pên 100%",
+ "celula normal/intermediate": "gols 1.42x1.58 · chutes 4.7x4.6 · GC 1.3x2.0 · sem pên 75%",
+ "celula normal/advanced": "gols 3.67x0.08 · chutes 8.7x2.3 · GC 1.7x1.2 · sem pên 83%",
+ "celula normal/perfect": "gols 5.67x0.00 · chutes 10.3x1.0 · GC 2.5x0.7 · sem pên 83%",
+ "celula hard/intermediate": "gols 1.00x2.25 · chutes 2.6x7.1 · GC 0.8x3.6 · sem pên 100%",
+ "celula hard/advanced": "gols 4.75x0.17 · chutes 8.1x3.3 · GC 3.6x1.0 · sem pên 58%",
+ "celula hard/perfect": "gols 7.50x0.00 · chutes 10.3x1.5 · GC 4.8x0.3 · sem pên 58%",
+ "easy": {
+  "ataquesUsuario": "5.7",
+  "ataquesCPU": "3.8",
+  "movimentosCPU": "6.2",
+  "possesCPU": "5.4",
+  "duracaoPosseCPU": "12.5 s",
+  "recuperacoesUsuarioPorPartida": {
+   "defesa do goleiro": 2.16,
+   "DISPUTA certa": 0.06,
+   "reinício": 0.71,
+   "bola solta": 0.41,
+   "defesa certa contra o drible": 0.81,
+   "passe interceptado": 1.24,
+   "CARRINHO certo": 0.15
+  },
+  "recuperacoesCPUPorPartida": {
+   "passe interceptado": 0.67,
+   "bola solta": 1.57,
+   "reinício": 3.39,
+   "desarme após erros seguidos": 0.06,
+   "SUPER CORRIDA perdida": 0.06
+  },
+  "partidas": 36,
+  "golsUsuario": "2.81",
+  "golsCPU": "0.53",
+  "golsTotal": "3.33",
+  "chutesUsuario": "5.4",
+  "chutesCPU": "3.0",
+  "grandesChancesUsuario": "0.8",
+  "grandesChancesCPU": "1.6",
+  "alternancias": "11.1",
+  "posseUsuario": "67%",
+  "faltas": "0.06",
+  "penaltisPorPartida": "0.03",
+  "semPenalti": "97%",
+  "penaltisUsuario": 1,
+  "penaltisCPU": 0,
+  "conversao": "100%",
+  "conversaoPorTier": {
+   "perfect": "1/1"
+  },
+  "faltasDuplicadas": 0,
+  "holdPorPista": [
+   "17.1%",
+   "20.2%",
+   "19.2%",
+   "14.3%"
+  ],
+  "holdElegiveisPorPista": [
+   "18.4%",
+   "22.9%",
+   "19.4%",
+   "20.0%"
+  ],
+  "holdPorAcao": {
+   "pass:balanço": 198,
+   "carry:frase": 129,
+   "press:frase": 88,
+   "dribble:balanço": 59,
+   "shot:frase": 21,
+   "duel:balanço": 29,
+   "mark:balanço": 154,
+   "dribble:frase": 17,
+   "shot:balanço": 31,
+   "press:balanço": 5,
+   "slide:balanço": 25,
+   "mark:frase": 3,
+   "carry:balanço": 2,
+   "pass:frase": 11,
+   "duel:frase": 1
+  },
+  "acordes": "0.0",
+  "causasFalta": {
+   "último homem derruba o driblador [área] → pênalti": 1,
+   "disputa atrasada → falta": 1
+  },
+  "golsBolaRolando": "3.31",
+  "golsBolaRolandoUsuarioCPU": "2.78 x 0.53",
+  "jogadasCPUContidas": "8.17",
+  "jogadasCPUEncerradas": "1.86",
+  "ultimoPasse": "0.00 x 0.67",
+  "faixasChute": [
+   {
+    "dificil": 2.09,
+    "clara": 0.87,
+    "favoravel": 2.59
+   },
+   {
+    "favoravel": 0.96,
+    "clara": 1.61,
+    "dificil": 0.53
+   }
+  ],
+  "origensFinalizacao": [
+   {
+    "construção por passes": 3.28,
+    "rebote": 0.84,
+    "jogada individual": 0.35,
+    "chute de fora": 0.3,
+    "cruzamento": 0.45,
+    "pênalti": 0.03
+   },
+   {
+    "jogada individual": 0.21,
+    "construção por passes": 1.38,
+    "último passe": 0.5,
+    "cruzamento": 0.68,
+    "chute de fora": 0.32,
+    "rebote": 0.06
+   }
+  ],
+  "pares": {
+   "hold-tap:arrancada-finta": 0.03,
+   "pistas:2+4": 0.03,
+   "contexto:ataque": 0.03,
+   "hold-tap:marca-desarme": 1.02,
+   "pistas:1+4": 0.81,
+   "contexto:defesa": 1.02,
+   "pistas:1+3": 0.21
+  },
+  "notasCanceladas": "7.2",
+  "placares": "4-0:11 3-0:5 2-1:4 2-0:4 1-1:3 5-0:3 2-2:2 1-4:1 0-2:1 3-2:1 0-0:1",
+  "semGolCPU": "67%",
+  "zeroAZero": 1,
+  "porPerfil": {
+   "intermediate": "gols 1.42x1.50 · chutes 4.9x4.2 · pên 0.08",
+   "advanced": "gols 2.75x0.08 · chutes 5.4x2.3 · pên 0.00",
+   "perfect": "gols 4.25x0.00 · chutes 5.9x2.4 · pên 0.00"
+  }
+ },
+ "normal": {
+  "ataquesUsuario": "7.6",
+  "ataquesCPU": "3.5",
+  "movimentosCPU": "6.6",
+  "possesCPU": "8.2",
+  "duracaoPosseCPU": "7.8 s",
+  "recuperacoesUsuarioPorPartida": {
+   "reinício": 1,
+   "defesa certa contra o drible": 1.28,
+   "defesa do goleiro": 1.66,
+   "passe interceptado": 1.45,
+   "DISPUTA certa": 2.55,
+   "bola solta": 0.27,
+   "CARRINHO certo": 0.27
+  },
+  "recuperacoesCPUPorPartida": {
+   "desarme após erros seguidos": 0.88,
+   "reinício": 4.43,
+   "defesa do goleiro": 0.06,
+   "bola solta": 2.06,
+   "passe interceptado": 1.17,
+   "SUPER CORRIDA perdida": 0.03
+  },
+  "partidas": 36,
+  "golsUsuario": "3.58",
+  "golsCPU": "0.56",
+  "golsTotal": "4.14",
+  "chutesUsuario": "7.9",
+  "chutesCPU": "2.6",
+  "grandesChancesUsuario": "1.8",
+  "grandesChancesCPU": "1.3",
+  "alternancias": "16.7",
+  "posseUsuario": "68%",
+  "faltas": "0.42",
+  "penaltisPorPartida": "0.19",
+  "semPenalti": "81%",
+  "penaltisUsuario": 7,
+  "penaltisCPU": 0,
+  "conversao": "71%",
+  "conversaoPorTier": {
+   "awful": "0/1",
+   "perfect": "5/5",
+   "bad": "0/1"
+  },
+  "faltasDuplicadas": 0,
+  "holdPorPista": [
+   "17.3%",
+   "17.8%",
+   "13.7%",
+   "8.9%"
+  ],
+  "holdElegiveisPorPista": [
+   "18.7%",
+   "21.9%",
+   "16.8%",
+   "18.3%"
+  ],
+  "holdPorAcao": {
+   "pass:balanço": 242,
+   "carry:frase": 156,
+   "mark:balanço": 169,
+   "dribble:balanço": 38,
+   "shot:frase": 17,
+   "press:frase": 71,
+   "shot:balanço": 31,
+   "slide:balanço": 27,
+   "pass:frase": 14,
+   "duel:balanço": 15,
+   "mark:frase": 3,
+   "duel:frase": 2,
+   "dribble:frase": 27,
+   "press:balanço": 1,
+   "carry:balanço": 5
+  },
+  "acordes": "8.1",
+  "causasFalta": {
+   "último homem derruba o driblador [área] → pênalti": 7,
+   "disputa atrasada → falta": 8
+  },
+  "golsBolaRolando": "4.00",
+  "golsBolaRolandoUsuarioCPU": "3.44 x 0.56",
+  "jogadasCPUContidas": "6.33",
+  "jogadasCPUEncerradas": "0.69",
+  "ultimoPasse": "0.00 x 0.42",
+  "faixasChute": [
+   {
+    "favoravel": 3.34,
+    "dificil": 2.72,
+    "clara": 1.88
+   },
+   {
+    "clara": 1.33,
+    "favoravel": 0.75,
+    "dificil": 0.67
+   }
+  ],
+  "origensFinalizacao": [
+   {
+    "construção por passes": 4.48,
+    "jogada individual": 0.74,
+    "pênalti": 0.21,
+    "chute de fora": 0.33,
+    "cruzamento": 0.51,
+    "rebote": 1.29,
+    "contra-ataque": 0.03
+   },
+   {
+    "jogada individual": 0.59,
+    "cruzamento": 0.59,
+    "construção por passes": 0.8,
+    "último passe": 0.33,
+    "chute de fora": 0.47,
+    "rebote": 0.03
+   }
+  ],
+  "pares": {
+   "hold-tap:frase": 1.44,
+   "pistas:2+4": 1.47,
+   "contexto:ataque": 2.4,
+   "hold-tap:mira-ajeita": 0.63,
+   "pistas:3+2": 0.63,
+   "hold-tap:marca-desarme": 1.42,
+   "pistas:1+3": 0.45,
+   "contexto:defesa": 2.36,
+   "hold-tap:pressao-carrinho": 0.56,
+   "pistas:2+3": 0.56,
+   "pistas:1+4": 1.39,
+   "tap-tap:desarme-cobertura": 0.24,
+   "pistas:3+1": 0.36,
+   "hold-tap:passe-finta": 0.33,
+   "hold-tap:corpo-cobertura": 0.24,
+   "pistas:4+1": 0.12,
+   "hold-tap:arrancada-finta": 0.03,
+   "tap-tap:toca-e-sai": 0.09
+  },
+  "notasCanceladas": "14.1",
+  "placares": "4-0:10 6-0:6 0-2:3 5-0:3 3-2:2 2-1:2 3-0:2 1-2:1 2-2:1 3-1:1 0-1:1 1-1:1",
+  "semGolCPU": "64%",
+  "zeroAZero": 0,
+  "porPerfil": {
+   "intermediate": "gols 1.42x1.58 · chutes 4.7x4.6 · pên 0.25",
+   "advanced": "gols 3.67x0.08 · chutes 8.7x2.3 · pên 0.17",
+   "perfect": "gols 5.67x0.00 · chutes 10.3x1.0 · pên 0.17"
+  }
+ },
+ "hard": {
+  "ataquesUsuario": "8.8",
+  "ataquesCPU": "5.4",
+  "movimentosCPU": "8.6",
+  "possesCPU": "11.2",
+  "duracaoPosseCPU": "6.2 s",
+  "recuperacoesUsuarioPorPartida": {
+   "defesa do goleiro": 2.34,
+   "passe interceptado": 2.41,
+   "reinício": 1.68,
+   "defesa certa contra o drible": 1.08,
+   "DISPUTA certa": 3.39,
+   "CARRINHO certo": 0.12,
+   "bola solta": 0.33
+  },
+  "recuperacoesCPUPorPartida": {
+   "desarme após erros seguidos": 2.82,
+   "passe interceptado": 2.51,
+   "reinício": 5.11,
+   "bola solta": 1.02,
+   "defesa do goleiro": 0.03,
+   "SUPER CORRIDA perdida": 0.09
+  },
+  "partidas": 36,
+  "golsUsuario": "4.42",
+  "golsCPU": "0.81",
+  "golsTotal": "5.22",
+  "chutesUsuario": "7.0",
+  "chutesCPU": "3.9",
+  "grandesChancesUsuario": "3.0",
+  "grandesChancesCPU": "1.6",
+  "alternancias": "22.6",
+  "posseUsuario": "67%",
+  "faltas": "0.33",
+  "penaltisPorPartida": "0.28",
+  "semPenalti": "72%",
+  "penaltisUsuario": 10,
+  "penaltisCPU": 0,
+  "conversao": "100%",
+  "conversaoPorTier": {
+   "perfect": "10/10"
+  },
+  "faltasDuplicadas": 0,
+  "holdPorPista": [
+   "16.9%",
+   "16.1%",
+   "18.3%",
+   "9.4%"
+  ],
+  "holdElegiveisPorPista": [
+   "18.4%",
+   "22.4%",
+   "21.0%",
+   "19.3%"
+  ],
+  "holdPorAcao": {
+   "carry:frase": 205,
+   "pass:balanço": 230,
+   "press:frase": 54,
+   "shot:frase": 19,
+   "dribble:balanço": 114,
+   "shot:balanço": 36,
+   "mark:balanço": 216,
+   "dribble:frase": 34,
+   "pass:frase": 6,
+   "slide:balanço": 45,
+   "mark:frase": 8,
+   "duel:balanço": 7,
+   "carry:balanço": 4
+  },
+  "acordes": "14.4",
+  "causasFalta": {
+   "disputa atrasada → falta": 2,
+   "último homem derruba o driblador [área] → pênalti": 10,
+   "último homem derruba o driblador [área] → intervalo": 1
+  },
+  "golsBolaRolando": "4.94",
+  "golsBolaRolandoUsuarioCPU": "4.14 x 0.81",
+  "jogadasCPUContidas": "7.17",
+  "jogadasCPUEncerradas": "0.61",
+  "ultimoPasse": "0.08 x 0.53",
+  "faixasChute": [
+   {
+    "dificil": 1.4,
+    "favoravel": 2.61,
+    "clara": 3.05
+   },
+   {
+    "favoravel": 0.97,
+    "clara": 1.67,
+    "dificil": 1.43
+   }
+  ],
+  "origensFinalizacao": [
+   {
+    "jogada individual": 0.61,
+    "cruzamento": 0.18,
+    "construção por passes": 4.58,
+    "contra-ataque": 0.09,
+    "chute de fora": 0.3,
+    "rebote": 0.62,
+    "pênalti": 0.3,
+    "último passe": 0.09
+   },
+   {
+    "jogada individual": 1.02,
+    "último passe": 0.39,
+    "contra-ataque": 0.18,
+    "chute de fora": 1.07,
+    "cruzamento": 0.53,
+    "construção por passes": 0.86,
+    "rebote": 0.06,
+    "cruzamento de cabeça": 0.03
+   }
+  ],
+  "pares": {
+   "hold-tap:frase": 5.38,
+   "pistas:2+4": 5.14,
+   "contexto:ataque": 6.63,
+   "hold-tap:pressao-carrinho": 0.42,
+   "pistas:2+3": 0.42,
+   "contexto:defesa": 3.52,
+   "pistas:1+4": 2.68,
+   "hold-tap:mira-ajeita": 0.77,
+   "pistas:3+2": 0.77,
+   "tap-tap:desarme-cobertura": 0.36,
+   "pistas:3+1": 0.72,
+   "hold-tap:passe-finta": 0.48,
+   "hold-hold:marca-corpo": 1.29,
+   "hold-tap:arrancada-finta": 0.09,
+   "hold-tap:corpo-cobertura": 0.36,
+   "hold-tap:marca-desarme": 1.33,
+   "pistas:1+3": 0.57,
+   "falha:passe-finta": 0.03
+  },
+  "notasCanceladas": "30.9",
+  "placares": "5-0:6 6-0:5 3-1:3 0-3:3 8-0:3 7-0:3 9-0:2 1-5:1 1-3:1 0-4:1 2-1:1 1-1:1",
+  "semGolCPU": "64%",
+  "zeroAZero": 0,
+  "porPerfil": {
+   "intermediate": "gols 1.00x2.25 · chutes 2.6x7.1 · pên 0.00",
+   "advanced": "gols 4.75x0.17 · chutes 8.1x3.3 · pên 0.42",
+   "perfect": "gols 7.50x0.00 · chutes 10.3x1.5 · pên 0.42"
+  }
+ },
+ "todas": {
+  "ataquesUsuario": "7.4",
+  "ataquesCPU": "4.2",
+  "movimentosCPU": "7.1",
+  "possesCPU": "8.2",
+  "duracaoPosseCPU": "8.8 s",
+  "recuperacoesUsuarioPorPartida": {
+   "defesa do goleiro": 2.17,
+   "DISPUTA certa": 2.1,
+   "reinício": 1.16,
+   "bola solta": 0.34,
+   "defesa certa contra o drible": 1.09,
+   "passe interceptado": 1.8,
+   "CARRINHO certo": 0.18
+  },
+  "recuperacoesCPUPorPartida": {
+   "passe interceptado": 1.51,
+   "bola solta": 1.63,
+   "reinício": 4.52,
+   "desarme após erros seguidos": 1.26,
+   "SUPER CORRIDA perdida": 0.06,
+   "defesa do goleiro": 0.03
+  },
+  "partidas": 108,
+  "golsUsuario": "3.60",
+  "golsCPU": "0.63",
+  "golsTotal": "4.23",
+  "chutesUsuario": "6.8",
+  "chutesCPU": "3.2",
+  "grandesChancesUsuario": "1.9",
+  "grandesChancesCPU": "1.5",
+  "alternancias": "16.8",
+  "posseUsuario": "67%",
+  "faltas": "0.27",
+  "penaltisPorPartida": "0.17",
+  "semPenalti": "83%",
+  "penaltisUsuario": 18,
+  "penaltisCPU": 0,
+  "conversao": "89%",
+  "conversaoPorTier": {
+   "perfect": "16/16",
+   "awful": "0/1",
+   "bad": "0/1"
+  },
+  "faltasDuplicadas": 0,
+  "holdPorPista": [
+   "17.1%",
+   "18.0%",
+   "17.1%",
+   "10.9%"
+  ],
+  "holdElegiveisPorPista": [
+   "18.5%",
+   "22.4%",
+   "19.1%",
+   "19.2%"
+  ],
+  "holdPorAcao": {
+   "pass:balanço": 670,
+   "carry:frase": 490,
+   "press:frase": 213,
+   "dribble:balanço": 211,
+   "shot:frase": 57,
+   "duel:balanço": 51,
+   "mark:balanço": 539,
+   "dribble:frase": 78,
+   "shot:balanço": 98,
+   "press:balanço": 6,
+   "slide:balanço": 97,
+   "mark:frase": 14,
+   "carry:balanço": 11,
+   "pass:frase": 31,
+   "duel:frase": 3
+  },
+  "acordes": "7.5",
+  "causasFalta": {
+   "último homem derruba o driblador [área] → pênalti": 18,
+   "disputa atrasada → falta": 11,
+   "último homem derruba o driblador [área] → intervalo": 1
+  },
+  "golsBolaRolando": "4.08",
+  "golsBolaRolandoUsuarioCPU": "3.45 x 0.63",
+  "jogadasCPUContidas": "7.22",
+  "jogadasCPUEncerradas": "1.06",
+  "ultimoPasse": "0.03 x 0.54",
+  "faixasChute": [
+   {
+    "dificil": 2.2,
+    "clara": 2.01,
+    "favoravel": 3.02
+   },
+   {
+    "favoravel": 0.92,
+    "clara": 1.61,
+    "dificil": 0.91
+   }
+  ],
+  "origensFinalizacao": [
+   {
+    "construção por passes": 4.28,
+    "rebote": 0.94,
+    "jogada individual": 0.58,
+    "chute de fora": 0.31,
+    "cruzamento": 0.38,
+    "pênalti": 0.18,
+    "contra-ataque": 0.04,
+    "último passe": 0.03
+   },
+   {
+    "jogada individual": 0.63,
+    "construção por passes": 1.03,
+    "último passe": 0.41,
+    "cruzamento": 0.61,
+    "chute de fora": 0.64,
+    "rebote": 0.05,
+    "contra-ataque": 0.06,
+    "cruzamento de cabeça": 0.01
+   }
+  ],
+  "pares": {
+   "hold-tap:arrancada-finta": 0.05,
+   "pistas:2+4": 2.27,
+   "contexto:ataque": 3.06,
+   "hold-tap:marca-desarme": 1.28,
+   "pistas:1+4": 1.71,
+   "contexto:defesa": 2.44,
+   "pistas:1+3": 0.41,
+   "hold-tap:frase": 2.33,
+   "hold-tap:mira-ajeita": 0.47,
+   "pistas:3+2": 0.47,
+   "hold-tap:pressao-carrinho": 0.33,
+   "pistas:2+3": 0.33,
+   "tap-tap:desarme-cobertura": 0.2,
+   "pistas:3+1": 0.36,
+   "hold-tap:passe-finta": 0.27,
+   "hold-tap:corpo-cobertura": 0.2,
+   "pistas:4+1": 0.04,
+   "tap-tap:toca-e-sai": 0.03,
+   "hold-hold:marca-corpo": 0.43,
+   "falha:passe-finta": 0.01
+  },
+  "notasCanceladas": "17.4",
+  "placares": "4-0:22 5-0:12 6-0:11 3-0:8 2-1:7 1-1:5 0-2:5 2-0:5 3-1:4 2-2:3 3-2:3 9-0:3",
+  "semGolCPU": "65%",
+  "zeroAZero": 1,
+  "porPerfil": {
+   "intermediate": "gols 1.28x1.78 · chutes 4.1x5.3 · pên 0.11",
+   "advanced": "gols 3.72x0.11 · chutes 7.4x2.6 · pên 0.19",
+   "perfect": "gols 5.81x0.00 · chutes 8.8x1.6 · pên 0.19"
+  }
+ }
+}

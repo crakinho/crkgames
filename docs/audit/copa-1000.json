@@ -1,0 +1,451 @@
+{
+ "cups": 1008,
+ "overall": {
+  "cups": 1008,
+  "stuck": 0,
+  "titleRate": 0.452,
+  "finish": {
+   "campeao": 456,
+   "semi": 48,
+   "vice": 47,
+   "grupos": 457
+  },
+  "knockouts": 3024,
+  "extraTimeShare": 0.235,
+  "goldenGoalShareOfExtra": 0.525,
+  "duels": 337,
+  "duelRoundsMean": 2.74,
+  "duelRoundsMax": 14,
+  "duelOver10": 4,
+  "duelLots": 0,
+  "playerDuels": 105,
+  "playerDuelWinRate": 0.419,
+  "champions": {
+   "bra": 107,
+   "arg": 135,
+   "ger": 128,
+   "ita": 123,
+   "esp": 111,
+   "fra": 148,
+   "jpn": 140,
+   "ned": 116
+  }
+ },
+ "byDifficultyAndPlayer": {
+  "easy/perfect": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 1,
+   "finish": {
+    "campeao": 112
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.146,
+   "goldenGoalShareOfExtra": 0.633,
+   "duels": 18,
+   "duelRoundsMean": 2.44,
+   "duelRoundsMax": 10,
+   "duelOver10": 0,
+   "duelLots": 0,
+   "playerDuels": 7,
+   "playerDuelWinRate": 1,
+   "champions": {
+    "bra": 14,
+    "arg": 14,
+    "ger": 14,
+    "ita": 14,
+    "esp": 14,
+    "fra": 14,
+    "jpn": 14,
+    "ned": 14
+   }
+  },
+  "normal/perfect": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 1,
+   "finish": {
+    "campeao": 112
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.11,
+   "goldenGoalShareOfExtra": 0.541,
+   "duels": 17,
+   "duelRoundsMean": 3.47,
+   "duelRoundsMax": 9,
+   "duelOver10": 0,
+   "duelLots": 0,
+   "playerDuels": 6,
+   "playerDuelWinRate": 1,
+   "champions": {
+    "bra": 14,
+    "arg": 14,
+    "ger": 14,
+    "ita": 14,
+    "esp": 14,
+    "fra": 14,
+    "jpn": 14,
+    "ned": 14
+   }
+  },
+  "hard/perfect": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 1,
+   "finish": {
+    "campeao": 112
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.074,
+   "goldenGoalShareOfExtra": 0.48,
+   "duels": 13,
+   "duelRoundsMean": 3.08,
+   "duelRoundsMax": 6,
+   "duelOver10": 0,
+   "duelLots": 0,
+   "playerDuels": 0,
+   "playerDuelWinRate": null,
+   "champions": {
+    "bra": 14,
+    "arg": 14,
+    "ger": 14,
+    "ita": 14,
+    "esp": 14,
+    "fra": 14,
+    "jpn": 14,
+    "ned": 14
+   }
+  },
+  "easy/intermediate": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 0.563,
+   "finish": {
+    "semi": 18,
+    "vice": 20,
+    "campeao": 63,
+    "grupos": 11
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.33,
+   "goldenGoalShareOfExtra": 0.351,
+   "duels": 72,
+   "duelRoundsMean": 1.78,
+   "duelRoundsMax": 4,
+   "duelOver10": 0,
+   "duelLots": 0,
+   "playerDuels": 53,
+   "playerDuelWinRate": 0.34,
+   "champions": {
+    "arg": 20,
+    "jpn": 15,
+    "ita": 17,
+    "bra": 13,
+    "fra": 15,
+    "ned": 14,
+    "ger": 12,
+    "esp": 6
+   }
+  },
+  "normal/intermediate": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 0.509,
+   "finish": {
+    "vice": 25,
+    "semi": 21,
+    "campeao": 57,
+    "grupos": 9
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.313,
+   "goldenGoalShareOfExtra": 0.438,
+   "duels": 59,
+   "duelRoundsMean": 2.49,
+   "duelRoundsMax": 8,
+   "duelOver10": 0,
+   "duelLots": 0,
+   "playerDuels": 37,
+   "playerDuelWinRate": 0.351,
+   "champions": {
+    "fra": 13,
+    "jpn": 17,
+    "arg": 15,
+    "bra": 10,
+    "ita": 15,
+    "ger": 12,
+    "ned": 16,
+    "esp": 14
+   }
+  },
+  "hard/intermediate": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 0,
+   "finish": {
+    "vice": 2,
+    "grupos": 101,
+    "semi": 9
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.298,
+   "goldenGoalShareOfExtra": 0.55,
+   "duels": 45,
+   "duelRoundsMean": 3.42,
+   "duelRoundsMax": 14,
+   "duelOver10": 2,
+   "duelLots": 0,
+   "playerDuels": 2,
+   "playerDuelWinRate": 0,
+   "champions": {
+    "jpn": 14,
+    "ger": 12,
+    "esp": 17,
+    "ned": 14,
+    "arg": 13,
+    "ita": 13,
+    "fra": 20,
+    "bra": 9
+   }
+  },
+  "easy/random": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 0,
+   "finish": {
+    "grupos": 112
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.259,
+   "goldenGoalShareOfExtra": 0.667,
+   "duels": 29,
+   "duelRoundsMean": 2.1,
+   "duelRoundsMax": 6,
+   "duelOver10": 0,
+   "duelLots": 0,
+   "playerDuels": 0,
+   "playerDuelWinRate": null,
+   "champions": {
+    "jpn": 15,
+    "ita": 17,
+    "ger": 16,
+    "arg": 15,
+    "esp": 13,
+    "fra": 23,
+    "ned": 6,
+    "bra": 7
+   }
+  },
+  "normal/random": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 0,
+   "finish": {
+    "grupos": 112
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.304,
+   "goldenGoalShareOfExtra": 0.539,
+   "duels": 47,
+   "duelRoundsMean": 2.96,
+   "duelRoundsMax": 9,
+   "duelOver10": 0,
+   "duelLots": 0,
+   "playerDuels": 0,
+   "playerDuelWinRate": null,
+   "champions": {
+    "ita": 11,
+    "fra": 16,
+    "ger": 15,
+    "arg": 15,
+    "esp": 11,
+    "jpn": 15,
+    "ned": 15,
+    "bra": 14
+   }
+  },
+  "hard/random": {
+   "cups": 112,
+   "stuck": 0,
+   "titleRate": 0,
+   "finish": {
+    "grupos": 112
+   },
+   "knockouts": 336,
+   "extraTimeShare": 0.28,
+   "goldenGoalShareOfExtra": 0.606,
+   "duels": 37,
+   "duelRoundsMean": 4.05,
+   "duelRoundsMax": 13,
+   "duelOver10": 2,
+   "duelLots": 0,
+   "playerDuels": 0,
+   "playerDuelWinRate": null,
+   "champions": {
+    "fra": 19,
+    "ita": 8,
+    "arg": 15,
+    "esp": 8,
+    "ger": 19,
+    "jpn": 22,
+    "ned": 9,
+    "bra": 12
+   }
+  }
+ },
+ "championsAll": {
+  "bra": 107,
+  "arg": 135,
+  "ger": 128,
+  "ita": 123,
+  "esp": 111,
+  "fra": 148,
+  "jpn": 140,
+  "ned": 116
+ },
+ "championsByDifficulty": {
+  "easy": {
+   "bra": 34,
+   "arg": 49,
+   "ger": 42,
+   "ita": 48,
+   "esp": 33,
+   "fra": 52,
+   "jpn": 44,
+   "ned": 34
+  },
+  "normal": {
+   "bra": 38,
+   "arg": 44,
+   "ger": 41,
+   "ita": 40,
+   "esp": 39,
+   "fra": 43,
+   "jpn": 46,
+   "ned": 45
+  },
+  "hard": {
+   "bra": 35,
+   "arg": 42,
+   "ger": 45,
+   "ita": 35,
+   "esp": 39,
+   "fra": 53,
+   "jpn": 50,
+   "ned": 37
+  }
+ },
+ "cpuFailByRound": {
+  "easy": {
+   "1": 0.3,
+   "4": 0.375,
+   "7": 0.45,
+   "10": 0.525,
+   "11": 0.584,
+   "13": 0.6,
+   "15": 0.6
+  },
+  "normal": {
+   "1": 0.2,
+   "4": 0.275,
+   "7": 0.35,
+   "10": 0.425,
+   "11": 0.53,
+   "13": 0.597,
+   "15": 0.6
+  },
+  "hard": {
+   "1": 0.12,
+   "4": 0.195,
+   "7": 0.27,
+   "10": 0.345,
+   "11": 0.45,
+   "13": 0.589,
+   "15": 0.6
+  }
+ },
+ "championsWhenNotThePlayer": {
+  "arg": 76,
+  "jpn": 83,
+  "ita": 63,
+  "fra": 89,
+  "ned": 59,
+  "bra": 53,
+  "ger": 72,
+  "esp": 57
+ },
+ "cpuFailRound1": {
+  "easy": {
+   "bra": 0.324,
+   "arg": 0.289,
+   "ger": 0.302,
+   "ita": 0.308,
+   "esp": 0.331,
+   "fra": 0.234,
+   "jpn": 0.278,
+   "ned": 0.334
+  },
+  "normal": {
+   "bra": 0.216,
+   "arg": 0.193,
+   "ger": 0.201,
+   "ita": 0.205,
+   "esp": 0.221,
+   "fra": 0.156,
+   "jpn": 0.185,
+   "ned": 0.223
+  },
+  "hard": {
+   "bra": 0.13,
+   "arg": 0.116,
+   "ger": 0.121,
+   "ita": 0.123,
+   "esp": 0.132,
+   "fra": 0.094,
+   "jpn": 0.111,
+   "ned": 0.134
+  }
+ },
+ "strength": {
+  "bra": {
+   "attack": 0.9528996172988585,
+   "defence": 0.9367044804074143,
+   "attackZ": -0.6728626100163073
+  },
+  "arg": {
+   "attack": 1.0216589013649706,
+   "defence": 0.9893786226481474,
+   "attackZ": 0.30941287664243616
+  },
+  "ger": {
+   "attack": 0.9959998483810732,
+   "defence": 0.995975738708803,
+   "attackZ": -0.05714502312752476
+  },
+  "ita": {
+   "attack": 0.9845044719464053,
+   "defence": 1.0527390084085937,
+   "attackZ": -0.22136468647992302
+  },
+  "esp": {
+   "attack": 0.9393013657189456,
+   "defence": 0.9693456728888106,
+   "attackZ": -0.8671233468722047
+  },
+  "fra": {
+   "attack": 1.1281975482781232,
+   "defence": 1.0514006434425065,
+   "attackZ": 1.8313935468303324
+  },
+  "jpn": {
+   "attack": 1.0434649256998398,
+   "defence": 1.0213625865549527,
+   "attackZ": 0.6209275099977118
+  },
+  "ned": {
+   "attack": 0.9339733213117866,
+   "defence": 0.9830932469407709,
+   "attackZ": -0.9432382669744769
+  }
+ }
+}

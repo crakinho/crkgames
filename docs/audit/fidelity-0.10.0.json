@@ -1,0 +1,44 @@
+{
+ "easy/perfect": {
+  "runs": 524,
+  "intact": 0.888,
+  "slid": 44,
+  "dropped": 3,
+  "cut": 131
+ },
+ "easy/intermediate": {
+  "runs": 553,
+  "intact": 0.919,
+  "slid": 37,
+  "dropped": 2,
+  "cut": 135
+ },
+ "normal/perfect": {
+  "runs": 590,
+  "intact": 0.889,
+  "slid": 46,
+  "dropped": 9,
+  "cut": 174
+ },
+ "normal/intermediate": {
+  "runs": 594,
+  "intact": 0.884,
+  "slid": 49,
+  "dropped": 8,
+  "cut": 181
+ },
+ "hard/perfect": {
+  "runs": 710,
+  "intact": 0.774,
+  "slid": 116,
+  "dropped": 10,
+  "cut": 294
+ },
+ "hard/intermediate": {
+  "runs": 706,
+  "intact": 0.751,
+  "slid": 108,
+  "dropped": 12,
+  "cut": 357
+ }
+}

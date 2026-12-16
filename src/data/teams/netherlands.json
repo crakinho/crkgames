@@ -1,0 +1,28 @@
+{
+  "id": "ned",
+  "name": "HOLANDA",
+  "short": "HOL",
+  "crest": "crest_ned",
+  "description": "VERSATILIDADE, INVERSÕES E FINTAS",
+  "formation": "4-3-3",
+  "lineFormation": "4-4-2",
+  "rhythm": {"schools": ["balance", "trick"], "motif": "inversao", "special": "cross"},
+  "style": {"vertical": 0.03, "press": 4, "longShot": 1},
+  "kit": {"shirt": "#f0a06a", "shirtShade": "#c98048", "trim": "#f4efde", "shorts": "#f0a06a", "shortsShade": "#c98048", "socks": "#f0a06a", "socksShade": "#c98048"},
+  "keeperKit": {"shirt": "#e6a8c8", "shirtShade": "#ae7f98", "trim": "#29343e", "shorts": "#29343e", "shortsShade": "#1c232b", "socks": "#e6a8c8", "socksShade": "#ae7f98", "gloves": "#f4efde"},
+  "arcade": {"kit": {"shirt": "#ff7a1a", "shirtShade": "#d0560a", "trim": "#ffffff", "shorts": "#ff7a1a", "shortsShade": "#d0560a", "socks": "#ff7a1a", "socksShade": "#d0560a"}, "keeperKit": {"shirt": "#3df0c8", "shirtShade": "#2eb698", "trim": "#1c232b", "shorts": "#1c232b", "shortsShade": "#10141a", "socks": "#3df0c8", "socksShade": "#2eb698", "gloves": "#1c232b"}},
+  "alt": {"kit": {"shirt": "#4d5f82", "shirtShade": "#3a4866", "trim": "#f0a06a", "shorts": "#f4efde", "shortsShade": "#c9c3b0", "socks": "#4d5f82", "socksShade": "#3a4866"}, "arcade": {"shirt": "#22305e", "shirtShade": "#151e40", "trim": "#ff7a1a", "shorts": "#fafafa", "shortsShade": "#c3cbd8", "socks": "#22305e", "socksShade": "#151e40"}},
+  "players": [
+    {"number": 1, "name": "SLUISWACHTER", "role": "GK", "speed": 6.4, "appearance": {"body": "tall", "hair": "short", "skin": "#f0c09a", "hairColor": "#e6c878"}},
+    {"number": 2, "name": "WINDMOLEN", "role": "RB", "speed": 7.1, "appearance": {"body": "tall", "hair": "buzz", "skin": "#8d5a3b", "hairColor": "#1c1410"}},
+    {"number": 3, "name": "BOLWERK", "role": "CB", "speed": 6.6, "appearance": {"body": "tall", "hair": "short", "skin": "#f0c09a", "hairColor": "#c9a15a"}},
+    {"number": 4, "name": "DAMMER", "role": "CB", "speed": 6.5, "appearance": {"body": "stocky", "hair": "buzz", "skin": "#5e3a26", "hairColor": "#1c1410"}},
+    {"number": 5, "name": "TULPIE", "role": "LB", "speed": 7.2, "appearance": {"body": "normal", "hair": "curly", "skin": "#c98e6c", "hairColor": "#2a1d15"}},
+    {"number": 6, "name": "SPIL", "role": "DM", "speed": 6.8, "appearance": {"body": "normal", "hair": "short", "skin": "#f0c09a", "hairColor": "#a8502a"}},
+    {"number": 7, "name": "DRAAIER", "role": "CM", "speed": 7.0, "appearance": {"body": "normal", "hair": "afro", "skin": "#8d5a3b", "hairColor": "#1c1410"}},
+    {"number": 8, "name": "KLOMPJE", "role": "AM", "speed": 6.9, "appearance": {"body": "stocky", "hair": "topete", "skin": "#f0c09a", "hairColor": "#e6c878"}},
+    {"number": 9, "name": "KANONNIER", "role": "ST", "speed": 7.3, "appearance": {"body": "tall", "hair": "buzz", "skin": "#c98e6c", "hairColor": "#1c1410"}},
+    {"number": 10, "name": "FLITSER", "role": "RW", "speed": 7.5, "appearance": {"body": "normal", "hair": "afro", "skin": "#5e3a26", "hairColor": "#1c1410"}},
+    {"number": 11, "name": "ZWAAN", "role": "LW", "speed": 7.4, "appearance": {"body": "normal", "hair": "long", "skin": "#f0c09a", "hairColor": "#c9a15a"}}
+  ]
+}

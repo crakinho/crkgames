@@ -1,0 +1,95 @@
+<!doctype html><html><body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three"
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
+THREE.ColorManagement.enabled = false
+const P = window.PARAMS
+const SS = P.ss, W = P.w, H = P.h
+const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true })
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace
+renderer.setPixelRatio(1)
+renderer.setSize(W * SS, H * SS)
+renderer.setClearColor(0x000000, 0)
+document.body.appendChild(renderer.domElement)
+const gl = renderer.getContext()
+const loader = new GLTFLoader()
+const cache = new Map()
+const MATS = P.mats // name -> index (1..)
+const idMats = {}, litMat = new THREE.MeshLambertMaterial({ color: 0xffffff }), depthMat = new THREE.MeshDepthMaterial()
+for (const [n, i] of Object.entries(MATS)) idMats[n] = new THREE.MeshBasicMaterial({ color: new THREE.Color((i * 17) / 255, 0, 0) })
+// shirt body: vertical stripes by object-space x (recolored to the kit stripe, or to the shirt when plain)
+const stripeMat = new THREE.ShaderMaterial({
+  uniforms: { a: { value: (MATS.shirt * 17) / 255 }, b: { value: (MATS.stripe * 17) / 255 } },
+  vertexShader: "varying float vx; void main(){ vx = position.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+  fragmentShader: "uniform float a; uniform float b; varying float vx; void main(){ float f = fract((vx + 0.065) / 0.13); gl_FragColor = vec4(f < 0.44 ? b : a, 0.0, 0.0, 1.0); }",
+})
+const scene = new THREE.Scene()
+const amb = new THREE.AmbientLight(0xffffff, 0.55)
+const key = new THREE.DirectionalLight(0xffffff, 2.6)
+scene.add(amb, key, key.target)
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 50)
+
+async function load(name) {
+  if (!cache.has(name)) cache.set(name, await loader.loadAsync(`/models/${name}.glb`))
+  return cache.get(name).scene
+}
+function read() {
+  const px = new Uint8Array(W * SS * H * SS * 4)
+  gl.readPixels(0, 0, W * SS, H * SS, gl.RGBA, gl.UNSIGNED_BYTE, px)
+  return px
+}
+window.renderFrame = async (model, pose, view, pitchDeg) => {
+  const root = (await load(model)).clone(true)
+  const meshes = []
+  root.traverse((o) => {
+    if (o.isMesh) {
+      o.userData.mat = o.material.name
+      // nearest posable part above this mesh
+      let q = o.parent, part = ""
+      while (q && !part) { if (q.name.startsWith(model) && q.name !== model) part = q.name.slice(model.length).replace(/^[._]/, ""); q = q.parent }
+      o.userData.striped = o.material.name === "shirt" && part === "torso"
+      meshes.push(o)
+    }
+    // three sanitizes "model.part" node names to "modelpart"
+    const part = o.name.startsWith(model) && o.name !== model ? o.name.slice(model.length).replace(/^[._]/, "") : ""
+    if (part && pose[part]) o.rotation.set(...pose[part].map((d) => (d * Math.PI) / 180), "XYZ")
+  })
+  root.position.y = pose.y || 0
+  scene.add(root)
+  // camera: orthographic, 20 px per meter, pitched down, origin anchored at (W/2, groundRow)
+  const p = (pitchDeg * Math.PI) / 180, d = 10
+  const dir = view === "front" ? [0, 0, 1] : view === "back" ? [0, 0, -1] : [-1, 0, 0]
+  cam.position.set(dir[0] * Math.cos(p) * d, 0.95 + Math.sin(p) * d, dir[2] * Math.cos(p) * d)
+  cam.up.set(0, 1, 0)
+  cam.lookAt(0, 0.95, 0)
+  const hw = W / P.ppm / 2, hh = H / P.ppm / 2
+  cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld()
+  const o = new THREE.Vector3(0, 0, 0).project(cam)
+  const want = 1 - (2 * P.ground) / H
+  const shift = ((o.y - want) * (cam.top - cam.bottom)) / 2
+  cam.top += shift; cam.bottom += shift
+  cam.updateProjectionMatrix()
+  // key light from the upper left of the screen, slightly toward the camera
+  const lv = new THREE.Vector3(-0.55, 0.75, 0.6).applyQuaternion(cam.quaternion)
+  key.position.copy(lv.multiplyScalar(10)); key.target.position.set(0, 0, 0)
+  // pass 1: material ids
+  for (const m of meshes) m.material = m.userData.striped ? stripeMat : idMats[m.userData.mat]
+  renderer.render(scene, cam); const ids = read()
+  // pass 2: light
+  for (const m of meshes) m.material = litMat
+  renderer.render(scene, cam); const lit = read()
+  // pass 3: depth (for inner contour lines)
+  for (const m of meshes) m.material = depthMat
+  renderer.render(scene, cam); const dep = read()
+  scene.remove(root)
+  // pack one channel of each pass into a base64 string (fast transfer to node)
+  const n = W * SS * H * SS
+  const buf = new Uint8Array(n * 4)
+  for (let i = 0; i < n; i++) { buf[i] = ids[i * 4]; buf[n + i] = ids[i * 4 + 3]; buf[2 * n + i] = lit[i * 4]; buf[3 * n + i] = dep[i * 4] }
+  let bin = ""
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000))
+  return btoa(bin)
+}
+window.ready = true
+</script></body></html>

@@ -1,0 +1,111 @@
+{
+ "log": [
+  {
+   "label": "jogando 25 s",
+   "scenes": "Match+HUD",
+   "lifecycle": "running",
+   "minute": 7,
+   "score": "1x0",
+   "voices": 21,
+   "phaserSounds": 2,
+   "ctx": "running"
+  },
+  {
+   "label": "pausado 4 s",
+   "scenes": "Match+HUD",
+   "lifecycle": "paused",
+   "minute": 7,
+   "score": "1x0",
+   "voices": 0,
+   "phaserSounds": 2,
+   "ctx": "running"
+  },
+  {
+   "label": "retomado 15 s",
+   "scenes": "Match+HUD",
+   "lifecycle": "running",
+   "minute": 14,
+   "score": "1x0",
+   "voices": 40,
+   "phaserSounds": 3,
+   "ctx": "running"
+  },
+  {
+   "label": "menu",
+   "scenes": "Match+HUD",
+   "lifecycle": "running",
+   "minute": 0,
+   "score": "0x0",
+   "voices": 6,
+   "phaserSounds": 2,
+   "ctx": "running"
+  },
+  {
+   "label": "nova partida 20 s",
+   "scenes": "Match+HUD",
+   "lifecycle": "running",
+   "minute": 7,
+   "score": "0x1",
+   "voices": 4,
+   "phaserSounds": 2,
+   "ctx": "running"
+  }
+ ],
+ "eventos": [
+  {
+   "t": 1.01,
+   "minute": 0,
+   "event": "cena Match+HUD"
+  },
+  {
+   "t": 1.01,
+   "minute": 0,
+   "event": "partida 1"
+  },
+  {
+   "t": 18.17,
+   "minute": 7,
+   "event": "gol (usuário)"
+  },
+  {
+   "t": 25.58,
+   "minute": 7,
+   "event": "pausa"
+  },
+  {
+   "t": 29.59,
+   "minute": 7,
+   "event": "retomada"
+  },
+  {
+   "t": 45.01,
+   "minute": 0,
+   "event": "partida 2"
+  },
+  {
+   "t": 63.1,
+   "minute": 7,
+   "event": "gol (CPU)"
+  }
+ ],
+ "resumo": {
+  "picoMax": 0.679,
+  "segundosComClipping": 0,
+  "vozesMax": 54,
+  "vozesCortadas": 26,
+  "automacoesVolume": 3,
+  "efeitosDuplicados": 1,
+  "vozesInicio": 1,
+  "vozesFim": 3,
+  "sonsPhaserMax": 5,
+  "passosAtrasados": 0,
+  "quadroPiorMs": 284,
+  "heapInicioMB": 89.4,
+  "heapFimMB": 84.8,
+  "anomaliasPorTipo": {
+   "tarefa-longa-ms": 2,
+   "quadro-lento-ms": 2
+  }
+ },
+ "erros": []
+}

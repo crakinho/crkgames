@@ -1,0 +1,28 @@
+{
+  "id": "fra",
+  "name": "FRANÇA",
+  "short": "FRA",
+  "crest": "crest_fra",
+  "description": "EXPLOSÃO, TRANSIÇÕES E ACELERAÇÃO",
+  "formation": "4-3-3",
+  "lineFormation": "4-4-2",
+  "rhythm": {"schools": ["power", "rush"], "motif": "contra", "special": "super-run"},
+  "style": {"vertical": 0.15, "press": 0, "longShot": 2},
+  "kit": {"shirt": "#5d6f9e", "shirtShade": "#485883", "trim": "#f4efde", "shorts": "#f4efde", "shortsShade": "#c9c3b0", "socks": "#e6a0a0", "socksShade": "#c27474"},
+  "keeperKit": {"shirt": "#e6a8d8", "shirtShade": "#c282b4", "trim": "#29343e", "shorts": "#29343e", "shortsShade": "#1c232b", "socks": "#e6a8d8", "socksShade": "#c282b4", "gloves": "#f4efde"},
+  "arcade": {"kit": {"shirt": "#1c2a6e", "shirtShade": "#111a4a", "trim": "#ffffff", "shorts": "#f8f8f8", "shortsShade": "#c3cbd8", "socks": "#e3262f", "socksShade": "#a8141c"}, "keeperKit": {"shirt": "#ff5fd2", "shirtShade": "#c8329e", "trim": "#1c232b", "shorts": "#1c232b", "shortsShade": "#10141a", "socks": "#ff5fd2", "socksShade": "#c8329e", "gloves": "#ffffff"}},
+  "alt": {"kit": {"shirt": "#f4efde", "shirtShade": "#c9c3b0", "trim": "#5d6f9e", "shorts": "#5d6f9e", "shortsShade": "#485883", "socks": "#f4efde", "socksShade": "#c9c3b0"}, "arcade": {"shirt": "#fafafa", "shirtShade": "#c9ced8", "trim": "#1c2a6e", "shorts": "#1c2a6e", "shortsShade": "#111a4a", "socks": "#fafafa", "socksShade": "#c3cbd8"}},
+  "players": [
+    {"number": 1, "name": "VERROU", "role": "GK", "speed": 6.4, "appearance": {"body": "tall", "hair": "buzz", "skin": "#5e3a26", "hairColor": "#1c1410"}},
+    {"number": 2, "name": "FUSÉE", "role": "RB", "speed": 7.3, "appearance": {"body": "normal", "hair": "short", "skin": "#8d5a3b", "hairColor": "#1c1410"}},
+    {"number": 3, "name": "ROCHER", "role": "CB", "speed": 6.7, "appearance": {"body": "tall", "hair": "buzz", "skin": "#5e3a26", "hairColor": "#1c1410"}},
+    {"number": 4, "name": "COLOSSE", "role": "CB", "speed": 6.5, "appearance": {"body": "stocky", "hair": "short", "skin": "#f0c09a", "hairColor": "#6b4a32"}},
+    {"number": 5, "name": "ÉCLAIR", "role": "LB", "speed": 7.3, "appearance": {"body": "normal", "hair": "curly", "skin": "#c98e6c", "hairColor": "#1c1410"}},
+    {"number": 6, "name": "RÂTEAU", "role": "DM", "speed": 6.9, "appearance": {"body": "normal", "hair": "afro", "skin": "#5e3a26", "hairColor": "#1c1410"}},
+    {"number": 7, "name": "MÉTRONOME", "role": "CM", "speed": 7.0, "appearance": {"body": "normal", "hair": "short", "skin": "#f0c09a", "hairColor": "#3a2a1e"}},
+    {"number": 8, "name": "FRISSON", "role": "AM", "speed": 7.0, "appearance": {"body": "normal", "hair": "topete", "skin": "#e8b48c", "hairColor": "#2a1d15"}},
+    {"number": 9, "name": "CANON", "role": "ST", "speed": 7.4, "appearance": {"body": "tall", "hair": "buzz", "skin": "#8d5a3b", "hairColor": "#1c1410"}},
+    {"number": 10, "name": "TORNADE", "role": "RW", "speed": 7.6, "appearance": {"body": "normal", "hair": "afro", "skin": "#8d5a3b", "hairColor": "#1c1410"}},
+    {"number": 11, "name": "CHAMOIS", "role": "LW", "speed": 7.5, "appearance": {"body": "normal", "hair": "long", "skin": "#f0c09a", "hairColor": "#c9a15a"}}
+  ]
+}

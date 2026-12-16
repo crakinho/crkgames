@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perfect 90 — v0.12 — Três propostas de UI</title>
+<style>
+  body { background:#0d1430; color:#f4f6ff; font:14px/1.5 system-ui, sans-serif; margin:0; padding:24px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:32px 0 6px; color:#ffc61f; }
+  p, li { max-width:960px; color:#c9d0ea; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; }
+  figure { margin:0; } figcaption { font-size:12px; color:#8a95b8; margin-top:4px; }
+  .p img { width:230px; border:1px solid #22336b; } .l img { width:470px; border:1px solid #22336b; }
+  code { background:#18244d; padding:1px 4px; border-radius:3px; }
+  table { border-collapse:collapse; margin-top:8px; } td, th { border:1px solid #22336b; padding:4px 8px; text-align:left; font-size:13px; }
+</style>
+</head>
+<body>
+<h1>Perfect 90 v0.12: três propostas de UI (aguardando aprovação)</h1>
+<p>As imagens são capturas reais do build, na variante Reverse Highway, com a mesma partida (seed 7) e o mesmo bot perfeito, em três momentos: jogada anunciada (prévia), jogada em andamento (progresso) e conclusão. A interface aprovada continua sendo a padrão. Cada proposta só aparece com <code>?ui=a</code>, <code>?ui=b</code> ou <code>?ui=c</code> na URL. Nenhuma delas altera o degradê, as colunas, as notas, os botões, o BPM, a densidade ou as janelas.</p>
+<p>As três mostram as mesmas informações, todas calculadas no motor e testadas:</p>
+<ul>
+  <li>o estado da partida: ATAQUE, DEFESA, DISPUTA, PERIGO, CONTRA-ATAQUE e BOLA PARADA, com texto e ícone e não só cor, e o ESPECIAL em dourado como modificador;</li>
+  <li>a prévia da jogada combinada até 2 tempos antes da 1ª nota, anunciada só depois de o agendador publicar essa nota;</li>
+  <li>o progresso (ex.: TABELA RELÂMPAGO 2/5);</li>
+  <li>as conclusões PERFECT PLAY!, COMBO COMPLETE!, COMBO BROKEN, GREAT SAVE! e COUNTER ATTACK!. Uma jogada cortada pelo lance sai em silêncio.</li>
+</ul>
+<table>
+<tr><th></th><th>A — Retro Arcade</th><th>B — Rhythm Performance</th><th>C — Signature Hybrid</th></tr>
+<tr><td>Estado</td><td>placa navy à esquerda, sob o placar</td><td>faixa colorida sobre os receptores / sobre a pista</td><td>chip com bloco de cor e ícone, sob o placar (paisagem: ao lado)</td></tr>
+<tr><td>Prévia / progresso</td><td>placa central no alto do campo, com passos em pips de coluna e contagem de tempos</td><td>sobre os receptores: nome, barra segmentada nas cores das colunas, anel de contagem</td><td>cartão lateral à altura do olhar, com pips e "EM 2 TEMPOS" / "2/5"</td></tr>
+<tr><td>Conclusão</td><td>texto grande com sombra (estilo ISS)</td><td>sobre os receptores</td><td>centro, com fita na cor do resultado</td></tr>
+<tr><td>Ponto forte</td><td>não disputa espaço com a pista</td><td>o olho não sai da pista</td><td>equilíbrio: estado fixo, jogada perto da pista sem cobri-la</td></tr>
+<tr><td>Risco</td><td>tira o olho da pista no momento da prévia</td><td>área já carregada (combo, julgamento, receptores)</td><td>o cartão lateral cobre um pouco do campo à esquerda</td></tr>
+</table>
+
+<h2>Retrato</h2>
+<div class="row p">
+  <figure><img src="../screenshots/0.12-propostas/atual-retrato-previa.png"><figcaption>Atual (aprovada) — prévia</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/a-retrato-previa.png"><figcaption>A — prévia</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/b-retrato-previa.png"><figcaption>B — prévia</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/c-retrato-previa.png"><figcaption>C — prévia</figcaption></figure>
+</div>
+<div class="row p">
+  <figure><img src="../screenshots/0.12-propostas/atual-retrato-progresso.png"><figcaption>Atual — progresso</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/a-retrato-progresso.png"><figcaption>A — progresso</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/b-retrato-progresso.png"><figcaption>B — progresso</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/c-retrato-progresso.png"><figcaption>C — progresso</figcaption></figure>
+</div>
+<div class="row p">
+  <figure><img src="../screenshots/0.12-propostas/atual-retrato-conclusao.png"><figcaption>Atual — conclusão</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/a-retrato-conclusao.png"><figcaption>A — conclusão</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/b-retrato-conclusao.png"><figcaption>B — conclusão</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/c-retrato-conclusao.png"><figcaption>C — conclusão</figcaption></figure>
+</div>
+
+<h2>Paisagem</h2>
+<div class="row l">
+  <figure><img src="../screenshots/0.12-propostas/atual-paisagem-previa.png"><figcaption>Atual — prévia</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/a-paisagem-previa.png"><figcaption>A — prévia</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/b-paisagem-previa.png"><figcaption>B — prévia</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/c-paisagem-previa.png"><figcaption>C — prévia</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/a-paisagem-progresso.png"><figcaption>A — progresso</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/b-paisagem-progresso.png"><figcaption>B — progresso</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/c-paisagem-progresso.png"><figcaption>C — progresso</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/a-paisagem-conclusao.png"><figcaption>A — conclusão</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/b-paisagem-conclusao.png"><figcaption>B — conclusão</figcaption></figure>
+  <figure><img src="../screenshots/0.12-propostas/c-paisagem-conclusao.png"><figcaption>C — conclusão</figcaption></figure>
+</div>
+<p>Para testar ao vivo: <code>npm run dev</code>, depois abra <code>http://localhost:5173/?variant=reverse&amp;ui=a</code> (ou <code>b</code>, <code>c</code>). Sem <code>ui</code>, a interface atual.</p>
+</body>
+</html>
