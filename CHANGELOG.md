@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 — Reborn (renderização 2D nativa)
+Relatório, medições e capturas em [REPORT_v0.7.0](docs/REPORT_v0.7.0.md).
+- **Novo renderizador lateral 2D** (`src/rendering/side/`): perspectiva fixa, estilo cartum retrô, sem pixel art. Lê o estado do motor e só desenha; nenhuma regra, física ou julgamento mudou.
+- **Atletas procedurais em cartum:** cabeça grande, contorno escuro, uniformes das seleções, três tipos físicos, pele e sete estilos de cabelo. As 21 poses são geradas uma vez no carregamento, em atlas por time.
+- **Estádio e campo pintados uma vez:** céu, nuvens, arquibancada com torcida, refletores, placas, gramado listrado, linhas e gols. A câmera só desliza na horizontal. No gol, a torcida troca por uma imagem de braços erguidos.
+- **Câmera:** segue a bola na horizontal com amortecimento crítico, sem saltos, limitada às extremidades do estádio.
+- **Composição:** em retrato e paisagem o campo continua lateral, e a pista de ritmo, as quatro colunas e os botões ficam como estavam.
+- **Um só renderizador por vez:** `?render=chase` volta ao renderizador anterior (comparação A/B). Os dois nunca rodam juntos.
+- **Escala suave do canvas** durante a partida lateral (sem pixelização artificial). Os menus mantêm a escala nítida.
 ## 0.6.6 — Sound & Soul
 Medições, comparação com a v0.6.5 e roteiro de escuta em [REPORT_v0.6.6](docs/REPORT_v0.6.6.md).
 - **Três identidades musicais**, a partir do laboratório sonoro aprovado:

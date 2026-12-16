@@ -2,6 +2,8 @@ import { ActionFraming } from "../camera/ActionFraming"
 import { CUP } from "../config/cup.config"
 import { ChaseProjection } from "../rendering/chase/ChaseProjection"
 import { ChaseWorldRenderer } from "../rendering/chase/ChaseWorldRenderer"
+import { SideProjection } from "../rendering/side/SideProjection"
+import { SideWorldRenderer } from "../rendering/side/SideWorldRenderer"
 import type { Variant } from "../storage/SettingsStorage"
 import { LAST_REPLAY_KEY, recordOf } from "../match/MatchReplay"
 import { matchKits } from "../data/kits"
@@ -65,7 +67,7 @@ export class MatchScene extends Phaser.Scene {
   private cfg!: MatchSceneData
   private session!: MatchSession
   private proj!: WorldProjection
-  private world!: WorldRenderer | ChaseWorldRenderer
+  private world!: WorldRenderer | ChaseWorldRenderer | SideWorldRenderer
   private cam!: CameraController
   private input2!: InputManager
   private crowd!: CrowdAudio
@@ -78,6 +80,8 @@ export class MatchScene extends Phaser.Scene {
   /** Landscape Reverse Highway: the play is centred left of the note column (px the camera shifts). */
   private playShift = 0
   private chase: ChaseProjection | null = null
+  /** Reborn v0.7.0: fixed 2D side view (the default for the Reverse Highway; ?render=chase = the old one). */
+  private side: SideProjection | null = null
   private framing: ActionFraming | null = null
   /** Adaptive match music (Tactical Groove only). */
   music: MusicTransport | null = null
@@ -172,7 +176,23 @@ export class MatchScene extends Phaser.Scene {
     const L = hudLayout(w, h, this.reverse, true)
     this.playShift = L.playX !== undefined ? w / 2 - L.playX : 0
     this.proj = new WorldProjection(L.orientation)
-    if (this.reverse) {
+    this.side = null
+    const sideView = this.reverse && new URLSearchParams(location.search).get("render") !== "chase"
+    if (sideView) {
+      // Reborn v0.7.0: one renderer only (the chase renderer is not built at all)
+      this.chase = null
+      this.framing = null
+      const hitY = "hitY" in L.track ? L.track.hitY : Math.round(h * 0.5)
+      this.side = new SideProjection(w, h, hitY)
+      const sw = new SideWorldRenderer(this, this.side, this.session.state, [this.home, this.away], RS)
+      sw.reduced = services(this).settings.data.reducedMotion
+      this.world = sw
+      // the side view is illustrated art, not pixel art: the canvas is scaled to the screen smoothly
+      // (no artificial pixelation); menus keep their crisp pixel scaling
+      const cv = this.game.canvas
+      cv.style.imageRendering = "auto"
+      this.events.once("shutdown", () => (cv.style.imageRendering = ""))
+    } else if (this.reverse) {
       // Reverse Highway: camera-relative perspective, full-screen pitch, fixed camera
       this.chase = new ChaseProjection(w, h, L.orientation === "landscape" ? REVERSE.landscapeHitFrac : REVERSE.hitFrac)
       this.framing = new ActionFraming(this.chase)
@@ -197,11 +217,11 @@ export class MatchScene extends Phaser.Scene {
     const c = this.proj.project(b.x, b.y)
     this.cam.snap(c.x, c.y)
     this.cameras.main.setBackgroundColor(THEME.graphite)
-    if (this.reverse) {
+    if (this.reverse && !this.side) {
       this.cam.snap(w / 2, h / 2)
       this.cameras.main.setScroll(0, 0)
     }
-    this.debug = services(this).debug ? new DebugOverlay(this, this.session, (this.chase ?? this.proj) as WorldProjection, this.cam) : null
+    this.debug = services(this).debug ? new DebugOverlay(this, this.session, (this.side ?? this.chase ?? this.proj) as WorldProjection, this.cam) : null
     const hud: HUDData = {
       session: this.session,
       press: (t, ts, src) => this.input2.press(t, ts, true, src),
@@ -287,13 +307,13 @@ export class MatchScene extends Phaser.Scene {
     // anticipation: the striker plants for the kick in the last instants before a shot / pass note
     const strike = next && (next.action === "shot" || next.action === "pass") && next.idealMs - this.session.renderTimeMs < 160 && next.idealMs - this.session.renderTimeMs > -40 && s.ball.ownerId === next.actorId
     this.world.windup(strike && next ? next.actorId : -1)
-    if (!this.framing) {
+    if (!this.framing && !this.side) {
       if (this.session.lifecycle.state === "running") this.cam.update(cameraTargetFor(s, this.proj), dt)
       // same view center as a 1× viewport of the layout size (the camera zooms about its middle)
       const vp = this.cameras.main
       this.cameras.main.setScroll(this.cam.scrollX + this.playShift - (vp.width / RS) * (RS - 1) * 0.5, this.cam.scrollY - (vp.height / RS) * (RS - 1) * 0.5)
     }
-    if (this.session.state.lines && !this.framing) {
+    if (this.session.state.lines && !this.framing && !this.side) {
       const cam = this.cameras.main
       const zt = cameraZoomFor(s, services(this).settings.data.reducedMotion)
       this.zoom += (zt - this.zoom) * Math.min(1, dt * CAMERA.zoom.speed)
@@ -386,7 +406,7 @@ export class MatchScene extends Phaser.Scene {
   private bindHighlights(): void {
     const bus = this.session.bus
     const s = this.session.state
-    const at = (x: number, y: number, z = 0) => (this.chase ? this.chase.project(x, y, z) : this.proj.project(x, y, z))
+    const at = (x: number, y: number, z = 0) => (this.side ? this.side.project(x, y, z) : this.chase ? this.chase.project(x, y, z) : this.proj.project(x, y, z))
     const reduced = () => services(this).settings.data.reducedMotion
     const fx = (kind: Parameters<HitParticles["spawn"]>[0], x: number, y: number, z: number, color: number, light: number) => {
       const p = at(x, y, z)
