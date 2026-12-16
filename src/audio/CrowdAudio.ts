@@ -7,8 +7,12 @@ import type { AudioManager } from "./AudioManager"
 import { MUSIC, STEP_MS } from "../config/music.config"
 import { chordAt } from "./music/HarmonicEngine"
 
-/** v0.4.1: back to the v0.3 presence (0.9), a small step down per tier keeps them apart. */
-const HIT_VOLUME: Partial<Record<string, number>> = { perfect: 0.9, great: 0.85, good: 0.8 }
+/**
+ * v0.7.0: a correct press no longer plays the v0.4 judgement samples ("hit_perfect/great/good"): the
+ * button's sound is its musical answer (the approved sound lab's instruments, MusicTransport). Errors
+ * keep a short dull sample, at the lab's level relative to the football effects (no harmony: no reward).
+ */
+const ERROR_VOLUME = 0.6
 
 /**
  * Match sound director: crowd bed that heats up with momentum and danger, reactions to chances,
@@ -18,21 +22,17 @@ export class CrowdAudio {
   private unsub: (() => void)[] = []
   private heat = 0
   private readyShown = false
-  /** Turn of the chord tone used by the next hit sound (variation, no randomness). */
-  private hitTurn = 0
 
   constructor(private readonly audio: AudioManager, bus: EventBus<GameEvents>) {
     const a = audio
     this.unsub.push(
       bus.on("COMMAND_EVALUATED", ({ judgement, command }) => {
-        // v0.4: the hit sounds are keyed to A; they land on a tone of the chord of that bar
-        // (root, third or fifth in turn: three subtle variations); errors stay audible but dull.
         const hit = judgement === "perfect" || judgement === "great" || judgement === "good"
+        if (hit) return
+        // errors: brief and dull, on the root of the bar's chord (never a harmony)
         const chord = chordAt(Math.floor(command.idealMs / (STEP_MS * 16)))
-        const tones = [0, chord.tones[1] ?? 4, chord.tones[2] ?? 7]
-        const semis = hit ? (((chord.root + tones[this.hitTurn++ % 3] - MUSIC.tonic) % 12) + 12) % 12 : (((chord.root - MUSIC.tonic) % 12) + 12) % 12
-        const detune = (semis > 6 ? semis - 12 : semis) * 100
-        a.play(JUDGEMENT_SOUND[judgement], hit ? HIT_VOLUME[judgement] ?? 0.8 : 0.85, detune)
+        const semis = (((chord.root - MUSIC.tonic) % 12) + 12) % 12
+        a.play(JUDGEMENT_SOUND[judgement], ERROR_VOLUME, (semis > 6 ? semis - 12 : semis) * 100)
       }),
       bus.on("COMBO_UPDATED", ({ combo }) => {
         if (combo > 0 && combo % 10 === 0) a.play("combo_up")

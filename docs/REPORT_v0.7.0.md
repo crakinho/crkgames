@@ -112,6 +112,31 @@ Os dados estão em `docs/audit/v0.7.0/touch-*.json`.
 ## Ajustes visuais (revisão 1)
 - **Atletas menores:** cerca de 30% menores em retrato e 25% em paisagem. O campo mostra um pouco mais de largura (38 m em retrato, 58 m em paisagem).
 - **Câmera:** para no máximo 3,5 m atrás de cada linha de fundo (antes ia até cerca de 9 m mais 10% da tela). O gol e a rede ficam na borda, sem sobrar gramado vazio.
+## Som dos botões (revisão 2)
+O pedido do Sound & Soul ("um comando deve ter assinatura musical", com os instrumentos do laboratório aprovado) estava só pela metade.
+
+**Antes:**
+- A cada acerto tocavam duas coisas: a resposta musical nova e, por cima, os sons de julgamento antigos da v0.4 (amostras WAV `hit_perfect/great/good`, volume 0,9, só afinadas no acorde).
+- A amostra antiga saía na hora; a resposta nova esperava a próxima semicolcheia (até cerca de 120 ms).
+- Resultado: o que se ouvia no toque era o som antigo.
+
+**Agora:**
+- **Acertos:** sem as amostras antigas. O som do botão é o instrumento do laboratório, por coluna e contexto:
+
+| Coluna | Ataque | Defesa |
+|---|---|---|
+| Azul | passe: acorde em triângulo | marcação: chimbal + nota do acorde |
+| Amarelo | condução: baixo dente de serra | pressão: surdo + baixo |
+| Verde | chute: caixa + nota aguda | carrinho: caixa + nota |
+| Rosa | drible: sino em senoide | disputa: quinta + corpo |
+
+- **Tempo:** o primeiro som da resposta sai **no instante do toque**, como o `press()` do laboratório; a segunda nota e o prato seguem na grade.
+- **Erros:** continuam com um som curto e abafado na tônica do compasso, a 0,6 (antes 0,85), sem harmonia.
+- **Medido em partida real:**
+  - nenhuma amostra `hit_*` tocou em acertos;
+  - 7 de 7 acertos tocaram o instrumento no mesmo instante do julgamento (0 ms de espera no agendamento).
+- Treino e Duelo usam o mesmo transporte e ganham a mesma resposta imediata.
+- Os efeitos de futebol (passe, chuteira, chute, desarme) continuam saindo dos eventos do campo, sem duplicar o toque.
 ## Testes executados
 - `npx tsc --noEmit`: ok.
 - Unitários diretamente afetados: `side-projection`, `chase-projection` e `v066-sound`, 3 arquivos e 20 testes aprovados.

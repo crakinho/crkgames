@@ -11,6 +11,11 @@ Relatório, medições e capturas em [REPORT_v0.7.0](docs/REPORT_v0.7.0.md).
 - **Escala suave do canvas** durante a partida lateral (sem pixelização artificial). Os menus mantêm a escala nítida.
 - **Correção (travada a cada toque no celular):** textos que animam a cada toque (combo, julgamento, rótulos dos botões, banners, nomes das frases) saíram da camada de texto em tela cheia, que era repintada inteira a cada mudança.
 - **Revisão visual:** atletas menores. A câmera para a 3,5 m atrás das linhas de fundo.
+- **Som dos botões (pedido do Sound & Soul que faltava):**
+  - o acerto não toca mais os sons de julgamento da v0.4 (hit_perfect/great/good);
+  - o som do botão é o instrumento do laboratório aprovado (acorde no passe, baixo na condução, caixa com nota aguda no chute, sino no drible; chimbal, surdo, caixa e corpo na defesa);
+  - o primeiro som sai no instante do toque, como no laboratório (antes esperava a próxima semicolcheia);
+  - erros mantêm um som curto e abafado, mais baixo, sem harmonia.
 ## 0.6.6 — Sound & Soul
 Medições, comparação com a v0.6.5 e roteiro de escuta em [REPORT_v0.6.6](docs/REPORT_v0.6.6.md).
 - **Três identidades musicais**, a partir do laboratório sonoro aprovado:

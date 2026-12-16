@@ -97,10 +97,16 @@ export class MusicTransport {
     this.synth.dispose()
   }
 
-  /** Correct action: its musical answer lands on the next sixteenth (quantized response). */
+  /**
+   * Correct action: its musical answer is the button's own instrument (the sound lab's press). Its
+   * first sound starts on the press itself, as in the lab; the rest of the phrase (second tone,
+   * cymbal) follows on the next sixteenths of the grid. v0.7.0: before, the whole answer waited for
+   * the next sixteenth (up to one step after the press), so the old judgement sample, which played
+   * at once, was what the player heard on every press.
+   */
   onJudged(c: RhythmCommand): void {
     if (!c.judgement || c.resolvedMs === undefined) return
-    const step = Math.ceil((this.hooks.matchNow() + 20 + this.lead) / this.stepMs)
+    const step = Math.floor((this.hooks.matchNow() + this.lead) / this.stepMs)
     for (const { offset, ev } of phraseForNote(c, c.judgement, step)) this.enqueue(step + offset, ev)
   }
 
