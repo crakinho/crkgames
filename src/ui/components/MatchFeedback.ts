@@ -1,6 +1,6 @@
 import Phaser from "phaser"
 import { THEME, drawPanel } from "../theme/Theme"
-import { textAboveBanner } from "../theme/TextLayer"
+import { keepNativeText, textAboveBanner } from "../theme/TextLayer"
 import { FONT } from "../theme/Typography"
 
 /**
@@ -28,6 +28,8 @@ export class MatchFeedback {
     this.goal = scene.add.bitmapText(0, 0, FONT.display, "GOOOL!", 33).setOrigin(0.5, 0.5).setDepth(45).setVisible(false)
     this.goalSub = scene.add.bitmapText(0, 0, FONT.display, "", 11).setOrigin(0.5, 0.5).setDepth(45).setVisible(false)
     this.combo = scene.add.bitmapText(0, 0, FONT.display, "", 11).setOrigin(0.5, 0.5).setDepth(42).setVisible(false)
+    // banners pop on every phrase and combo step: animated text stays in the Phaser pass
+    keepNativeText(this.banner, this.combo)
   }
 
   private comboX = 60

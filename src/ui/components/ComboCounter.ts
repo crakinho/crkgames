@@ -1,6 +1,7 @@
 import Phaser from "phaser"
 import { THEME } from "../theme/Theme"
 import { FONT } from "../theme/Typography"
+import { keepNativeText } from "../theme/TextLayer"
 
 /** Combo milestones (Arcade Rush): growing celebrations at x5, x10, x15 and x20 (and every 10 after). */
 export const COMBO_MILESTONES: { at: number; label: string; color: number; grow: number }[] = [
@@ -41,6 +42,7 @@ export class ComboCounter {
       this.compact = compact
       this.value.setTint(0xfff6b0, 0xfff6b0, 0xff9a1f, 0xff9a1f).setDepth(31)
     }
+    keepNativeText(this.label, this.value, ...this.outline)
   }
 
   layout(x: number, y: number): void {

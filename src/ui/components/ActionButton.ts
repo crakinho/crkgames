@@ -5,6 +5,7 @@ import { THEME, darken, drawPanel, lighten } from "../theme/Theme"
 import { TOKENS } from "../theme/tokens"
 import { REVERSE } from "../../config/reverse.config"
 import { FONT } from "../theme/Typography"
+import { keepNativeText } from "../theme/TextLayer"
 
 /**
  * One of the four column buttons. Position, key and color never change; icon and label follow
@@ -53,6 +54,8 @@ export class ActionButton {
     this.icon = glossy ? scene.add.image(0, 0, "uirev", "ricon_pass").setScale(REVERSE.artScale).setDepth(26) : scene.add.image(0, 0, "ui2", "ic9_pass").setTint(THEME.ink).setDepth(26)
     this.label = glossy ? scene.add.bitmapText(0, 0, FONT.label, "", 11).setOrigin(0.5, 0).setDepth(26) : scene.add.bitmapText(0, 0, FONT.label, "", 11).setOrigin(0.5, 0).setTint(THEME.ink).setDepth(26)
     this.key = scene.add.bitmapText(0, 0, FONT.label, LANE_KEYS[lane], 8).setOrigin(1, 0).setAlpha(0.85).setDepth(26)
+    // the label moves down while pressed: it stays out of the screen text layer (see keepNativeText)
+    keepNativeText(this.label, this.labelShadow, this.key)
     this.mouseG = scene.add.graphics().setDepth(26).setAlpha(0.9).setVisible(false)
     this.mouseSide = lane === 2 ? "L" : lane === 3 ? "R" : ""
     if (this.mouseSide) this.key.setText("")

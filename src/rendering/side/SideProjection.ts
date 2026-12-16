@@ -3,6 +3,8 @@ import type { Projected } from "../WorldProjection"
 
 /** Pitch area drawn around the field (metres beyond the lines on each end, on the stand side). */
 export const SIDE_MARGIN_X = 9
+/** How far behind a goal line the camera may show (metres, on the near touchline). */
+const CAM_BEHIND_GOAL = 3.5
 
 /**
  * Reborn v0.7.0: fixed side view of the whole pitch, painted once as a wide picture.
@@ -45,9 +47,10 @@ export class SideProjection {
     this.fieldBottom = Math.round(portrait ? hitY + viewH * 0.05 : hitY + viewH * 0.17)
     this.yNear = Math.round(this.fieldBottom - (portrait ? viewH * 0.03 : viewH * 0.05))
     this.yFar = Math.round(portrait ? viewH * 0.215 : viewH * 0.15)
-    // metres seen across: about 40 in portrait, 62 in landscape (the ball's surroundings always read)
-    this.ppm = viewW / (portrait ? 34 : 56)
-    this.athletePx = Math.round(Math.max(portrait ? 44 : 38, Math.min(portrait ? viewW * 0.19 : (this.yNear - this.yFar) * 0.4, 96)))
+    // metres seen across: about 38 in portrait, 58 in landscape (the ball's surroundings always read)
+    this.ppm = viewW / (portrait ? 38 : 58)
+    // v0.7.0 review: smaller athletes (the pitch reads around them; caricature, not giants)
+    this.athletePx = Math.round(Math.max(28, Math.min(portrait ? viewW * 0.135 : (this.yNear - this.yFar) * 0.31, 72)))
     // heights follow the caricature athletes (a 1.8 m athlete is drawn about athletePx tall), so a
     // header meets the head and the crossbar stands over the athletes as it should
     this.zPx = this.athletePx / 1.85
@@ -87,12 +90,15 @@ export class SideProjection {
     return { x: FIELD.length / 2 + (px - this.cx) / (this.ppm * this.scaleAt(t)), y: t * FIELD.width }
   }
 
-  /** Camera limits (left edge of the view, world px). */
+  /**
+   * Camera limits (left edge of the view, world px): the view stops a few metres behind each goal
+   * line (the net and a strip of the stand), never showing empty ground beyond it.
+   */
   get camMin(): number {
-    return 0
+    return Math.max(0, Math.round(this.cx + (-CAM_BEHIND_GOAL - FIELD.length / 2) * this.ppm))
   }
 
   get camMax(): number {
-    return this.width - this.viewW
+    return Math.min(this.width - this.viewW, Math.round(this.cx + (FIELD.length + CAM_BEHIND_GOAL - FIELD.length / 2) * this.ppm - this.viewW))
   }
 }

@@ -77,22 +77,41 @@ Mesma build, Chrome com CPU 4× mais lenta (perfil de celular), qualidade Alta, 
 
 Dados brutos: `docs/audit/v0.7.0/side-throttle4.json` e `chase-throttle4.json`.
 
-## Microtravadas nos comandos (investigação separada)
-Teclas A/S simuladas, 40 toques por rodada, comparando os quadros até 40 ms depois do toque com os quadros longe de toques:
+## Microtravadas nos comandos: causa encontrada e corrigida (revisão 1)
+O teste no celular confirmou uma travada a cada toque. Reproduzi com `tools/touch-jank-probe.mjs`: tela de celular 390×844, toques reais pelo protocolo do DevTools e CPU 6× mais lenta.
 
-| | Handler do toque | Trabalho (perto / longe) | Intervalo entre quadros (perto / longe) |
-|---|---|---|---|
-| Áudio desligado (contexto suspenso) | mediana 0 ms, máx. 0,4 ms | 0,6 / 0,6 ms, máx. 1,4 / 1,8 | 16,7 / 16,7 ms, máx. 17,5 / 17,6 |
-| Áudio ligado | mediana 0 ms, máx. 0,1 ms | 0,6 / 0,6 ms, máx. 1,1 / 1,6 | 16,7 / 16,7 ms, máx. 17,4 / 17,5 |
+**Causa: a camada de texto nítido (`src/ui/theme/TextLayer.ts`).**
+- A camada é um canvas 2D do tamanho da tela, em resolução de display (cerca de 1,3 MP num celular), por cima do jogo.
+- Sempre que qualquer texto dela muda ou se mexe, ela **limpa e redesenha a camada inteira**. No celular, o navegador então reenvia e recompõe esse canvas.
+- A cada toque, vários textos animam por vários quadros:
+  - o combo (5 textos, com pulso de escala);
+  - o "PERFEITO" e seu contorno;
+  - o rótulo do botão (desce enquanto pressionado);
+  - os banners ("PERFECT PLAY!", "NO RITMO");
+  - os nomes das frases do playbook, que sobem com as notas em todo quadro.
+- Resultado: a camada inteira era repintada em quase todos os quadros após cada toque. No PC a GPU absorve isso; no celular, vira quadro perdido.
+- **Teste A/B** (perfil de celular, 40 toques): com a camada, quadros acima de 25 ms só aparecem logo após toques (2 a 6 por rodada, um deles de 4 s); com a camada desligada, nenhum.
+- Por isso a travada continuava com o áudio desligado.
 
-- **No PC não há microtravada** ligada ao toque, com ou sem áudio. A entrada, os eventos de jogo, o julgamento e o feedback do HUD (texto em bitmap) não somam custo mensurável.
-- A correção de áudio da v0.6.6 (frases que se perdiam) continua valendo.
-- **Não reproduzido em celular.** Se a travada aparece só no aparelho, os suspeitos que sobram são:
-  - o caminho de toque (eventos de ponteiro do navegador);
-  - a vibração (`navigator.vibrate` em cada acerto);
-  - o custo de GPU do renderizador anterior, que o lateral remove.
-- Próximo passo sugerido: testar no celular com Vibração desligada nas Configurações e com `?render=chase`, para separar as causas.
+**Correção localizada:**
+- os textos que animam a cada toque ficam fora da camada e são desenhados direto no WebGL, como antes da camada existir;
+- nova função `keepNativeText()` em `TextLayer.ts`, aplicada em `ComboCounter`, `ReverseHighway` (julgamento, tempo e nomes das frases), `ActionButton` (rótulos) e `MatchFeedback` (banners de frase e combo);
+- o texto estático continua na camada nítida.
 
+**Medição** (40 toques, perfil de celular, mesma sonda):
+
+| | Repinturas da camada de texto | Quadros > 25 ms perto dos toques |
+|---|---|---|
+| Antes | 426 | 2 a 6 |
+| Depois | 142 (gols, troca de contexto, contagem inicial) | 0 |
+
+Os dados estão em `docs/audit/v0.7.0/touch-*.json`.
+- No PC não havia travada mensurável antes nem depois (o trabalho por quadro após o toque é igual ao dos demais quadros), com ou sem áudio.
+- **Falta confirmar no celular real**: a sonda emula toque e CPU, mas não a GPU do aparelho.
+
+## Ajustes visuais (revisão 1)
+- **Atletas menores:** cerca de 30% menores em retrato e 25% em paisagem. O campo mostra um pouco mais de largura (38 m em retrato, 58 m em paisagem).
+- **Câmera:** para no máximo 3,5 m atrás de cada linha de fundo (antes ia até cerca de 9 m mais 10% da tela). O gol e a rede ficam na borda, sem sobrar gramado vazio.
 ## Testes executados
 - `npx tsc --noEmit`: ok.
 - Unitários diretamente afetados: `side-projection`, `chase-projection` e `v066-sound`, 3 arquivos e 20 testes aprovados.
@@ -102,7 +121,7 @@ Teclas A/S simuladas, 40 toques por rodada, comparando os quadros até 40 ms dep
 
 ## Pendências
 ### Técnicas
-- Medir em celular real: ritmo de quadros, toques e GPU.
+- Confirmar no celular real que a travada dos toques sumiu, além do ritmo de quadros e da GPU.
 - Medir a memória entre várias partidas seguidas (só uma partida por rodada foi medida).
 - Conferir visualmente uma defesa do goleiro.
 - **Escala do canvas:** o jogo renderiza a 2× da resolução lógica (lado curto de 270) e o navegador amplia. Agora a ampliação é suave, não pixelada, mas a nitidez em telas grandes depende dessa escala. Subir a escala interna da partida seria a próxima melhoria.

@@ -9,6 +9,8 @@ Relatório, medições e capturas em [REPORT_v0.7.0](docs/REPORT_v0.7.0.md).
 - **Composição:** em retrato e paisagem o campo continua lateral, e a pista de ritmo, as quatro colunas e os botões ficam como estavam.
 - **Um só renderizador por vez:** `?render=chase` volta ao renderizador anterior (comparação A/B). Os dois nunca rodam juntos.
 - **Escala suave do canvas** durante a partida lateral (sem pixelização artificial). Os menus mantêm a escala nítida.
+- **Correção (travada a cada toque no celular):** textos que animam a cada toque (combo, julgamento, rótulos dos botões, banners, nomes das frases) saíram da camada de texto em tela cheia, que era repintada inteira a cada mudança.
+- **Revisão visual:** atletas menores. A câmera para a 3,5 m atrás das linhas de fundo.
 ## 0.6.6 — Sound & Soul
 Medições, comparação com a v0.6.5 e roteiro de escuta em [REPORT_v0.6.6](docs/REPORT_v0.6.6.md).
 - **Três identidades musicais**, a partir do laboratório sonoro aprovado:

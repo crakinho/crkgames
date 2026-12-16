@@ -11,6 +11,7 @@ import { fillOval, fillTrap } from "../draw/Shapes"
 import { HitParticles } from "./HitParticles"
 import { ensureNoteTextures } from "../draw/NoteTextures"
 import { FONT } from "../theme/Typography"
+import { keepNativeText } from "../theme/TextLayer"
 
 interface Note {
   img: Phaser.GameObjects.Image
@@ -98,6 +99,7 @@ export class ReverseHighway {
     for (let i = 0; i < 4; i++) this.popupOutline.push(scene.add.bitmapText(0, 0, FONT.display, "", 22).setOrigin(0.5, 1).setDepth(49).setTint(NAVY).setVisible(false))
     this.popup = scene.add.bitmapText(0, 0, FONT.display, "", 22).setOrigin(0.5, 1).setDepth(50).setVisible(false)
     this.tag = scene.add.bitmapText(0, 0, FONT.label, "", 11).setOrigin(1, 0.5).setDepth(22)
+    keepNativeText(this.timing, this.popupShadow, this.popup, ...this.popupOutline)
   }
 
   /** Point on a column at screen fraction f (0 = bottom, 1 = receivers). */
@@ -170,6 +172,8 @@ export class ReverseHighway {
   phrase(name: string, atMs: number): void {
     const free = this.marks.find((m) => !m.text.visible)
     const text = free?.text ?? this.scene.add.bitmapText(0, 0, FONT.label, "", 8).setOrigin(0, 1).setDepth(18)
+    // the phrase name rises with the notes every frame: never in the screen text layer
+    keepNativeText(text)
     text.setText(name).setVisible(false)
     if (free) free.at = atMs
     else this.marks.push({ at: atMs, text })
@@ -199,6 +203,7 @@ export class ReverseHighway {
   seal(name: string, mastered: boolean): void {
     const t = this.t
     const txt = (this.sealText ??= this.scene.add.bitmapText(0, 0, FONT.label, "", 8).setOrigin(0.5, 1).setDepth(18.5))
+    keepNativeText(txt)
     this.scene.tweens.killTweensOf(txt)
     txt.setText(mastered ? `DOMINADA: ${name}` : name).setTint(THEME.yellow).setPosition(t.cx, t.hitY - t.hitHalf * 0.22).setAlpha(1).setScale(mastered ? 1.25 : 1).setVisible(true)
     this.scene.tweens.add({ targets: txt, alpha: 0, y: txt.y - 8, delay: mastered ? 1100 : 380, duration: 420, onComplete: () => txt.setVisible(false) })

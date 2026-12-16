@@ -31,6 +31,16 @@ export function textAboveBanner(graphics: Phaser.GameObjects.Graphics, showing: 
   coverText(graphics, showing)
 }
 
+/**
+ * Texts that change or move with every press (combo, judgement popup, button labels) stay in the
+ * Phaser render pass. Any change in the layer repaints the whole screen-sized canvas, and a phone
+ * then uploads and composites it again: with these texts in it, every press cost a dropped frame.
+ */
+const native = new WeakSet<Text>()
+export function keepNativeText(...texts: (Text | undefined | null)[]): void {
+  for (const t of texts) if (t) native.add(t)
+}
+
 const cssTint = (tint: number) => "#" + tint.toString(16).padStart(6, "0")
 const maxPixels = 2560 * 1440
 
@@ -109,6 +119,7 @@ export class TextLayer {
 
   draw(text: Text, camera: Camera, parent?: Matrix): boolean {
     if (!text.text) return true
+    if (native.has(text)) return false
     if (text.scene.sys.settings.key === "Match" || (this.settings && text.scene.sys.settings.key !== "Settings")) return false
     const sheet = sharpAtlas(text.texture)
     if (!sheet || text.mask || camera.mask || camera.fadeEffect.isRunning || camera.fadeEffect.isComplete ||

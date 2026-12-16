@@ -1,0 +1,47 @@
+{
+ "throttle": 6,
+ "extra": "",
+ "settings": null,
+ "taps": 40,
+ "near": {
+  "n": 278,
+  "med": 16.7,
+  "p95": 17.1,
+  "max": 4053.5,
+  "over25": 6
+ },
+ "far": {
+  "n": 779,
+  "med": 16.7,
+  "p95": 17.1,
+  "max": 33.5,
+  "over25": 3
+ },
+ "top": [
+  "8498ms (idle) :-1",
+  "5796ms (program) :-1",
+  "844ms GraphicsWebGLRenderer phaser.js?v=67837525:30283",
+  "808ms drawImage :-1",
+  "406ms batchSprite phaser.js?v=67837525:104274",
+  "348ms batchLine phaser.js?v=67837525:104705",
+  "295ms render phaser.js?v=67837525:101776",
+  "275ms batchQuad phaser.js?v=67837525:99302",
+  "235ms isEarHashed phaser.js?v=67837525:55114",
+  "228ms rasterize TextLayer.ts:127",
+  "225ms sortLinked phaser.js?v=67837525:55241",
+  "183ms update ReverseHighway.ts?t=1797439342877:214",
+  "172ms updateTeamAI TeamAI.ts:16",
+  "169ms draw TextLayer.ts:87",
+  "161ms update HUDScene.ts?t=1797439547270:221",
+  "158ms setTransform :-1",
+  "153ms batchFillPath phaser.js?v=67837525:104609",
+  "151ms updatePlayers SideWorldRenderer.ts?t=1797438847661:215",
+  "146ms (anon) phaser.js?v=67837525:6337",
+  "131ms GetCalcMatrix phaser.js?v=67837525:18498",
+  "131ms applyITRS phaser.js?v=67837525:26263",
+  "126ms update SideWorldRenderer.ts?t=1797438847661:137",
+  "124ms earcutLinked phaser.js?v=67837525:55072",
+  "115ms emit phaser.js?v=67837525:82",
+  "112ms step MatchSimulation.ts:15"
+ ]
+}
