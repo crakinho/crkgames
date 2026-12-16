@@ -46,7 +46,8 @@ Refinamento sobre a v0.7.0 (branch `reborn-v071`). Sound & Soul, ritmo, timing, 
 Em `docs/audit/v0.7.1/capturas/`, com v0.7.0 à esquerda e v0.7.1 à direita:
 - `cmp-retrato-botoes.png`: bordas dos ícones e linhas da pista lisas (antes serrilhadas);
 - `cmp-retrato-campo.png`: atletas nítidos e menores, campo mais aberto;
-- `cmp-retrato-pista.png`.
+- `cmp-retrato-pista.png`;
+- `cmp-paisagem-campo.png`: o enquadramento em paisagem.
 
 As telas inteiras estão em `antes/` e `depois/`, com retrato e paisagem, 3 momentos cada.
 
