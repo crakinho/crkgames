@@ -1,6 +1,6 @@
 import Phaser from "phaser"
 import { crowdTexture } from "../rendering/chase/CrowdTexture"
-import { viewW, viewH } from "../app/RenderScale"
+import { RS, viewW, viewH } from "../app/RenderScale"
 import { AUDIO } from "../config/audio.config"
 import { THEME } from "../ui/theme/Theme"
 import { audioPath } from "../audio/SoundRegistry"
@@ -44,7 +44,10 @@ export class PreloadScene extends Phaser.Scene {
       const hd = s.replace("players_", "playershd_")
       this.load.atlas(hd, `assets/playershd/${hd}.png`, `assets/playershd/${hd}.json`)
     }
-    this.load.atlas("uirev", "assets/sprites/ui_reverse.png", "assets/sprites/ui_reverse.json")
+    // v0.7.1: at render scale 3 the 2x atlas would be magnified; a Scale2x copy (4x detail) is loaded
+    // instead, with the same frame coordinates (see hiResSource in create)
+    const uiHd = RS > 2
+    this.load.atlas("uirev", uiHd ? "assets/sprites/ui_reverse@2x.png" : "assets/sprites/ui_reverse.png", "assets/sprites/ui_reverse.json")
     this.load.image("stand_a", "assets/sprites/stand_a.png")
     this.load.image("stand_b", "assets/sprites/stand_b.png")
     this.load.image("stand_tile", "assets/sprites/stand_tile.png")
@@ -54,11 +57,34 @@ export class PreloadScene extends Phaser.Scene {
 
   create(): void {
     crowdTexture(this)
+    hiResSource(this, "uirev", 2)
     void loadFonts().then(() => {
       buildFonts(this)
       // ?treino=previa (from the internal editor) opens Treino with the edited phrase
       if (new URLSearchParams(location.search).get("treino") === "previa") this.scene.start("Training", {})
       else this.scene.start("MainMenu")
     })
+  }
+}
+
+/**
+ * v0.7.1: a texture loaded from an image `factor`× larger than its atlas data: the source keeps the
+ * atlas size, so frame sizes (and every scale in the game) stay as they are, while the GPU samples
+ * the larger image (texture coordinates are relative).
+ */
+function hiResSource(scene: Phaser.Scene, key: string, factor: number): void {
+  const tex = scene.textures.get(key)
+  const src = tex.source[0]
+  const img = src.image as HTMLImageElement | undefined
+  if (!img || src.width === 0) return
+  const frames = Object.values(tex.frames) as Phaser.Textures.Frame[]
+  const maxX = Math.max(...frames.filter((f) => f.name !== "__BASE").map((f) => f.cutX + f.cutWidth))
+  // only when the image is larger than the atlas the JSON describes
+  if (img.width < maxX * factor * 0.98) return
+  src.width = Math.round(img.width / factor)
+  src.height = Math.round(img.height / factor)
+  for (const f of frames) {
+    if (f.name === "__BASE") f.setSize(src.width, src.height)
+    else f.updateUVs()
   }
 }

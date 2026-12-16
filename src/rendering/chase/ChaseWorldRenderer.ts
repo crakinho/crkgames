@@ -89,14 +89,14 @@ export class ChaseWorldRenderer {
     this.grain = scene.add.tileSprite(0, 0, proj.width, proj.height, "grass_blades").setOrigin(0, 0).setDepth(-9999).setAlpha(this.landscape ? 0.28 : 0.5)
     this.sky = scene.add.graphics().setDepth(-9600)
     const crowd = this.landscape ? crowdTexture(scene) : "stand_tile"
-    for (const k of ["stand_a", "stand_b", crowd, "uirev"]) scene.textures.get(k).setFilter(RS === 1 ? Phaser.Textures.FilterMode.LINEAR : Phaser.Textures.FilterMode.NEAREST)
+    for (const k of ["stand_a", "stand_b", crowd, "uirev"]) scene.textures.get(k).setFilter(RS === 2 && k !== "uirev" ? Phaser.Textures.FilterMode.NEAREST : Phaser.Textures.FilterMode.LINEAR)
     this.stand = scene.add.tileSprite(0, 0, 16, 16, crowd).setOrigin(0, 1).setDepth(-9500).setVisible(false)
     this.bannerBack = scene.add.graphics().setDepth(-9490)
     this.banner = scene.add.image(0, 0, "logo").setOrigin(0.5, 1).setDepth(-9480).setVisible(false)
     for (let i = 0; i < 2; i++) this.goals.push(scene.add.graphics())
     for (const p of state.players) {
       const key = buildPlayerTexture(scene, teams[p.side], p.slot, true)
-      scene.textures.get(key).setFilter(RS === 1 ? Phaser.Textures.FilterMode.LINEAR : Phaser.Textures.FilterMode.NEAREST)
+      scene.textures.get(key).setFilter(RS === 2 ? Phaser.Textures.FilterMode.NEAREST : Phaser.Textures.FilterMode.LINEAR)
       const sprite = scene.add.sprite(0, 0, key, "side_idle").setOrigin(0.5, REVERSE.feetRow / REVERSE.spritePx)
       const shadow = scene.add.image(0, 0, "ui", "shadow_player").setOrigin(0.5, 0.5)
       const digits = String(p.data.number).split("").map((d) => scene.add.image(0, 0, "uirev", `rnum_${d}`).setOrigin(0.5, 0.5).setVisible(false))

@@ -1,6 +1,7 @@
 // Touch-jank probe: a phone-sized page with real touch events (DevTools protocol), CPU throttled,
 // taps the column buttons during a match and compares the frames right after a tap with the others.
 // Usage: node tools/touch-jank-probe.mjs [out.json] [throttle=6] [extra-query]
+// P90_DPR sets the device pixel ratio (default 2), P90_BASE the server (default the dev server).
 // P90_SETTINGS='{"haptics":false}' is merged into the saved settings. P90_PROFILE=1 also samples the CPU.
 import { chromium } from "@playwright/test"
 import { writeFileSync } from "node:fs"
@@ -9,7 +10,7 @@ const out = process.argv[2] ?? "touch-probe.json"
 const throttle = Number(process.argv[3] ?? 6)
 const extra = process.argv[4] ?? ""
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM_PATH || undefined, args: ["--autoplay-policy=no-user-gesture-required"] })
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: Number(process.env.P90_DPR ?? 2), isMobile: true, hasTouch: true })
 const page = await ctx.newPage()
 const cdp = await ctx.newCDPSession(page)
 if (process.env.P90_SETTINGS) {
@@ -22,7 +23,7 @@ if (process.env.P90_SETTINGS) {
     localStorage.setItem(key, JSON.stringify({ ...cur, ...JSON.parse(s) }))
   }, process.env.P90_SETTINGS)
 }
-await page.goto(`http://localhost:5173/?variant=reverse${extra}`)
+await page.goto(`${process.env.P90_BASE ?? "http://localhost:5173/"}?variant=reverse${extra}`)
 await page.waitForFunction(() => window.__P90__?.scene?.isActive("MainMenu"), null, { timeout: 30000 })
 await page.waitForTimeout(800)
 // a first touch unlocks audio like a player's tap

@@ -19,8 +19,8 @@ const APRON = "#5a8735"
 const SKY = ["#1f86ad", "#7fbcc0"]
 const CREAM = "#f2dba5"
 
-/** Logical width of a tile (its device width stays ≤ 2048 at render scale 2). */
-const TILE = 1000
+/** Logical width of a tile: its device width stays ≤ 2048 px at any render scale. */
+const tileW = (rs: number): number => Math.floor(2040 / rs)
 
 const hexS = (n: string): string => n
 
@@ -281,6 +281,7 @@ export function buildStadium(scene: Phaser.Scene, p: SideProjection, rs: number,
   const tiles: Phaser.GameObjects.Image[] = []
   const cheer: Phaser.GameObjects.Image[] = []
   const L = stadiumLayout(p)
+  const TILE = tileW(rs)
   const n = Math.ceil(p.width / TILE)
   for (let i = 0; i < n; i++) {
     const x0 = i * TILE

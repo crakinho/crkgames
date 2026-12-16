@@ -47,10 +47,12 @@ export class SideProjection {
     this.fieldBottom = Math.round(portrait ? hitY + viewH * 0.05 : hitY + viewH * 0.17)
     this.yNear = Math.round(this.fieldBottom - (portrait ? viewH * 0.03 : viewH * 0.05))
     this.yFar = Math.round(portrait ? viewH * 0.215 : viewH * 0.15)
-    // metres seen across: about 38 in portrait, 58 in landscape (the ball's surroundings always read)
-    this.ppm = viewW / (portrait ? 38 : 58)
-    // v0.7.0 review: smaller athletes (the pitch reads around them; caricature, not giants)
-    this.athletePx = Math.round(Math.max(28, Math.min(portrait ? viewW * 0.135 : (this.yNear - this.yFar) * 0.31, 72)))
+    // metres seen across. v0.7.1: a more open frame, 44 in portrait (was 38) and 66 in landscape (was
+    // 58): the team's shape and the runs around the ball read, the ball stays near the middle
+    this.ppm = viewW / (portrait ? 44 : 66)
+    // v0.7.0 review: smaller athletes (the pitch reads around them; caricature, not giants).
+    // v0.7.1: about 12% smaller again, for the more open frame
+    this.athletePx = Math.round(Math.max(25, Math.min(portrait ? viewW * 0.119 : (this.yNear - this.yFar) * 0.273, 64)))
     // heights follow the caricature athletes (a 1.8 m athlete is drawn about athletePx tall), so a
     // header meets the head and the crossbar stands over the athletes as it should
     this.zPx = this.athletePx / 1.85

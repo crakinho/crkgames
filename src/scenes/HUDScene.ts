@@ -1,5 +1,6 @@
 import { LANE_KEY_LABEL } from "../types/commands"
 import Phaser from "phaser"
+import { bindLaneSurface, reverseLaneAt } from "../input/TouchInput"
 import { viewW, viewH } from "../app/RenderScale"
 import { services } from "../app/Services"
 import type { MatchSession } from "../match/MatchSession"
@@ -129,6 +130,8 @@ export class HUDScene extends Phaser.Scene {
     this.board = new Scoreboard(this, teams[0].data, teams[1].data, glossy, this.L.playX, this.L.board)
     this.feedback = new MatchFeedback(this)
     for (const l of LANES) this.buttons.push(new ActionButton(this, l, this.cfg.press, glossy, this.cfg.release))
+    // v0.7.1: the whole visible track is a touch surface too (same press route as the buttons)
+    bindLaneSurface(this, (x, y) => (this.L.track.kind === "reverse" && s.lifecycle.state !== "paused" && !this.pauseMenu?.visible ? reverseLaneAt(this.L.track, x, y) : null), this.cfg.press)
     this.ctxTag = this.add.bitmapText(0, 0, FONT.label, "", 11).setOrigin(1, 1).setDepth(30)
     if (s.special && this.cfg.special) {
       const press = this.cfg.special

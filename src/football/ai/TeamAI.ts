@@ -14,7 +14,7 @@ import { SPECIAL } from "../../config/special.config"
 import { CHOREO } from "../../config/choreography.config"
 import type { Intent } from "../../types/football"
 import { pickOne, pickSticky, ramp, settle, stickyMark, styleOf } from "./Choreography"
-import { progress } from "../tactics/FieldZones"
+import { fromProgress, progress } from "../tactics/FieldZones"
 import { AGENCY } from "../../config/agency.config"
 
 const MANAGED = new Set(["setPiece", "taker", "celebrate", "dribble", "keeper", "lunge"])
@@ -32,6 +32,8 @@ export function updateTeamAI(state: MatchState): void {
   if (owner && !owner.isKeeper && state.phase === "play" && state.transition.side !== owner.side) state.transition = { side: owner.side, until: now + BALANCE.ai.transitionMs }
   else if (owner && owner.isKeeper) state.transition = { side: owner.side, until: 0 }
   const inTransition = state.transition.side !== null && now < state.transition.until
+  // v0.7.1: a keeper holding the ball in his own area (in hands or at a goal kick: he may not be the carrier)
+  const gkBall = keeperBall(owner) ? owner : null
   const plannedRecv = new Map<number, { x: number; y: number; t: number }>()
   const contest = new Map<number, number>()
   const duel = new Map<number, number>()
@@ -151,6 +153,8 @@ export function updateTeamAI(state: MatchState): void {
         p.target.x = carrier.pos.x + dir * (deep && state.lines ? 1.2 : 1.8)
         p.target.y = carrier.pos.y + (deep && state.lines ? (HALF_W - carrier.pos.y) * 0.08 : 0)
         p.cap = p.maxSpeed * (deep && state.lines ? 0.95 : 0.8)
+        // v0.7.1: a keeper holding the ball in his area is pressed from the edge of the area
+        if (gkBall) keepOutOfBox(p.target, gkBall.side)
         if (side === 0 && now < state.special.pressUntil) p.cap = p.maxSpeed
         p.setIntent("press", now)
         continue
@@ -205,6 +209,15 @@ export function updateTeamAI(state: MatchState): void {
         }
       }
       if (box) urgent = true
+      // v0.7.1: the keeper has the ball in his area: his team opens up for the build-up (passing options
+      // across the width and in depth, lines kept), the other team waits outside the area
+      if (gkBall) {
+        if (gkBall.side === side) keeperBuildUp(state, p, t)
+        else keepOutOfBox(t, gkBall.side)
+        // a goal kick usually follows an attack that ended in that area: who is still around the keeper
+        // clears it with purpose (not at a walk)
+        if (Math.hypot(p.pos.x - gkBall.pos.x, p.pos.y - gkBall.pos.y) < BUILD.clearReach && Math.hypot(t.x - p.pos.x, t.y - p.pos.y) > 4) urgent = true
+      }
       const overlap = !!state.lines && state.lines[side].overlapId === p.id && now < state.lines[side].overlapUntil
       if (overlap) {
         intent = "depth"
@@ -231,6 +244,59 @@ export function updateTeamAI(state: MatchState): void {
       if (brokenPush > 0 && !p.holding) p.cap = Math.max(p.cap, p.maxSpeed * (0.6 + brokenPush * 0.35))
     }
   }
+}
+
+/**
+ * v0.7.1 keeper build-up. Measured before the change (headless matches): with the keeper holding the
+ * ball (goal kicks and catches) about 5 athletes stood within 12 m of him, 3 or more 93% of the time:
+ * his own back line anchored right in front of him, middle and narrow, and the opponents' pressers
+ * and markers walked into his area. These spots only move free athletes; the athletes named in a
+ * planned action (receiver, contest, duel) are not touched, nor is any resolution.
+ */
+const BUILD = {
+  /** Back-line wide players: depth (m from the goal line) and distance from the middle (the box corners). */
+  backDepth: 12,
+  backWidth: 21,
+  /** The central back-line player steps in front of the keeper, in depth. */
+  centreDepth: 21,
+  /** The rest of the team keeps its lines at least this far beyond the central defender (mid, att). */
+  midGap: 10,
+  attGap: 22,
+  /** Opponents wait this far beyond the area's line. */
+  boxMargin: 1.5,
+  /** Athletes this close to the keeper move to their spot at a run. */
+  clearReach: 18,
+}
+
+/** The ball is in a keeper's hands inside his own area. */
+function keeperBall(c: Player | undefined | null): c is Player {
+  return !!c && c.isKeeper && progress(c.side, c.pos.x) < FIELD.penaltyDepth && Math.abs(c.pos.y - HALF_W) < FIELD.penaltyWidth / 2
+}
+
+/** Keeps a spot out of the penalty area of `keeperSide` (pushed up to its line, plus a margin). */
+function keepOutOfBox(t: { x: number; y: number }, keeperSide: TeamSide): void {
+  if (Math.abs(t.y - HALF_W) > FIELD.penaltyWidth / 2 + BUILD.boxMargin) return
+  const edge = FIELD.penaltyDepth + BUILD.boxMargin
+  if (progress(keeperSide, t.x) < edge) t.x = fromProgress(keeperSide, edge)
+}
+
+/** A free athlete's spot while his keeper has the ball: options across the width and in depth. */
+function keeperBuildUp(state: MatchState, p: Player, t: { x: number; y: number }): void {
+  const side = p.side
+  const ref = state.lines?.[side].formation.slotOf[p.slot]
+  if (!ref) return
+  let x = progress(side, t.x)
+  let y = side === 0 ? t.y : FIELD.width - t.y
+  if (ref.line === "def") {
+    const central = Math.abs(ref.lateral) < 0.35
+    x = central ? BUILD.centreDepth : BUILD.backDepth
+    y = HALF_W + (central ? ref.lateral * 4 : ref.lateral * BUILD.backWidth)
+  } else {
+    x = Math.max(x, BUILD.centreDepth + (ref.line === "mid" ? BUILD.midGap : BUILD.attGap))
+  }
+  t.x = fromProgress(side, clamp(x, 4, FIELD.length - 4))
+  const yy = clamp(y, 2.5, FIELD.width - 2.5)
+  t.y = side === 0 ? yy : FIELD.width - yy
 }
 
 /**

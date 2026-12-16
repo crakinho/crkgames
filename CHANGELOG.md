@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1 — Clarity, Comfort & Football Readability
+Relatório, medições e capturas em [REPORT_v0.7.1](docs/REPORT_v0.7.1.md).
+- **Nitidez no celular:**
+  - a escala de renderização segue a densidade real da tela (2× ou 3×, dentro de um orçamento de 1,6 milhão de pixels), em vez de 2× fixo; num celular 3× o canvas passa de 540×1168 para 810×1752;
+  - o jogo deixou de usar as configurações de pixel art (`pixelArt`, filtro NEAREST, canvas `pixelated`); texturas pintadas em tempo de execução acompanham a escala;
+  - o atlas dos botões, notas e alvos ganhou uma versão 4× (Scale2x), carregada com as mesmas coordenadas de quadro;
+  - AUTO desce para 2× se o fps ficar baixo, e para 1× só se continuar baixo.
+- **Toque na pista:** toda a área visível de cada uma das quatro colunas funciona como o botão dela, respeitando a perspectiva. Usa a mesma rota de entrada dos botões: um comando por toque, HOLD enquanto o dedo fica, vários dedos, cada dedo preso à coluna onde começou, `pointercancel` solta. Pausa, especial, desktop e controle não mudam.
+- **Enquadramento:** campo visto de 44 m no retrato (antes 38) e 66 m na paisagem (antes 58); atletas cerca de 12% menores. Dimensões do campo inalteradas.
+- **Saída de bola do goleiro:** com o goleiro de posse na área, o time dele abre (zagueiros nas quinas da área, o central em profundidade, linhas preservadas) e os adversários livres esperam fora da área. Duelos, disputas e alvos de ações planejadas não mudam.
 ## 0.7.0 — Reborn (renderização 2D nativa)
 Relatório, medições e capturas em [REPORT_v0.7.0](docs/REPORT_v0.7.0.md).
 - **Novo renderizador lateral 2D** (`src/rendering/side/`): perspectiva fixa, estilo cartum retrô, sem pixel art. Lê o estado do motor e só desenha; nenhuma regra, física ou julgamento mudou.

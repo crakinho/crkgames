@@ -187,11 +187,6 @@ export class MatchScene extends Phaser.Scene {
       const sw = new SideWorldRenderer(this, this.side, this.session.state, [this.home, this.away], RS)
       sw.reduced = services(this).settings.data.reducedMotion
       this.world = sw
-      // the side view is illustrated art, not pixel art: the canvas is scaled to the screen smoothly
-      // (no artificial pixelation); menus keep their crisp pixel scaling
-      const cv = this.game.canvas
-      cv.style.imageRendering = "auto"
-      this.events.once("shutdown", () => (cv.style.imageRendering = ""))
     } else if (this.reverse) {
       // Reverse Highway: camera-relative perspective, full-screen pitch, fixed camera
       this.chase = new ChaseProjection(w, h, L.orientation === "landscape" ? REVERSE.landscapeHitFrac : REVERSE.hitFrac)
@@ -335,7 +330,7 @@ export class MatchScene extends Phaser.Scene {
    */
   private watchFrameRate(now: number): void {
     const st = services(this).settings
-    if (st.data.quality !== "auto" || RS !== 2 || this.session.lifecycle.state !== "running" || this.session.state.timeMs < 4000) {
+    if (st.data.quality !== "auto" || RS <= 1 || this.session.lifecycle.state !== "running" || this.session.state.timeMs < 4000) {
       this.fpsNextAt = now + 1000
       this.fpsFrames = 0
       return
@@ -347,9 +342,11 @@ export class MatchScene extends Phaser.Scene {
     this.fpsNextAt = now + 1000
     if (this.fpsSamples.length > 6) this.fpsSamples.shift()
     if (this.fpsSamples.length === 6 && this.fpsSamples.reduce((a, b) => a + b, 0) / 6 < 42) {
-      st.set("autoLite", true)
+      // v0.7.1: one step down: device scale → 2× (remembered); still low at 2× → 1× for this session
+      if (RS > 2) st.set("autoLite", true)
       this.autoResume = true
-      setRenderScale(1)
+      setRenderScale(RS > 2 ? 2 : 1)
+      this.fpsSamples = []
       this.game.events.emit("render-scale")
     }
   }

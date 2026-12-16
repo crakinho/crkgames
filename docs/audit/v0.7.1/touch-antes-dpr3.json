@@ -1,0 +1,21 @@
+{
+ "throttle": 4,
+ "extra": "",
+ "settings": null,
+ "taps": 40,
+ "textLayerRepaints": 420,
+ "near": {
+  "n": 682,
+  "med": 7,
+  "p95": 7.1,
+  "max": 13.9,
+  "over25": 0
+ },
+ "far": {
+  "n": 1643,
+  "med": 7,
+  "p95": 7.1,
+  "max": 7.3,
+  "over25": 0
+ }
+}

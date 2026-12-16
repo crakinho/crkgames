@@ -1,4 +1,5 @@
 import Phaser from "phaser"
+import { bindLaneSurface, reverseLaneAt } from "../input/TouchInput"
 import { MA, fillBox, metrics } from "../ui/modern/ModernTheme"
 import { viewW, viewH } from "../app/RenderScale"
 import { services } from "../app/Services"
@@ -281,6 +282,11 @@ export class TrainingScene extends Phaser.Scene {
     const press = (lane: Lane, ts: number) => mode === "loop" && this.session?.press(lane, this.toTime(ts))
     const release = (lane: Lane, ts: number) => mode === "loop" && this.session?.release(lane, this.toTime(ts))
     for (const l of LANES) this.buttons.push(new ActionButton(this, l, press, true, release))
+    // v0.7.1: touches on the visible track press its columns (same route as the buttons)
+    if (L.track.kind === "reverse") {
+      const tr = L.track
+      bindLaneSurface(this, (x, y) => reverseLaneAt(tr, x, y), press)
+    }
     this.buttons.forEach((b, i) => b.layout(L.buttons[i].x, L.buttons[i].y, L.buttons[i].w, L.buttons[i].h, showKeys))
     this.combo = new ComboCounter(this, true, L.track.kind !== "reverse")
     this.combo.layout(L.combo.x, L.combo.y)

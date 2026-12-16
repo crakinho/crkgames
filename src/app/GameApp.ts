@@ -19,10 +19,15 @@ export class GameApp {
     this.game = new Phaser.Game({
       type: Phaser.AUTO,
       parent,
-      width: size.w * RS,
-      height: size.h * RS,
+      width: Math.round(size.w * RS),
+      height: Math.round(size.h * RS),
       backgroundColor: CSS.ink,
-      pixelArt: true,
+      // v0.7.1: the game is illustrated, not pixel art: textures filter smoothly by default (the
+      // pixel-art default forced NEAREST on every texture, so anything not drawn at exactly 1:1
+      // looked blocky). roundPixels keeps sprites on whole device pixels (crisp, no shimmer).
+      // antialias stays off: MSAA on a phone-sized canvas costs fill rate, and the shapes that
+      // matter are pre-painted textures, already smooth.
+      pixelArt: false,
       roundPixels: true,
       antialias: false,
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
@@ -60,7 +65,9 @@ export class GameApp {
       const scale = this.game.scale
       // FIT reads its cached parent size when setGameSize refreshes the canvas.
       const parentChanged = scale.getParentBounds()
-      if (s.w * RS !== scale.width || s.h * RS !== scale.height) scale.setGameSize(s.w * RS, s.h * RS)
+      const W = Math.round(s.w * RS)
+      const H = Math.round(s.h * RS)
+      if (W !== scale.width || H !== scale.height) scale.setGameSize(W, H)
       else if (parentChanged) scale.refresh()
     }
     window.addEventListener("resize", onResize)

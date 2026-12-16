@@ -37,7 +37,7 @@ export class MenuBackdrop {
       this.drawPhoto(veil)
       return
     }
-    scene.textures.get("stand_tile").setFilter(RS === 1 ? Phaser.Textures.FilterMode.LINEAR : Phaser.Textures.FilterMode.NEAREST)
+    scene.textures.get("stand_tile").setFilter(RS === 2 ? Phaser.Textures.FilterMode.NEAREST : Phaser.Textures.FilterMode.LINEAR)
 
     const back = scene.make.container({}, false)
     const front = scene.make.container({}, false)
