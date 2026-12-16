@@ -1,4 +1,4 @@
-import { viewH } from "../../app/RenderScale"
+import { RS, viewH } from "../../app/RenderScale"
 import Phaser from "phaser"
 import { BEAT_MS, MUSIC } from "../../config/music.config"
 import { REVERSE } from "../../config/reverse.config"
@@ -12,6 +12,7 @@ import { HitParticles } from "./HitParticles"
 import { ensureNoteTextures } from "../draw/NoteTextures"
 import { FONT } from "../theme/Typography"
 import { keepNativeText } from "../theme/TextLayer"
+import { BakedGraphics } from "../draw/BakedGraphics"
 
 interface Note {
   img: Phaser.GameObjects.Image
@@ -37,6 +38,39 @@ const ART = REVERSE.artScale
 const NAVY = 0x0d1430
 
 const P = REVERSE.highway.perspective
+
+/** Double chevron of the beat (reference size: r = 1, so w = 5 and the second one 4 px lower). */
+const CHEV = { w: 5, dy: 4, drop: 0.7, pad: 1.5, line: 1.5 }
+
+/**
+ * v0.7.0: the rising beat chevrons as one small texture (white, tinted per lane) instead of 64
+ * Graphics lines re-processed on every frame. Same shape, colour and alpha as before.
+ */
+function chevronTexture(scene: Phaser.Scene): string {
+  const key = `rchev_${RS}`
+  if (scene.textures.exists(key)) return key
+  const R = RS * 3
+  const W = CHEV.w * 2 + CHEV.pad * 2
+  const H = CHEV.dy + CHEV.w * CHEV.drop + CHEV.pad * 2
+  const cv = document.createElement("canvas")
+  cv.width = Math.ceil(W * R)
+  cv.height = Math.ceil(H * R)
+  const g = cv.getContext("2d")!
+  g.scale(R, R)
+  g.strokeStyle = "#ffffff"
+  g.lineWidth = CHEV.line
+  const cx = CHEV.pad + CHEV.w
+  for (const dy of [0, CHEV.dy]) {
+    const y = CHEV.pad + dy
+    g.beginPath()
+    g.moveTo(cx - CHEV.w, y + CHEV.w * CHEV.drop)
+    g.lineTo(cx, y)
+    g.lineTo(cx + CHEV.w, y + CHEV.w * CHEV.drop)
+    g.stroke()
+  }
+  scene.textures.addCanvas(key, cv)!.setFilter(Phaser.Textures.FilterMode.LINEAR)
+  return key
+}
 /** Time-linear progress u (0 = born at the buttons, 1 = at the receivers) → screen fraction. Fast low, slow high. */
 export const rise = (u: number): number => (u * (1 + P)) / (1 + P * u)
 /** Screen fraction → time progress (inverse of `rise`). */
@@ -51,7 +85,11 @@ const riseInv = (f: number): number => f / (1 + P - P * f)
  */
 export class ReverseHighway {
   private bg: Phaser.GameObjects.Graphics
+  private bgBaked: BakedGraphics
   private fx: Phaser.GameObjects.Graphics
+  /** Beat chevrons (pooled images, see chevronTexture). */
+  private chevs: Phaser.GameObjects.Image[] = []
+  private chevKey = ""
   private rings: Phaser.GameObjects.Image[] = []
   private readonly seen = new Set<number>()
   private readonly soonest = new Array<RhythmCommand | undefined>(4)
@@ -91,9 +129,11 @@ export class ReverseHighway {
   constructor(private readonly scene: Phaser.Scene, private readonly rhythm: RhythmEngine) {
     ensureNoteTextures(scene)
     this.shade = scene.add.graphics().setDepth(3)
-    this.bg = scene.add.graphics().setDepth(4)
+    this.bgBaked = new BakedGraphics(scene, 4)
+    this.bg = this.bgBaked.g
     this.timing = scene.add.bitmapText(0, 0, FONT.label, "", 8).setOrigin(0.5, 0).setDepth(50).setVisible(false)
     this.fx = scene.add.graphics().setDepth(19)
+    this.chevKey = chevronTexture(scene)
     for (let i = 0; i < 4; i++) this.rings.push(scene.add.image(0, 0, "uirev", `rtarget_${i}`).setDepth(19.4))
     this.popupShadow = scene.add.bitmapText(0, 0, FONT.display, "", 22).setOrigin(0.5, 1).setDepth(49).setTint(NAVY).setVisible(false)
     for (let i = 0; i < 4; i++) this.popupOutline.push(scene.add.bitmapText(0, 0, FONT.display, "", 22).setOrigin(0.5, 1).setDepth(49).setTint(NAVY).setVisible(false))
@@ -164,6 +204,9 @@ export class ReverseHighway {
         g.lineStyle(1, REVERSE.laneLight[i], 0.7).lineBetween(a.x, a.y, b.x, b.y)
       }
     }
+    // static lanes: baked once per layout (they used to be re-processed on every frame)
+    const half = Math.max(t.bottomHalf, t.hitHalf) + 6
+    this.bgBaked.bake(t.cx - half, t.hitY - 6, half * 2, t.bottomY - t.hitY + 12)
     // the context label stays near the top, away from the play
     this.tag.setPosition((t.x1 ?? t.cx * 2) - 6, 50)
   }
@@ -282,8 +325,11 @@ export class ReverseHighway {
     this.lastReal = realNow
     const busy = this.rhythm.queue.items.some((c) => c.state === "pending" && c.idealMs - nowMs < lead + 600)
     this.alpha += ((busy ? 1 : 0.55) - this.alpha) * 0.12
-    this.bg.setAlpha(this.alpha)
-    // double chevrons rising with the beat (bar lines brighter)
+    this.bgBaked.setAlpha(this.alpha)
+    // double chevrons rising with the beat (bar lines brighter): pooled images of one texture
+    let ci = 0
+    const ox = (CHEV.pad + CHEV.w) / (CHEV.w * 2 + CHEV.pad * 2)
+    const oy = CHEV.pad / (CHEV.dy + CHEV.w * CHEV.drop + CHEV.pad * 2)
     for (let k = Math.ceil(nowMs / BEAT_MS); k * BEAT_MS <= nowMs + lead; k++) {
       const f = rise(1 - (k * BEAT_MS - nowMs) / lead)
       if (f > 0.97) continue
@@ -291,13 +337,17 @@ export class ReverseHighway {
       for (let c = 0; c < 4; c++) {
         const p = this.at(f, c)
         const w = 4 * p.r + 1
-        g.lineStyle(1.5, REVERSE.laneLight[c], (bar ? 0.75 : 0.4) * this.alpha)
-        for (const dy of [0, 4 * p.r]) {
-          g.lineBetween(p.x - w, p.y + dy + w * 0.7, p.x, p.y + dy)
-          g.lineBetween(p.x, p.y + dy, p.x + w, p.y + dy + w * 0.7)
-        }
+        const img = (this.chevs[ci] ??= this.scene.add.image(0, 0, this.chevKey).setOrigin(ox, oy).setDepth(19))
+        ci++
+        img
+          .setVisible(true)
+          .setTint(REVERSE.laneLight[c])
+          .setAlpha((bar ? 0.75 : 0.4) * this.alpha)
+          .setScale(w / CHEV.w / (RS * 3))
+          .setPosition(p.x, p.y)
       }
     }
+    for (; ci < this.chevs.length; ci++) if (this.chevs[ci].visible) this.chevs[ci].setVisible(false)
     const ph = (((nowMs % BEAT_MS) + BEAT_MS) % BEAT_MS) / BEAT_MS
     const beatK = reducedMotion ? 0 : Math.max(0, 1 - ph / 0.18)
     this.beatK = beatK

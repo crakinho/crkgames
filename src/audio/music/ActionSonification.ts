@@ -7,7 +7,19 @@ import type { Voice } from "./MusicIdentity"
 /** A musical answer: events at step offsets from the quantized response step. */
 export type Phrase = { offset: number; ev: NoteEvent }[]
 
-const TIER: Partial<Record<Judgement, number>> = { perfect: 1, great: 0.8, good: 0.6 }
+/**
+ * v0.7.0 mix review: the judgement only nudges the level (perfect about 1 dB over good). With 1 / 0.8
+ * / 0.6 and a shorter note on good, a good answer sat 4 to 9 dB under a perfect one and got lost in
+ * the music, while the perfect ones stood out too much.
+ */
+const TIER: Partial<Record<Judgement, number>> = { perfect: 1, great: 0.94, good: 0.88 }
+
+/**
+ * v0.7.0 mix review: per action trim, measured on the game's output (short-term RMS of the answer
+ * alone): every answer lands near -26 dB, so no column is lost or sticks out (before: from -19.4 dB,
+ * press, to -31.9 dB, mark).
+ */
+const TRIM: Record<ActionId, number> = { pass: 1.38, carry: 1.05, shot: 0.95, dribble: 1.33, mark: 1.97, press: 0.47, slide: 1.35, duel: 0.77, save: 1 }
 
 /** v0.6.6: the sound lab's answer tones (shape and cutoff of each). */
 const V = {
@@ -31,8 +43,9 @@ const V = {
  * save = own accent. Each action keeps its own set of instruments.
  */
 export function phraseFor(action: ActionId, judgement: Judgement, step: number): Phrase {
-  const v = TIER[judgement]
-  if (!v) return []
+  const tier = TIER[judgement]
+  if (!tier) return []
+  const v = tier * (TRIM[action] ?? 1)
   const chord = chordAt(Math.floor(step / 16))
   const c = chord.tones.map((t) => chord.root + t)
   const r = chord.root - 12
@@ -43,8 +56,9 @@ export function phraseFor(action: ActionId, judgement: Judgement, step: number):
     offset,
     ev: { inst, vel: v, notes, voice, level: level * Math.sqrt(notes.length), durSec, answer: true },
   })
+  // good drops the follow-up tones; its first tone keeps the full length (a shorter one lost ~5 dB)
   const short = judgement === "good"
-  const len = short ? 0.12 : 0.2
+  const len = 0.2
   switch (action) {
     case "pass":
       return [lab(0, "guitar", c.slice(0, 3).map((n) => n + 12), V.chord, 0.052, len)]

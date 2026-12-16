@@ -39,10 +39,12 @@ export class CrowdAudio {
       }),
       bus.on("PASS_STARTED", ({ lofted }) => a.play("kick_pass", lofted ? 1 : 0.8, lofted ? -200 : 0)),
       bus.on("BALL_TOUCH", ({ kind }) => {
-        if (kind === "control") a.play(Math.random() < 0.5 ? "boot" : "boot_b", 0.7)
+        // v0.7.0 mix: the touch on the ball was lost (-35 dB short-term RMS, a quiet sample): about -30 dB
+        if (kind === "control") a.play(Math.random() < 0.5 ? "boot" : "boot_b", 1.6)
       }),
-      bus.on("SHOT_EXECUTED", () => a.play("kick_shot")),
-      bus.on("TACKLE_ATTEMPT", () => a.play("tackle", 0.8)),
+      // v0.7.0 mix: shot and tackle were the loudest effects (-16.6 / -22.3 dB): a little down
+      bus.on("SHOT_EXECUTED", () => a.play("kick_shot", 0.72)),
+      bus.on("TACKLE_ATTEMPT", () => a.play("tackle", 0.7)),
       bus.on("SHOT_RESOLVED", ({ outcome }) => {
         if (outcome === "post") a.play("post")
         if (outcome !== "goal") a.play("crowd_ooh", 0.9)
@@ -68,7 +70,7 @@ export class CrowdAudio {
       }),
       bus.on("SPECIAL_ACTIVATED", () => {
         this.readyShown = false
-        a.play("special_go", 1)
+        a.play("special_go", 0.75)
         this.heat = Math.max(this.heat, 0.8)
       }),
       bus.on("SPECIAL_REJECTED", () => a.play("special_no", 0.8)),

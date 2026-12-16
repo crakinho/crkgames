@@ -16,6 +16,14 @@ Relatório, medições e capturas em [REPORT_v0.7.0](docs/REPORT_v0.7.0.md).
   - o som do botão é o instrumento do laboratório aprovado (acorde no passe, baixo na condução, caixa com nota aguda no chute, sino no drible; chimbal, surdo, caixa e corpo na defesa);
   - o primeiro som sai no instante do toque, como no laboratório (antes esperava a próxima semicolcheia);
   - erros mantêm um som curto e abafado, mais baixo, sem harmonia.
+- **Volumes (revisão 3):**
+  - o julgamento só muda o nível de leve (perfeito cerca de 1 dB acima do bom; antes 4 a 9 dB, o que fazia o bom sumir e o perfeito sobrar);
+  - ajuste por ação para todas as respostas ficarem perto de −26 dB RMS (antes iam de −19,4 a −31,9 dB);
+  - chuteira do domínio mais alta; chute, desarme e especial um pouco mais baixos.
+- **Desempenho (revisão 3):**
+  - o fundo da pista e a barra de momento são desenhados uma vez numa textura (BakedGraphics), em vez de reprocessados a cada quadro;
+  - as setas de batida da pista viraram imagens de uma textura;
+  - os comandos Graphics por quadro caíram de cerca de 2600 para 1430.
 ## 0.6.6 — Sound & Soul
 Medições, comparação com a v0.6.5 e roteiro de escuta em [REPORT_v0.6.6](docs/REPORT_v0.6.6.md).
 - **Três identidades musicais**, a partir do laboratório sonoro aprovado:

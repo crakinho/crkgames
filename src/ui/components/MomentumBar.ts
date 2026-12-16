@@ -2,12 +2,15 @@ import Phaser from "phaser"
 import { THEME } from "../theme/Theme"
 import { fillOval, fillPill } from "../draw/Shapes"
 import { FONT } from "../theme/Typography"
+import { BakedGraphics } from "../draw/BakedGraphics"
 
 const hex = (s: string): number => parseInt(s.replace("#", ""), 16)
 
 /** Shared tug-of-war bar: the user's color fills from the left, the opponent's from the right. */
 export class MomentumBar {
   private g: Phaser.GameObjects.Graphics
+  /** v0.7.0: the bar is baked into a texture when it changes (see BakedGraphics). */
+  private baked: BakedGraphics
   private shown = 50
   private x = 0
   private y = 0
@@ -22,7 +25,8 @@ export class MomentumBar {
 
   constructor(scene: Phaser.Scene, leftColor: string, rightColor: string, leftLabel: string, rightLabel: string, glossy = false) {
     this.glossy = glossy
-    this.g = scene.add.graphics()
+    this.baked = new BakedGraphics(scene, glossy ? 30 : 0)
+    this.g = this.baked.g
     this.left = hex(leftColor)
     this.right = hex(rightColor)
     this.lt = scene.add.bitmapText(0, 0, FONT.label, leftLabel, 8).setOrigin(1, 0.5)
@@ -30,7 +34,6 @@ export class MomentumBar {
     if (glossy) {
       this.lt.setVisible(false)
       this.rt.setVisible(false)
-      this.g.setDepth(30)
     }
   }
 
@@ -55,6 +58,7 @@ export class MomentumBar {
     const h = 7
     if (this.glossy) {
       this.drawGlossy(now)
+      this.baked.bake(x - 4, y - 5, w + 8, h + 12)
       return
     }
     const split = Math.round(x + 1 + ((w - 2) * this.shown) / 100)
@@ -68,6 +72,7 @@ export class MomentumBar {
     g.fillStyle(THEME.white, 0.9).fillRect(Math.round(x + w * 0.8), y - 1, 1, 2)
     const hot = this.shown >= 80
     g.fillStyle(hot && Math.floor(now / 160) % 2 === 0 ? THEME.yellow : THEME.white, 1).fillRect(split - 1, y - 2, 2, h + 4)
+    this.baked.bake(x - 4, y - 5, w + 8, h + 12)
   }
 
   private drawGlossy(now: number): void {

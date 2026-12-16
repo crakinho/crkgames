@@ -137,6 +137,39 @@ O pedido do Sound & Soul ("um comando deve ter assinatura musical", com os instr
   - 7 de 7 acertos tocaram o instrumento no mesmo instante do julgamento (0 ms de espera no agendamento).
 - Treino e Duelo usam o mesmo transporte e ganham a mesma resposta imediata.
 - Os efeitos de futebol (passe, chuteira, chute, desarme) continuam saindo dos eventos do campo, sem duplicar o toque.
+## Volumes e desempenho (revisão 3)
+### Volumes
+Medidos na saída de áudio do jogo, cada som isolado, com música e torcida paradas (RMS de curto prazo, janela de 46 ms).
+
+| Resposta | Antes, perfeito / bom (dB) | Depois, perfeito / bom (dB) |
+|---|---|---|
+| Passe | −24,5* / −33,8 | −26,9 / −27,7 |
+| Condução | −26,4 / −31,7 | −26,2 / −26,9 |
+| Chute | −25,6 / −30,0 | −25,9 / −27,0 |
+| Drible | −28,5 / −33,7 | −26,0 / −27,6 |
+| Marcação | −31,9 / −35,1 | −27,1 / −28,0 |
+| Pressão | −19,4 / −23,9 | −25,6 / −26,6 |
+| Carrinho | −28,6 / −32,1 | −26,5 / −27,4 |
+| Disputa | −23,7 / −28,1 | −25,7 / −26,7 |
+
+\* Esta leitura pegou o fim da música; nas repetições, o passe deu −30,3 dB com o primeiro ajuste, corrigido depois.
+
+- **Julgamento:** perfeito 1,0, ótimo 0,94, bom 0,88 (antes 1,0, 0,8 e 0,6). O bom também deixou de encurtar a nota, o que tirava mais cerca de 5 dB.
+- **Efeitos:**
+  - chuteira do domínio de 0,7 para 1,6 (amostra fraca, fica perto de −33 dB);
+  - chute de 1,0 para 0,72 (−19,4 dB);
+  - desarme de 0,8 para 0,7;
+  - especial de 1,0 para 0,75.
+- **Ressalva:** a medida é de nível, não de audição. O equilíbrio final com a música depende do seu ouvido.
+
+### Desempenho
+- **Perfil de celular** (`tools/frame-profile.mjs`, CPU 6× mais lenta, paisagem): trabalho por quadro na mediana de 8,5 para 8,1 ms, p99 de 22,9 para 22 ms, cerca de 59 fps.
+  - A parada de 4,4 s que aparecia era o profiler iniciando, não o jogo.
+- **Graphics:** o Phaser reprocessa todo Graphics a cada quadro, mesmo parado.
+  - O fundo da pista (284 comandos) e a barra de momento (535) agora ficam numa textura, refeita só quando mudam.
+  - As setas de batida (cerca de 64 linhas por quadro) viraram imagens de uma textura.
+  - Total por quadro: de cerca de 2600 para 1430 comandos.
+- **Pendente:** a queda de fps no aparelho real provavelmente vem da GPU (preenchimento de tela e composição), que a emulação no PC não reproduz. Abrir `?variant=reverse&diag=1` no celular mostra fps, tempo de quadro e escala de renderização. Com esses números dá para separar CPU de GPU.
 ## Testes executados
 - `npx tsc --noEmit`: ok.
 - Unitários diretamente afetados: `side-projection`, `chase-projection` e `v066-sound`, 3 arquivos e 20 testes aprovados.
