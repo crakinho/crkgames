@@ -1,6 +1,15 @@
 # Changelog
+## 0.8.0 — Voxel Integration
+
+- Campo, estádio, bola e atletas do Voxel Football Lab nas partidas Reborn, com câmera ortográfica lateral mais elevada e campo mais aberto em retrato e paisagem.
+- Animações dirigidas pelo estado da partida, com transições, apoios e giros interpolados. O Three.js desenha somente o campo. O Phaser mantém a pista, a interface e os comandos.
+- Arena com torcida estática, sombras de contato em instâncias e resolução independente da interface. Dispositivos sem WebGL 2 usam a apresentação anterior.
+- Inclui JOGAR.bat para abrir a prévia do build e informar o endereço para celular na mesma rede.
+- Consulte [validação da v0.8.0](docs/REPORT_v0.8.0.md) para os testes e o comparativo.
+
 
 ## 0.7.1 — Clarity, Comfort & Football Readability
+- Fechamento: filtro linear no atlas de comandos, divisão entre pista e botões e cancelamento por dedo, inclusive após recriar a HUD.
 Relatório, medições e capturas em [REPORT_v0.7.1](docs/REPORT_v0.7.1.md).
 - **Nitidez no celular:**
   - a escala de renderização segue a densidade real da tela (2× ou 3×, dentro de um orçamento de 1,6 milhão de pixels), em vez de 2× fixo; num celular 3× o canvas passa de 540×1168 para 810×1752;

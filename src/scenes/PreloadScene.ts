@@ -1,6 +1,6 @@
 import Phaser from "phaser"
 import { crowdTexture } from "../rendering/chase/CrowdTexture"
-import { RS, viewW, viewH } from "../app/RenderScale"
+import { deviceScale, viewW, viewH } from "../app/RenderScale"
 import { AUDIO } from "../config/audio.config"
 import { THEME } from "../ui/theme/Theme"
 import { audioPath } from "../audio/SoundRegistry"
@@ -46,7 +46,7 @@ export class PreloadScene extends Phaser.Scene {
     }
     // v0.7.1: at render scale 3 the 2x atlas would be magnified; a Scale2x copy (4x detail) is loaded
     // instead, with the same frame coordinates (see hiResSource in create)
-    const uiHd = RS > 2
+    const uiHd = deviceScale() > 2
     this.load.atlas("uirev", uiHd ? "assets/sprites/ui_reverse@2x.png" : "assets/sprites/ui_reverse.png", "assets/sprites/ui_reverse.json")
     this.load.image("stand_a", "assets/sprites/stand_a.png")
     this.load.image("stand_b", "assets/sprites/stand_b.png")
@@ -58,6 +58,8 @@ export class PreloadScene extends Phaser.Scene {
   create(): void {
     crowdTexture(this)
     hiResSource(this, "uirev", 2)
+    // Phaser still defaults to nearest with antialias disabled. Filter only this interface atlas.
+    this.textures.get("uirev").setFilter(Phaser.Textures.FilterMode.LINEAR)
     void loadFonts().then(() => {
       buildFonts(this)
       // ?treino=previa (from the internal editor) opens Treino with the edited phrase

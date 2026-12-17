@@ -175,12 +175,12 @@ export class TrainingSession {
     }
   }
 
-  press(lane: Lane, tMs = this.timeMs): void {
-    this.rhythm.press(lane, tMs)
+  press(lane: Lane, tMs = this.timeMs, source?: string): void {
+    this.rhythm.press(lane, tMs, source)
   }
 
-  release(lane: Lane, tMs = this.timeMs): void {
-    this.rhythm.release(lane, tMs)
+  release(lane: Lane, tMs = this.timeMs, system = false, source?: string): void {
+    this.rhythm.release(lane, tMs, system, source)
   }
 
   private onJudged(c: RhythmCommand, judgement: string, deltaMs: number): void {

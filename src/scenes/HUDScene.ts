@@ -230,7 +230,8 @@ export class HUDScene extends Phaser.Scene {
     const h = viewH(this)
     const L = this.L
     const showKeys = !this.sys.game.device.input.touch
-    this.buttons.forEach((b, i) => b.layout(L.buttons[i].x, L.buttons[i].y, L.buttons[i].w, L.buttons[i].h, showKeys))
+    const trackBottom = L.track.kind === "reverse" ? L.track.bottomY : undefined
+    this.buttons.forEach((b, i) => b.layout(L.buttons[i].x, L.buttons[i].y, L.buttons[i].w, L.buttons[i].h, showKeys, trackBottom))
     if (L.track.kind === "lane") (this.track as RhythmTrack).layout(L.track.x, L.track.y, L.track.w, L.track.h, L.track.zoneX)
     else if (L.track.kind === "reverse") {
       ;(this.track as ReverseHighway).layout(L.track)

@@ -19,7 +19,7 @@ export class DebugOverlay {
   private fps = 60
   private frameMs = 16
 
-  constructor(scene: Phaser.Scene, private readonly session: MatchSession, private readonly proj: WorldProjection, private readonly cam: CameraController) {
+  constructor(scene: Phaser.Scene, private readonly session: MatchSession, private readonly proj: Pick<WorldProjection, "project">, private readonly cam: CameraController) {
     this.text = scene.add.text(4, 40, "", { fontFamily: "monospace", fontSize: "8px", color: "#f4efde", backgroundColor: "#1c232bcc" }).setScrollFactor(0).setDepth(20000).setResolution(2)
     this.world = scene.add.graphics().setDepth(15000)
   }

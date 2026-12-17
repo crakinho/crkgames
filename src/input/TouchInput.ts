@@ -4,7 +4,12 @@ import type { Lane } from "../types/commands"
 export type LaneHandler = (lane: Lane, ts: number, source?: string) => void
 
 /** Which column each active pointer pressed (per scene), so pointerup / pointercancel release the right one. */
-const active = new WeakMap<Phaser.Scene, Map<number, Lane>>()
+interface ActiveTouch {
+  lane: Lane
+  identifier: number
+  pointerId: number | null
+}
+const active = new WeakMap<Phaser.Scene, Map<number, ActiveTouch>>()
 
 const stamp = (pointer: Phaser.Input.Pointer): number => (pointer.event as Event | undefined)?.timeStamp ?? performance.now()
 
@@ -13,30 +18,41 @@ const stamp = (pointer: Phaser.Input.Pointer): number => (pointer.event as Event
  * the pointer that pressed, wherever it ends (multitouch, finger sliding off, pointercancel), and is
  * told to every column through the scene events "lane-release" / "lane-cancel".
  */
-function pointerMap(scene: Phaser.Scene): Map<number, Lane> {
+function pointerMap(scene: Phaser.Scene): Map<number, ActiveTouch> {
   const known = active.get(scene)
   if (known) return known
-  const m = new Map<number, Lane>()
+  const m = new Map<number, ActiveTouch>()
   active.set(scene, m)
-  const up = (pointer: Phaser.Input.Pointer) => {
-    const l = m.get(pointer.id)
-    if (l === undefined) return
-    m.delete(pointer.id)
-    scene.events.emit("lane-release", l, stamp(pointer), "touch:" + pointer.id)
+  const finish = (id: number, ts: number, cancelled: boolean) => {
+    const touch = m.get(id)
+    if (!touch) return
+    m.delete(id)
+    scene.events.emit(cancelled ? "lane-cancel" : "lane-release", touch.lane, ts, "touch:" + id)
   }
+  // Phaser passes native touchcancel through POINTER_UP with wasCanceled set.
+  const up = (pointer: Phaser.Input.Pointer) => finish(pointer.id, stamp(pointer), pointer.wasCanceled)
   scene.input.on(Phaser.Input.Events.POINTER_UP, up)
   scene.input.on(Phaser.Input.Events.POINTER_UP_OUTSIDE, up)
-  // the OS took the touch (gesture, call...): never the player's fault
-  const cancel = () => {
-    for (const [id, l] of m) scene.events.emit("lane-cancel", l, performance.now(), "touch:" + id)
-    m.clear()
+  // The DOM fallback still handles cancellation when a higher scene swallows Phaser's event.
+  // Each cancelled contact keeps the other fingers' lanes and holds intact.
+  const cancelTouch = (event: TouchEvent) => {
+    for (const touch of event.changedTouches) {
+      for (const [id, down] of m) {
+        if (down.identifier === touch.identifier) finish(id, event.timeStamp, true)
+      }
+    }
+  }
+  const cancelPointer = (event: PointerEvent) => {
+    for (const [id, down] of m) {
+      if (down.pointerId === event.pointerId) finish(id, event.timeStamp, true)
+    }
   }
   const canvas = scene.game.canvas
-  canvas.addEventListener("pointercancel", cancel)
-  canvas.addEventListener("touchcancel", cancel)
+  canvas.addEventListener("pointercancel", cancelPointer)
+  canvas.addEventListener("touchcancel", cancelTouch)
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-    canvas.removeEventListener("pointercancel", cancel)
-    canvas.removeEventListener("touchcancel", cancel)
+    canvas.removeEventListener("pointercancel", cancelPointer)
+    canvas.removeEventListener("touchcancel", cancelTouch)
     active.delete(scene)
   })
   return m
@@ -45,7 +61,7 @@ function pointerMap(scene: Phaser.Scene): Map<number, Lane> {
 /** A touch press (mouse clicks are columns 3 and 4 wherever they land, see KeyboardInput). */
 function touchPress(pointer: Phaser.Input.Pointer): Event | null | undefined {
   const ev = pointer.event as Event | undefined
-  if (ev && (ev as PointerEvent).pointerType === "mouse") return null
+  if (!pointer.wasTouch || (ev as PointerEvent | undefined)?.pointerType === "mouse") return null
   return ev
 }
 
@@ -62,11 +78,17 @@ export function bindTouchZone(zone: Phaser.GameObjects.Zone, lane: Lane, onPress
     const ev = touchPress(pointer)
     if (ev === null || m.has(pointer.id)) return
     if (ev && ev.cancelable) ev.preventDefault()
-    m.set(pointer.id, lane)
+    m.set(pointer.id, { lane, identifier: pointer.identifier, pointerId: pointer.pointerId })
     onPress(lane, ev?.timeStamp ?? performance.now(), "touch:" + pointer.id)
   })
-  scene.events.on("lane-release", (l: Lane, ts: number, src?: string) => l === lane && onRelease?.(l, ts, src))
-  scene.events.on("lane-cancel", (l: Lane, ts: number, src?: string) => l === lane && onCancel?.(l, ts, src))
+  const release = (l: Lane, ts: number, src?: string) => l === lane && onRelease?.(l, ts, src)
+  const cancel = (l: Lane, ts: number, src?: string) => l === lane && onCancel?.(l, ts, src)
+  scene.events.on("lane-release", release)
+  scene.events.on("lane-cancel", cancel)
+  zone.once(Phaser.GameObjects.Events.DESTROY, () => {
+    scene.events.off("lane-release", release)
+    scene.events.off("lane-cancel", cancel)
+  })
 }
 
 /**
@@ -87,7 +109,7 @@ export function bindLaneSurface(scene: Phaser.Scene, laneAt: (x: number, y: numb
     const lane = laneAt(p.x, p.y)
     if (lane === null) return
     if (ev && ev.cancelable) ev.preventDefault()
-    m.set(pointer.id, lane)
+    m.set(pointer.id, { lane, identifier: pointer.identifier, pointerId: pointer.pointerId })
     onPress(lane, ev?.timeStamp ?? performance.now(), "touch:" + pointer.id)
   })
 }

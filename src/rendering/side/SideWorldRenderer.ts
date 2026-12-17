@@ -5,7 +5,7 @@ import type { MatchState } from "../../match/MatchState"
 import type { TeamData } from "../../types/football"
 import { FONT } from "../../ui/theme/Typography"
 import type { Projected } from "../WorldProjection"
-import { buildTeamArt, releaseUnusedArt, type AthleteArt, type PoseName } from "./CartoonAthletes"
+import { ATHLETE_UNITS, buildTeamArt, releaseUnusedArt, type AthleteArt, type PoseName } from "./CartoonAthletes"
 import type { SideProjection } from "./SideProjection"
 import { buildGoal, buildProps, buildStadium, propsKey } from "./SideStadium"
 
@@ -18,12 +18,14 @@ interface View {
   slot: number
   /** Facing on screen: 1 = right, -1 = left (with hysteresis). */
   face: 1 | -1
-  /** Ground covered (m) for the run cycle: the stride follows the feet, never the clock. */
+  /** Continuous run phase in cycles. */
   gait: number
   touchAt: number
   pose: PoseName | ""
   headFrame: string
 }
+
+const RUN_POSES = ["run0", "run1", "run2", "run3", "run4", "run5"] as const
 
 const DEF = new Set(["mark", "press", "cover", "intercept"])
 const devPx = (v: number, rs: number): number => Math.round(v * rs) / rs
@@ -65,7 +67,10 @@ export class SideWorldRenderer {
   /** Reduced motion (settings): no breathing, no crowd bounce. Set by the scene. */
   reduced = false
 
+  private readonly gaitCyclesPerMetre: number
+
   constructor(private readonly scene: Phaser.Scene, readonly proj: SideProjection, state: MatchState, teams: [TeamData, TeamData], private readonly rs: number) {
+    this.gaitCyclesPerMetre = proj.ppm * ATHLETE_UNITS / (proj.athletePx * 60)
     const keep = new Set<string>()
     const { cheer } = buildStadium(scene, proj, rs, teams, keep)
     this.cheer = cheer
@@ -86,7 +91,7 @@ export class SideWorldRenderer {
       const shadow = scene.add.image(0, 0, this.props, "shadow").setOrigin(0.5, 0.5)
       const body = scene.add.image(0, 0, a.bodyKey, a.bodyFrame("idle"))
       const head = scene.add.image(0, 0, a.headKey, `h${p.slot}_0`).setOrigin(0.5, 0.5)
-      this.views.push({ p, art: a, body, head, shadow, slot: p.slot, face: p.side === 0 ? 1 : -1, gait: (p.id * 0.37) % 2.6, touchAt: -1e9, pose: "", headFrame: "" })
+      this.views.push({ p, art: a, body, head, shadow, slot: p.slot, face: p.side === 0 ? 1 : -1, gait: (p.id * 0.37) % 1, touchAt: -1e9, pose: "", headFrame: "" })
     }
     this.ballShadow = scene.add.image(0, 0, this.props, "bshadow").setOrigin(0.5, 0.5)
     this.ball = scene.add.image(0, 0, this.props, "ball0").setOrigin(0.5, 0.5)
@@ -252,12 +257,16 @@ export class SideWorldRenderer {
         break
     }
     if (now - v.touchAt >= 0 && now - v.touchAt < 150) return { pose: "trap", lift, sy }
-    // locomotion: the run cycle follows the ground covered (no foot sliding)
-    v.gait += speed * dtS
+    // Each supporting foot travels 20 pose units across two of the six frame intervals.
+    // Integrate phase so a change in speed cannot move an already planted foot to another frame.
     if (speed > 0.55) {
-      const stride = 2.4 + speed * 0.08
-      const i = Math.floor(((v.gait / stride) % 1) * 6) % 6
-      return { pose: `run${i}` as PoseName, lift, sy }
+      if (speed < 1.55) {
+        const nearSupports = v.gait < 0.5
+        v.gait = nearSupports ? 1 / 6 : 4 / 6
+        return { pose: nearSupports ? "settleNear" : "settleFar", lift, sy }
+      }
+      v.gait = (v.gait + speed * dtS * this.gaitCyclesPerMetre) % 1
+      return { pose: RUN_POSES[Math.floor(v.gait * RUN_POSES.length)], lift, sy }
     }
     if (p.isKeeper && Math.abs(ball.pos.x - p.pos.x) < 30 && ball.ownerId !== p.id) return { pose: "ready", lift, sy }
     if (DEF.has(p.intent) && Math.hypot(ball.pos.x - p.pos.x, ball.pos.y - p.pos.y) < 12) return { pose: "guard", lift, sy }

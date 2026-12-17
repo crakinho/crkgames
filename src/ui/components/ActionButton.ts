@@ -72,7 +72,7 @@ export class ActionButton {
     this.labelShadow?.setText(ACTION_LABEL[a])
   }
 
-  layout(x: number, y: number, w: number, h: number, showKey: boolean): void {
+  layout(x: number, y: number, w: number, h: number, showKey: boolean, trackBottom?: number): void {
     this.x = x
     this.y = y
     this.w = w
@@ -80,8 +80,11 @@ export class ActionButton {
     // touch target extends a little beyond the drawn button for thumbs
     // Reverse Highway: the touch target also covers a strip above the button (thumbs land high)
     const extra = this.skin ? 26 : 4
-    this.zone.setPosition(x - 1, y - extra).setSize(w + 2, h + extra + 4)
-    this.zone.input!.hitArea.setTo(0, 0, w + 2, h + extra + 4)
+    // The strip over a Reverse button must not steal touches from a perspective lane.
+    const top = trackBottom === undefined ? y - extra : Math.max(y - extra, Math.floor(trackBottom) + 1)
+    const hitH = y + h + 4 - top
+    this.zone.setPosition(x - 1, top).setSize(w + 2, hitH)
+    this.zone.input!.hitArea.setTo(0, 0, w + 2, hitH)
     this.iconScale = h >= 44 ? 2 : 1
     if (!this.skin) this.icon.setScale(this.iconScale)
     this.key.setPosition(x + w - 3, y + 3).setVisible(showKey && !this.mouseSide)

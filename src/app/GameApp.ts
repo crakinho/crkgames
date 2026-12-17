@@ -16,17 +16,18 @@ export class GameApp {
     const services = createServices()
     setRenderScale(scaleForQuality(services.settings.data.quality, services.settings.data.autoLite))
     const size = GameApp.sizeFor(parent)
+    const render = new URLSearchParams(location.search).get("render")
+    const hybrid = render !== "side" && render !== "chase"
+    if (hybrid) parent.style.background = CSS.ink
     this.game = new Phaser.Game({
       type: Phaser.AUTO,
       parent,
       width: Math.round(size.w * RS),
       height: Math.round(size.h * RS),
       backgroundColor: CSS.ink,
-      // v0.7.1: the game is illustrated, not pixel art: textures filter smoothly by default (the
-      // pixel-art default forced NEAREST on every texture, so anything not drawn at exactly 1:1
-      // looked blocky). roundPixels keeps sprites on whole device pixels (crisp, no shimmer).
-      // antialias stays off: MSAA on a phone-sized canvas costs fill rate, and the shapes that
-      // matter are pre-painted textures, already smooth.
+      transparent: hybrid,
+      // Keep the cartoon with pixel-aligned sprites. Procedural art and the command atlas
+      // select their own texture filters; the global texture smoothing flag stays off.
       pixelArt: false,
       roundPixels: true,
       antialias: false,
@@ -39,6 +40,9 @@ export class GameApp {
     })
     // every scene lays out in logical pixels; the match scene manages its own cameras
     this.game.events.once(Phaser.Core.Events.READY, () => {
+      // Phaser sets an inline pixelated mode when global texture smoothing is off.
+      this.game.canvas.style.removeProperty("image-rendering")
+      if (hybrid) Object.assign(this.game.canvas.style, { position: "relative", zIndex: "1" })
       new TextLayer(this.game)
       for (const sc of this.game.scene.scenes) {
         if (sc.sys.settings.key === "Match") continue

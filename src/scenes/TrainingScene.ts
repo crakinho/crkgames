@@ -279,15 +279,16 @@ export class TrainingScene extends Phaser.Scene {
     if (L.track.kind === "reverse") (this.track as ReverseHighway).layout(L.track)
     else if (L.track.kind === "lane") (this.track as RhythmTrack).layout(L.track.x, L.track.y, L.track.w, L.track.h, L.track.zoneX)
     const showKeys = !this.sys.game.device.input.touch
-    const press = (lane: Lane, ts: number) => mode === "loop" && this.session?.press(lane, this.toTime(ts))
-    const release = (lane: Lane, ts: number) => mode === "loop" && this.session?.release(lane, this.toTime(ts))
+    const press = (lane: Lane, ts: number, source?: string) => mode === "loop" && this.session?.press(lane, this.toTime(ts), source)
+    const release = (lane: Lane, ts: number, system: boolean, source?: string) => mode === "loop" && this.session?.release(lane, this.toTime(ts), system, source)
     for (const l of LANES) this.buttons.push(new ActionButton(this, l, press, true, release))
     // v0.7.1: touches on the visible track press its columns (same route as the buttons)
     if (L.track.kind === "reverse") {
       const tr = L.track
       bindLaneSurface(this, (x, y) => reverseLaneAt(tr, x, y), press)
     }
-    this.buttons.forEach((b, i) => b.layout(L.buttons[i].x, L.buttons[i].y, L.buttons[i].w, L.buttons[i].h, showKeys))
+    const trackBottom = L.track.kind === "reverse" ? L.track.bottomY : undefined
+    this.buttons.forEach((b, i) => b.layout(L.buttons[i].x, L.buttons[i].y, L.buttons[i].w, L.buttons[i].h, showKeys, trackBottom))
     this.combo = new ComboCounter(this, true, L.track.kind !== "reverse")
     this.combo.layout(L.combo.x, L.combo.y)
     const actions = laneActionsFor(s.context)
@@ -328,11 +329,11 @@ export class TrainingScene extends Phaser.Scene {
     // keyboard / controller (touch goes through the buttons)
     if (mode === "loop") {
       this.input2 = new InputManager(() => this.leave(), () => {}, { specialKey: st.specialKey, padMap: st.padMap, thresholds: { press: st.triggerPress, release: st.triggerRelease } })
-      this.input2.onPress((l, ts, device) => {
+      this.input2.onPress((l, ts, device, source) => {
         if (this.session) this.session.rhythm.latency.offsetMs = st.latencyByDevice?.[device] ?? st.latencyMs ?? 0
-        this.session?.press(l, this.toTime(ts))
+        this.session?.press(l, this.toTime(ts), source)
       })
-      this.input2.onRelease((l, ts) => this.session?.release(l, this.toTime(ts)))
+      this.input2.onRelease((l, ts, system, _device, source) => this.session?.release(l, this.toTime(ts), system, source))
       // a mouse click on a menu button of this screen is not a column press
       this.input2.mouseIgnore = () => this.input.hitTestPointer(this.input.activePointer).some((o) => !this.buttons.some((b) => b.zone === o))
     } else this.input.keyboard?.on("keydown-ESC", () => this.leave())

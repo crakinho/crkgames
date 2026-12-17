@@ -7,7 +7,7 @@ import type { BodyType, HairStyle, Kit, PlayerData, TeamData } from "../../types
  * picks frames: nothing about an athlete is redrawn per frame.
  *
  * A pose is a small skeleton (hip, lean, two legs, two arms, in radians) painted with thick ink
- * contours, caricature proportions (big head, long shins, chunky boots) and the team's kit. The
+ * contours, caricature proportions (big head, expressive limbs, sturdy boots) and the team's kit. The
  * head is a separate sprite so the hair, skin and face of every athlete stay their own without
  * multiplying the body frames (bodies are shared by build and skin tone within a team).
  */
@@ -17,7 +17,7 @@ export const ATHLETE_UNITS = 64
 const INK = "#182733"
 
 /** Body frames of the atlas, facing right. */
-export const POSES = ["run0", "run1", "run2", "run3", "run4", "run5", "idle", "pass0", "pass1", "shoot0", "shoot1", "slide", "header", "dive", "celebrate", "trap", "ready", "fall", "skill", "lunge", "guard"] as const
+export const POSES = ["run0", "run1", "run2", "run3", "run4", "run5", "settleNear", "settleFar", "idle", "pass0", "pass1", "shoot0", "shoot1", "slide", "header", "dive", "celebrate", "trap", "ready", "fall", "skill", "lunge", "guard"] as const
 export type PoseName = (typeof POSES)[number]
 
 interface Limb {
@@ -25,6 +25,12 @@ interface Limb {
   a: number
   /** Lower segment angle, same convention. */
   b: number
+}
+interface Foot {
+  x: number
+  lift: number
+  /** Positive pitch lowers the toe. */
+  pitch: number
 }
 interface Skeleton {
   /** Hip height above the feet line (units). */
@@ -39,20 +45,42 @@ interface Skeleton {
   armFar: Limb
   /** Extra head tilt (radians). */
   tilt: number
+  feet?: [Foot, Foot]
 }
 
+// Touchdown, load, toe-off, then three swing poses. The two legs are half a cycle apart.
+const STRIDE: readonly Foot[] = [
+  { x: 10, lift: 0, pitch: -0.13 },
+  { x: 0, lift: 0, pitch: 0 },
+  { x: -10, lift: 0, pitch: 0.31 },
+  { x: -12, lift: 4.8, pitch: 0.43 },
+  { x: 0, lift: 9, pitch: 0.19 },
+  { x: 12, lift: 4.3, pitch: -0.09 },
+]
+const STANCE: [Foot, Foot] = [{ x: 4, lift: 0, pitch: 0 }, { x: -4.5, lift: 0, pitch: 0 }]
+const neutral = { a: 0, b: 0 }
+const runArm = (a: number): Limb => ({ a, b: a + 1.13 })
 const run = (i: number): Skeleton => {
-  const p = (i / 6) * Math.PI * 2
-  const leg = (q: number): Limb => {
-    const a = 0.62 * Math.sin(q)
-    return { a, b: a - (0.18 + 1.05 * Math.max(0, Math.cos(q))) }
+  const swing = -0.68 * Math.cos(i * Math.PI / 3)
+  return {
+    hip: i % 3 === 1 ? 20.4 : 20.9, hx: 0, lean: 0.18,
+    near: neutral, far: neutral, feet: [STRIDE[i], STRIDE[(i + 3) % 6]],
+    armNear: runArm(swing), armFar: runArm(-swing), tilt: -0.06,
   }
-  const arm = (q: number): Limb => {
-    const a = -0.75 * Math.sin(q)
-    return { a, b: a + 1.35 }
-  }
-  return { hip: 22.5 + 1.4 * Math.abs(Math.sin(p)), hx: 0, lean: 0.2, near: leg(p), far: leg(p + Math.PI), armNear: arm(p), armFar: arm(p + Math.PI), tilt: -0.05 }
 }
+
+const idle: Skeleton = {
+  hip: 23.7, hx: 0, lean: 0.03, near: neutral, far: neutral, feet: STANCE,
+  armNear: { a: 0.12, b: 0.45 }, armFar: { a: -0.1, b: 0.25 }, tilt: 0,
+}
+const settle = (nearSupports: boolean): Skeleton => ({
+  ...idle, hip: 21.85, lean: 0.11, tilt: -0.025,
+  feet: [
+    nearSupports ? { x: 1, lift: 0, pitch: 0 } : { x: 5, lift: 2, pitch: 0.15 },
+    nearSupports ? { x: -5, lift: 2, pitch: 0.15 } : { x: -1, lift: 0, pitch: 0 },
+  ],
+  armNear: { a: 0.04, b: 0.68 }, armFar: { a: -0.04, b: 0.57 },
+})
 
 const SK: Record<PoseName, Skeleton> = {
   run0: run(0),
@@ -61,7 +89,9 @@ const SK: Record<PoseName, Skeleton> = {
   run3: run(3),
   run4: run(4),
   run5: run(5),
-  idle: { hip: 23, hx: 0, lean: 0.03, near: { a: 0.1, b: 0.06 }, far: { a: -0.12, b: -0.1 }, armNear: { a: 0.12, b: 0.45 }, armFar: { a: -0.1, b: 0.25 }, tilt: 0 },
+  settleNear: settle(true),
+  settleFar: settle(false),
+  idle,
   pass0: { hip: 22, hx: 0, lean: -0.02, near: { a: -0.75, b: -1.45 }, far: { a: 0.1, b: 0.02 }, armNear: { a: 0.9, b: 1.3 }, armFar: { a: -0.8, b: -0.4 }, tilt: 0.05 },
   pass1: { hip: 22, hx: 1, lean: -0.08, near: { a: 0.95, b: 0.85 }, far: { a: -0.05, b: -0.08 }, armNear: { a: -0.85, b: -0.5 }, armFar: { a: 1.2, b: 1.6 }, tilt: 0.1 },
   shoot0: { hip: 21.5, hx: -1, lean: 0.14, near: { a: -1.1, b: -2.0 }, far: { a: 0.18, b: 0.05 }, armNear: { a: 1.1, b: 1.5 }, armFar: { a: -1.2, b: -0.8 }, tilt: 0.1 },
@@ -78,11 +108,11 @@ const SK: Record<PoseName, Skeleton> = {
   guard: { hip: 20.5, hx: 0, lean: 0.25, near: { a: 0.4, b: -0.2 }, far: { a: -0.2, b: -0.4 }, armNear: { a: 0.65, b: 0.95 }, armFar: { a: -0.45, b: -0.1 }, tilt: -0.1 },
 }
 
-/** Proportions per build (units): caricature, long shins and a big head. */
+/** Proportions per build (units): caricature with a slightly longer thigh and a big head. */
 const BUILD: Record<BodyType, { thigh: number; shin: number; torso: number; upper: number; fore: number; w: number; chest: number }> = {
-  normal: { thigh: 11, shin: 11.5, torso: 17, upper: 8.5, fore: 8.5, w: 4.4, chest: 13 },
-  tall: { thigh: 12.2, shin: 12.8, torso: 18.5, upper: 9.2, fore: 9.2, w: 4.2, chest: 12.4 },
-  stocky: { thigh: 9.8, shin: 10.2, torso: 16, upper: 8, fore: 8, w: 5.4, chest: 15.5 },
+  normal: { thigh: 11.7, shin: 10.8, torso: 17, upper: 8.5, fore: 8.5, w: 4.4, chest: 13 },
+  tall: { thigh: 13, shin: 12, torso: 18.5, upper: 9.2, fore: 9.2, w: 4.2, chest: 12.4 },
+  stocky: { thigh: 10.4, shin: 9.6, torso: 16, upper: 8, fore: 8, w: 5.4, chest: 15.5 },
 }
 
 type P = [number, number]
@@ -91,6 +121,7 @@ interface Joints {
   neck: P
   knee: [P, P]
   ankle: [P, P]
+  bootPitch: [number, number]
   shoulder: P
   elbow: [P, P]
   hand: [P, P]
@@ -100,22 +131,46 @@ interface Joints {
 
 const down = (o: P, a: number, len: number): P => [o[0] + Math.sin(a) * len, o[1] + Math.cos(a) * len]
 
+// Bounds of the flat sole in ankle-local coordinates, including the bottom of the outline.
+const BOOT_HEEL = -2.9
+const BOOT_TOE = 6.3
+const BOOT_SOLE = 2.35
+
 /** Joint positions of a pose (units, feet line at y = 0, x = 0 under the hip). */
 function joints(sk: Skeleton, body: BodyType): Joints {
   const B = BUILD[body]
   const hip: P = [sk.hx, -sk.hip * ((B.thigh + B.shin) / 22.5)]
   const neck: P = [hip[0] + Math.sin(sk.lean) * B.torso, hip[1] - Math.cos(sk.lean) * B.torso]
   const shoulder: P = [hip[0] + Math.sin(sk.lean) * B.torso * 0.86, hip[1] - Math.cos(sk.lean) * B.torso * 0.86]
-  const kN = down(hip, sk.near.a, B.thigh)
-  const kF = down(hip, sk.far.a, B.thigh)
+  const leg = (limb: Limb, foot?: Foot): { knee: P; ankle: P; pitch: number } => {
+    if (!foot) {
+      const knee = down(hip, limb.a, B.thigh)
+      return { knee, ankle: down(knee, limb.b, B.shin), pitch: Math.max(-0.83, Math.min(0.88, -limb.b * 0.55)) }
+    }
+    // Plant the low end of the sole at the ground line. Only the swing leg has clearance.
+    const end = foot.pitch > 0 ? BOOT_TOE : BOOT_HEEL
+    const span = (B.thigh + B.shin) / 22.5
+    const ankle: P = [foot.x * span, -foot.lift * span - BOOT_SOLE * Math.cos(foot.pitch) - end * Math.sin(foot.pitch)]
+    const dx = ankle[0] - hip[0]
+    const dy = ankle[1] - hip[1]
+    const distance = Math.hypot(dx, dy)
+    const along = (B.thigh ** 2 - B.shin ** 2 + distance ** 2) / (2 * distance)
+    const bend = Math.sqrt(Math.max(0, B.thigh ** 2 - along ** 2))
+    // Choose the forward knee solution, so the shin folds back under the thigh.
+    const knee: P = [hip[0] + (dx * along + dy * bend) / distance, hip[1] + (dy * along - dx * bend) / distance]
+    return { knee, ankle, pitch: foot.pitch }
+  }
+  const near = leg(sk.near, sk.feet?.[0])
+  const far = leg(sk.far, sk.feet?.[1])
   const eN = down(shoulder, sk.armNear.a, B.upper)
   const eF = down(shoulder, sk.armFar.a, B.upper)
   return {
     hip,
     neck,
     shoulder,
-    knee: [kN, kF],
-    ankle: [down(kN, sk.near.b, B.shin), down(kF, sk.far.b, B.shin)],
+    knee: [near.knee, far.knee],
+    ankle: [near.ankle, far.ankle],
+    bootPitch: [near.pitch, far.pitch],
     elbow: [eN, eF],
     hand: [down(eN, sk.armNear.b, B.fore), down(eF, sk.armFar.b, B.fore)],
     lean: sk.lean,
@@ -181,17 +236,31 @@ function drawLeg(g: CanvasRenderingContext2D, j: Joints, i: 0 | 1, B: (typeof BU
   seg(g, knee, ankle, INK, B.w * 0.92 + 2.4)
   seg(g, hip, knee, skin, B.w)
   seg(g, knee, ankle, skin, B.w * 0.92)
-  seg(g, lerp(knee, ankle, 0.38), ankle, socks, B.w * 0.98)
+  seg(g, lerp(knee, ankle, 0.38), ankle, socks, B.w * 0.89)
   seg(g, lerp(knee, ankle, 0.38), lerp(knee, ankle, 0.46), far ? mixHex(p.trim, "#1b2550", 0.25) : p.trim, B.w * 0.98)
   // shorts leg: a wide cuff over the top of the thigh
   limb(g, hip, lerp(hip, knee, 0.5), shorts, B.w + 3.2)
-  // boot: toe forward, perpendicular to the shin
-  const shinA = Math.atan2(ankle[0] - knee[0], ankle[1] - knee[1])
-  const toe: P = [ankle[0] + Math.cos(shinA) * 5.2, ankle[1] - Math.sin(shinA) * 5.2]
-  const heel: P = [ankle[0] - Math.cos(shinA) * 1.2, ankle[1] + Math.sin(shinA) * 1.2]
-  seg(g, heel, toe, INK, 5.4)
-  seg(g, heel, toe, p.boot, 3.4)
-  seg(g, lerp(heel, toe, 0.55), toe, "#f3edce", 1.1)
+  // A low collar wraps the ankle. The instep slopes toward a rounded toe above a flat outsole.
+  g.save()
+  g.translate(ankle[0], ankle[1])
+  g.rotate(j.bootPitch[i])
+  g.beginPath()
+  g.moveTo(-2.4, 1.25)
+  g.lineTo(-2.3, -2.05)
+  g.quadraticCurveTo(-0.4, -2.9, 1.55, -2.25)
+  g.quadraticCurveTo(2.7, -1.2, 4.7, -0.85)
+  g.quadraticCurveTo(5.75, -0.65, 5.75, 0.55)
+  g.quadraticCurveTo(5.75, 1.55, 4.85, 1.8)
+  g.lineTo(-1.9, 1.8)
+  g.closePath()
+  g.fillStyle = far ? "#2a3238" : p.boot
+  g.fill()
+  g.strokeStyle = INK
+  g.lineWidth = 1.1
+  g.stroke()
+  seg(g, [-1.65, 1.25], [4.7, 1.25], far ? "#526066" : "#738089", 0.65)
+  seg(g, [1.05, -1.05], [2.95, -0.45], far ? "#8d9290" : "#dedbc8", 0.72)
+  g.restore()
 }
 
 function drawArm(g: CanvasRenderingContext2D, j: Joints, i: 0 | 1, B: (typeof BUILD)[BodyType], p: Paint, far: boolean): void {
@@ -378,19 +447,40 @@ function paintHead(g: CanvasRenderingContext2D, hair: HairStyle, skin: string, h
   g.ellipse(R + 0.7, 1.2, 2.4, 2, 0, 0, Math.PI * 2)
   g.fill()
   g.stroke()
-  // eye and brow
-  g.fillStyle = "#fbf6e8"
+  // The gaze stays forward in both cached expressions. The upper lid carries the emotion.
+  const lidY = shout ? -3.15 : -3.85
   g.beginPath()
-  g.ellipse(4.6, -1.6, 2.1, 2.5, 0, 0, Math.PI * 2)
+  g.moveTo(2.1, -1.55)
+  g.bezierCurveTo(3.1, lidY - 0.7, 5.6, lidY - 0.45, 7.35, -2.1)
+  g.bezierCurveTo(7.35, 0.2, 5.7, 1.25, 4.45, 1.05)
+  g.quadraticCurveTo(2.75, 0.75, 2.1, -1.55)
+  g.closePath()
+  g.fillStyle = "#fbf6e8"
   g.fill()
+
+  g.save()
+  g.clip()
   g.fillStyle = INK
   g.beginPath()
-  g.ellipse(5.4, -1.4, 1.1, 1.5, 0, 0, Math.PI * 2)
+  g.ellipse(5.65, -1.05, 1.28, shout ? 1.3 : 1.65, 0, 0, Math.PI * 2)
   g.fill()
-  g.lineWidth = 1.5
+  g.fillStyle = "#ffffff"
   g.beginPath()
-  g.moveTo(2.6, -4.8)
-  g.lineTo(6.8, -4.4)
+  g.arc(5.95, -1.77, 0.48, 0, Math.PI * 2)
+  g.fill()
+  g.restore()
+
+  g.strokeStyle = mixHex(INK, skinShade, 0.35)
+  g.lineWidth = 0.72
+  g.beginPath()
+  g.moveTo(2.85, -2.65)
+  g.quadraticCurveTo(4.8, lidY - 1.15, 6.65, -2.75)
+  g.stroke()
+  g.strokeStyle = mixHex(INK, hairShade, 0.3)
+  g.lineWidth = 1.05
+  g.beginPath()
+  g.moveTo(2.0, shout ? -5.6 : -4.65)
+  g.quadraticCurveTo(4.15, shout ? -5.35 : -6.15, 7.25, shout ? -3.85 : -4.85)
   g.stroke()
   // mouth (open when shouting / celebrating)
   if (shout) {

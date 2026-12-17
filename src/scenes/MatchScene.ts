@@ -4,6 +4,7 @@ import { ChaseProjection } from "../rendering/chase/ChaseProjection"
 import { ChaseWorldRenderer } from "../rendering/chase/ChaseWorldRenderer"
 import { SideProjection } from "../rendering/side/SideProjection"
 import { SideWorldRenderer } from "../rendering/side/SideWorldRenderer"
+import { VoxelMatchRenderer } from "../rendering/voxel/VoxelMatchRenderer"
 import type { Variant } from "../storage/SettingsStorage"
 import { LAST_REPLAY_KEY, recordOf } from "../match/MatchReplay"
 import { matchKits } from "../data/kits"
@@ -67,7 +68,8 @@ export class MatchScene extends Phaser.Scene {
   private cfg!: MatchSceneData
   private session!: MatchSession
   private proj!: WorldProjection
-  private world!: WorldRenderer | ChaseWorldRenderer | SideWorldRenderer
+  private world!: WorldRenderer | ChaseWorldRenderer | SideWorldRenderer | VoxelMatchRenderer
+  private voxel: VoxelMatchRenderer | null = null
   private cam!: CameraController
   private input2!: InputManager
   private crowd!: CrowdAudio
@@ -177,8 +179,23 @@ export class MatchScene extends Phaser.Scene {
     this.playShift = L.playX !== undefined ? w / 2 - L.playX : 0
     this.proj = new WorldProjection(L.orientation)
     this.side = null
-    const sideView = this.reverse && new URLSearchParams(location.search).get("render") !== "chase"
-    if (sideView) {
+    const render = new URLSearchParams(location.search).get("render")
+    if (render !== "side" && render !== "chase" && !this.voxel) {
+      try {
+        this.voxel = new VoxelMatchRenderer(this, this.session.state, [this.home, this.away], this.reverse)
+      } catch (error) {
+        // Older browsers without WebGL 2 keep the playable Reborn presentation.
+        console.warn("Voxel renderer unavailable", error)
+      }
+    }
+    const sideView = this.reverse && render !== "chase"
+    if (this.voxel) {
+      this.chase = null
+      this.framing = null
+      this.voxel.resize(L)
+      this.voxel.reduced = services(this).settings.data.reducedMotion
+      this.world = this.voxel
+    } else if (sideView) {
       // Reborn v0.7.0: one renderer only (the chase renderer is not built at all)
       this.chase = null
       this.framing = null
@@ -204,19 +221,22 @@ export class MatchScene extends Phaser.Scene {
     // the football has its own viewport: the command area never covers the pitch
     this.cameras.main.setViewport(L.view.x * RS, L.view.y * RS, L.view.w * RS, L.view.h * RS)
     this.zoom = 1
-    if (this.reverse) this.cameras.main.setOrigin(0, 0).setZoom(RS)
+    if (this.reverse || this.voxel) this.cameras.main.setOrigin(0, 0).setZoom(RS)
     else this.cameras.main.setOrigin(0.5, 0.5).setZoom(RS)
     this.cam = new CameraController(L.view.w, L.view.h, { minX: 0, maxX: this.proj.width, minY: -110, maxY: this.proj.height + 40 })
     this.cam.bias = 0
     const b = this.session.state.ball.pos
     const c = this.proj.project(b.x, b.y)
     this.cam.snap(c.x, c.y)
-    this.cameras.main.setBackgroundColor(THEME.graphite)
-    if (this.reverse && !this.side) {
+    this.cameras.main.setBackgroundColor(this.voxel ? "rgba(0,0,0,0)" : THEME.graphite)
+    if (this.voxel) this.cameras.main.setViewport(0, 0, w * RS, h * RS).setScroll(0, 0)
+    if (this.reverse && !this.side && !this.voxel) {
       this.cam.snap(w / 2, h / 2)
       this.cameras.main.setScroll(0, 0)
     }
-    this.debug = services(this).debug ? new DebugOverlay(this, this.session, (this.side ?? this.chase ?? this.proj) as WorldProjection, this.cam) : null
+    if (!this.voxel || !this.debug) {
+      this.debug = services(this).debug ? new DebugOverlay(this, this.session, this.voxel ?? this.side ?? this.chase ?? this.proj, this.cam) : null
+    }
     const hud: HUDData = {
       session: this.session,
       press: (t, ts, src) => this.input2.press(t, ts, true, src),
@@ -245,7 +265,7 @@ export class MatchScene extends Phaser.Scene {
     this.resizeTimer = this.time.delayedCall(120, () => {
       if (this.session.lifecycle.state === "running" && this.session.state.phase !== "finished") this.session.pause()
       this.scene.stop("HUD")
-      this.children.removeAll(true)
+      if (!this.voxel) this.children.removeAll(true)
       this.cameras.main.setViewport(0, 0, viewW(this) * RS, viewH(this) * RS)
       this.time.delayedCall(30, () => {
         this.buildPresentation()
@@ -302,13 +322,14 @@ export class MatchScene extends Phaser.Scene {
     // anticipation: the striker plants for the kick in the last instants before a shot / pass note
     const strike = next && (next.action === "shot" || next.action === "pass") && next.idealMs - this.session.renderTimeMs < 160 && next.idealMs - this.session.renderTimeMs > -40 && s.ball.ownerId === next.actorId
     this.world.windup(strike && next ? next.actorId : -1)
-    if (!this.framing && !this.side) {
+    this.voxel?.present(s, this.session.alpha)
+    if (!this.framing && !this.side && !this.voxel) {
       if (this.session.lifecycle.state === "running") this.cam.update(cameraTargetFor(s, this.proj), dt)
       // same view center as a 1× viewport of the layout size (the camera zooms about its middle)
       const vp = this.cameras.main
       this.cameras.main.setScroll(this.cam.scrollX + this.playShift - (vp.width / RS) * (RS - 1) * 0.5, this.cam.scrollY - (vp.height / RS) * (RS - 1) * 0.5)
     }
-    if (this.session.state.lines && !this.framing && !this.side) {
+    if (this.session.state.lines && !this.framing && !this.side && !this.voxel) {
       const cam = this.cameras.main
       const zt = cameraZoomFor(s, services(this).settings.data.reducedMotion)
       this.zoom += (zt - this.zoom) * Math.min(1, dt * CAMERA.zoom.speed)
@@ -403,7 +424,7 @@ export class MatchScene extends Phaser.Scene {
   private bindHighlights(): void {
     const bus = this.session.bus
     const s = this.session.state
-    const at = (x: number, y: number, z = 0) => (this.side ? this.side.project(x, y, z) : this.chase ? this.chase.project(x, y, z) : this.proj.project(x, y, z))
+    const at = (x: number, y: number, z = 0) => (this.voxel ?? this.side ?? this.chase ?? this.proj).project(x, y, z)
     const reduced = () => services(this).settings.data.reducedMotion
     const fx = (kind: Parameters<HitParticles["spawn"]>[0], x: number, y: number, z: number, color: number, light: number) => {
       const p = at(x, y, z)
@@ -444,6 +465,8 @@ export class MatchScene extends Phaser.Scene {
   }
 
   private cleanup(): void {
+    this.voxel?.dispose()
+    this.voxel = null
     this.hlOff.forEach((u) => u())
     this.hlOff = []
     this.offSuspend?.()
