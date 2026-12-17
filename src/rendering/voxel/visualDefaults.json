@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "portrait": {
+    "elevation": 10,
+    "zoom": 100,
+    "framing": -15,
+    "playerScale": 113,
+    "ambientIntensity": 2.15,
+    "keyIntensity": 2.1,
+    "keyAzimuth": 312.5104470780008,
+    "keyElevation": 49.41069139634845,
+    "shadowOpacity": 100,
+    "grassSaturation": 100,
+    "grassLightness": 100
+  },
+  "landscape": {
+    "elevation": 10,
+    "zoom": 99,
+    "framing": -11,
+    "playerScale": 97,
+    "ambientIntensity": 1.25,
+    "keyIntensity": 2.35,
+    "keyAzimuth": 287,
+    "keyElevation": 29,
+    "shadowOpacity": 100,
+    "grassSaturation": 139,
+    "grassLightness": 93
+  }
+}

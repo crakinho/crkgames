@@ -4,6 +4,8 @@ import { gaitDistance, pose } from './motion.js'
 import { buildStadium } from './stadium.js'
 import { LAB_KEY_DISTANCE, VISUAL_DEFAULTS, mountVisualEditor } from './visualEditor.js'
 
+// The Reborn vertical span remains calibrated to the original preview lens.
+const REBORN_FRAMING_ELEVATION=12
 const MODEL_SCALE=.72
 const BALL_SCALE=.81
 const BALL_RADIUS=.4*BALL_SCALE
@@ -51,10 +53,9 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
   layer.append(canvas,shade)
   const scene=new T.Scene()
   scene.background=new T.Color(0x849586)
-  const ambient=new T.HemisphereLight(0xfff3dd,0x757f85,VISUAL_DEFAULTS.ambientIntensity)
+  const ambient=new T.HemisphereLight(0xfff3dd,0x757f85,VISUAL_DEFAULTS.portrait.ambientIntensity)
   scene.add(ambient)
-  const sun=new T.DirectionalLight(0xffe2be,VISUAL_DEFAULTS.keyIntensity)
-  setKeyDirection(VISUAL_DEFAULTS)
+  const sun=new T.DirectionalLight(0xffe2be,VISUAL_DEFAULTS.portrait.keyIntensity)
   scene.add(sun)
   const fill=new T.DirectionalLight(0xe7f3ff,.52);fill.position.set(7,5,-12);scene.add(fill)
   const camera=new T.OrthographicCamera(-5,5,4,-4,.1,230)
@@ -82,7 +83,7 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
   let w=41,h=33,cx=0,cz=0,baseDepth=0,positioned=false,cameraDirty=true
   let portrait=true
   let groundRows=null
-  let options=VISUAL_DEFAULTS
+  let options
   let appearanceDirty=false
   const controls=new URLSearchParams(location.search).get('editor')==='1'
     ? mountVisualEditor(gameCanvas,applySettings)
@@ -102,19 +103,19 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     const previous=options
     if(next===previous)return
     options=next
-    if(next.elevation!==previous.elevation||next.zoom!==previous.zoom||next.framing!==previous.framing){
+    if(next.elevation!==previous?.elevation||next.zoom!==previous?.zoom||next.framing!==previous?.framing){
       fitFrustum()
       cameraDirty=true
     }
-    if(next.playerScale!==previous.playerScale){
+    if(next.playerScale!==previous?.playerScale){
       for(const {art,baseScale} of views.values())art.root.scale.copy(baseScale).multiplyScalar(next.playerScale/100)
     }
     ambient.intensity=next.ambientIntensity
     sun.intensity=next.keyIntensity
-    if(next.keyAzimuth!==previous.keyAzimuth||next.keyElevation!==previous.keyElevation)setKeyDirection(next)
+    if(next.keyAzimuth!==previous?.keyAzimuth||next.keyElevation!==previous?.keyElevation)setKeyDirection(next)
     fieldShadows.material.opacity=next.shadowOpacity/100
     fieldShadows.visible=next.shadowOpacity>0
-    if(next.grassSaturation!==previous.grassSaturation||next.grassLightness!==previous.grassLightness){
+    if(next.grassSaturation!==previous?.grassSaturation||next.grassLightness!==previous?.grassLightness){
       stadium.setTurfAppearance(next.grassSaturation/100,next.grassLightness/100)
     }
     appearanceDirty=true
@@ -126,7 +127,7 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     const near=groundRows?.near??rect.y+rect.h*.90
     const verticalCentre=(far+near)/2-rect.y
     const zoom=options.zoom/100
-    const defaultPitch=Math.sin(VISUAL_DEFAULTS.elevation*Math.PI/180)
+    const defaultPitch=Math.sin(REBORN_FRAMING_ELEVATION*Math.PI/180)
     h=rect.h*dimensions.width*defaultPitch/Math.max(1,near-far)/zoom
     w=(portrait?41:62.4)/zoom
     const pitch=Math.sin(options.elevation*Math.PI/180)
@@ -140,7 +141,8 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     rect=view
     groundRows=rows
     portrait=layout.w<layout.h
-    if(controls)applySettings(controls.setOrientation(portrait?'portrait':'landscape'))
+    const orientation=portrait?'portrait':'landscape'
+    applySettings(controls?.setOrientation(orientation)??VISUAL_DEFAULTS[orientation])
     fitFrustum()
     cameraDirty=true
     const game=gameCanvas.getBoundingClientRect()

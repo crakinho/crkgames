@@ -1,24 +1,14 @@
 import "./visualEditor.css"
 
-const TO_DEGREES = 180 / Math.PI
-const LAB_KEY = [-12, 19, 11]
+import approved from "./visualDefaults.json"
 
-export const LAB_KEY_DISTANCE = Math.hypot(...LAB_KEY)
+export const LAB_KEY_DISTANCE = Math.hypot(12, 19, 11)
 export const VISUAL_DEFAULTS = Object.freeze({
-  elevation: 12,
-  zoom: 100,
-  framing: 0,
-  playerScale: 100,
-  ambientIntensity: 2.15,
-  keyIntensity: 2.1,
-  keyAzimuth: (Math.atan2(LAB_KEY[0], LAB_KEY[2]) * TO_DEGREES + 360) % 360,
-  keyElevation: Math.atan2(LAB_KEY[1], Math.hypot(LAB_KEY[0], LAB_KEY[2])) * TO_DEGREES,
-  shadowOpacity: 100,
-  grassSaturation: 100,
-  grassLightness: 100,
+  portrait: Object.freeze(approved.portrait),
+  landscape: Object.freeze(approved.landscape),
 })
 
-const presets = { portrait: VISUAL_DEFAULTS, landscape: VISUAL_DEFAULTS }
+const presets = { ...VISUAL_DEFAULTS }
 const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 })
 const sections = [
   ["Câmera", [
@@ -120,7 +110,7 @@ export function mountVisualEditor(canvas, apply) {
   reset.type = "button"
   reset.textContent = "Restaurar este formato"
   reset.onclick = () => {
-    presets[orientation] = VISUAL_DEFAULTS
+    presets[orientation] = VISUAL_DEFAULTS[orientation]
     for (const refresh of controls) refresh()
     apply(presets[orientation])
   }
