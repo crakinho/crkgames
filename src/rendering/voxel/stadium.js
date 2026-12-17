@@ -15,10 +15,12 @@ function pieces(list,parent) {
 export function buildStadium(field, dimensions) {
   const {length:W,width:D,goalHeight:GH,goalWidth:GW,goalDepth:GD}=dimensions
   const halfW=W/2, halfD=D/2, goalHalf=GW/2
-  plane(W+45,D+43,0x4c7543,0,-.027,0,field)
+  const surroundColor=0x4c7543
+  const stripeColors=[0x609647,0x518841]
+  const surround=plane(W+45,D+43,surroundColor,0,-.027,0,field)
   const turf=[]
-  for(let i=0;i<14;i++) turf.push(box(-halfW+(i+.5)*W/14,-.008,0,W/14,.016,D,i%2?0x518841:0x609647))
-  pieces(turf,field)
+  for(let i=0;i<14;i++) turf.push(box(-halfW+(i+.5)*W/14,-.008,0,W/14,.016,D,stripeColors[i%2]))
+  const grass=pieces(turf,field).geometry.getAttribute('color')
   const lines=[]
   const line=(x,z,w,d)=>lines.push(box(x,.009,z,w,.009,d,0xf2edcf))
   line(0,-halfD,W,.15);line(0,halfD,W,.15);line(-halfW,0,.15,D);line(halfW,0,.15,D);line(0,0,.13,D)
@@ -60,4 +62,27 @@ export function buildStadium(field, dimensions) {
    stadium.push(box(x,.39,-halfD-2.7,7.3,.75,.24,i%2?0x456b62:0x607d66),box(x,.62,-halfD-2.54,2.55,.092,.08,0xa6b29c))
   }
   pieces(stadium,field)
+
+  const tint=new T.Color()
+  const hsl={h:0,s:0,l:0}
+  const verticesPerStripe=grass.count/turf.length
+  function adjust(color, saturation, lightness) {
+    tint.setHex(color)
+    if(saturation!==1||lightness!==1){
+      tint.getHSL(hsl,T.SRGBColorSpace)
+      tint.setHSL(hsl.h,Math.min(1,hsl.s*saturation),Math.min(1,hsl.l*lightness),T.SRGBColorSpace)
+    }
+    return tint
+  }
+  return {
+    setTurfAppearance(saturation,lightness) {
+      surround.material.color.copy(adjust(surroundColor,saturation,lightness))
+      for(let i=0;i<turf.length;i++){
+        const color=adjust(stripeColors[i%2],saturation,lightness)
+        const start=i*verticesPerStripe
+        for(let v=start;v<start+verticesPerStripe;v++)grass.setXYZ(v,color.r,color.g,color.b)
+      }
+      grass.needsUpdate=true
+    },
+  }
 }

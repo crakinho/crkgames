@@ -91,7 +91,7 @@ Cada frase é escrita como um `PhraseSource` (`catalog.ts`). O editor importa e 
 
 ## 3. Criar ou alterar uma frase (editor interno)
 
-1. Rode `npm run dev` e abra `http://localhost:5173/?editor=1`.
+1. Rode `npm run dev` e abra `http://localhost:5173/?editor=phrases`.
    - O editor nunca aparece no jogo.
    - Ele é carregado como um pedaço separado (`PhraseEditor-*.js`), só com esse parâmetro.
 2. **Nova** cria uma frase vazia; o ID sai do nome. **Duplicar** copia a frase aberta com outro nome.

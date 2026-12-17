@@ -34,7 +34,7 @@ Relatório: `docs/REPORT_0.12.md`.
 **0.10 — Rhythm Mastery:**
 - **Parte 1:** Treino, domínio por frase com selo dourado, 15 variações B, frases que mantêm o ritmo e acertos sem efeito praticamente zerados.
 - **Parte 2:**
-  - editor interno de frases (`?editor=1`);
+  - editor interno de frases (`?editor=phrases`);
   - relógio de áudio como referência (calibração e Bluetooth incluídos);
   - auditoria das 27 famílias sonoras e das 8 escolas;
   - tática da CPU por dificuldade com a defesa perfeita preservada.
@@ -212,7 +212,8 @@ Três páginas. **SOM:** volumes geral, música, efeitos e torcida; dica sonora;
 - Variações: campo `b` de cada frase em `src/rhythm/playbook/catalog.ts` (o validador confere a assinatura).
 - Treino: `src/training/TrainingSession.ts` (lógica, sem tela) e `src/scenes/TrainingScene.ts`.
 - Matriz de 270 partidas: `MATRIX=saida.json npx vitest run tests/simulation/matrix.test.ts`.
-- Editor de frases: abra o jogo com `?editor=1` (passo a passo em `docs/PLAYBOOK.md`).
+- Editor de frases: abra o jogo com `?editor=phrases` (passo a passo em `docs/PLAYBOOK.md`).
+- Editor visual temporário: abra o jogo com `?editor=1`, inicie uma partida voxel e abra **Ajustes visuais**. O JSON exportado inclui os perfis de retrato e paisagem.
 - Tática da CPU por dificuldade: `src/config/tactics.config.ts`.
 - Relógio de áudio: `src/audio/AudioClockSync.ts`. A voz das famílias no acorde fica em `src/audio/music/MotifVoicing.ts`.
 

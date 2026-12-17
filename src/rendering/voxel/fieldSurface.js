@@ -2,7 +2,7 @@ import * as T from 'three'
 import { athlete, ballMesh } from './athletes.js'
 import { gaitDistance, pose } from './motion.js'
 import { buildStadium } from './stadium.js'
-import { CAMERA_DEFAULTS, mountCameraControls } from './cameraControls.js'
+import { LAB_KEY_DISTANCE, VISUAL_DEFAULTS, mountVisualEditor } from './visualEditor.js'
 
 const MODEL_SCALE=.72
 const BALL_SCALE=.81
@@ -51,11 +51,14 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
   layer.append(canvas,shade)
   const scene=new T.Scene()
   scene.background=new T.Color(0x849586)
-  scene.add(new T.HemisphereLight(0xfff3dd,0x757f85,2.15))
-  const sun=new T.DirectionalLight(0xffe2be,2.1);sun.position.set(-12,19,11);scene.add(sun)
+  const ambient=new T.HemisphereLight(0xfff3dd,0x757f85,VISUAL_DEFAULTS.ambientIntensity)
+  scene.add(ambient)
+  const sun=new T.DirectionalLight(0xffe2be,VISUAL_DEFAULTS.keyIntensity)
+  setKeyDirection(VISUAL_DEFAULTS)
+  scene.add(sun)
   const fill=new T.DirectionalLight(0xe7f3ff,.52);fill.position.set(7,5,-12);scene.add(fill)
   const camera=new T.OrthographicCamera(-5,5,4,-4,.1,230)
-  buildStadium(scene,dimensions)
+  const stadium=buildStadium(scene,dimensions)
   const cache=new Map()
   const views=new Map()
   const fieldShadows=shadows(players.length+1)
@@ -73,23 +76,49 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     const height=p.body==='tall'?1.07:p.body==='stocky'?.96:1
     art.root.scale.set(MODEL_SCALE*width,MODEL_SCALE*height,MODEL_SCALE*width)
     scene.add(art.root)
-    views.set(p.id,{art,rig:setupPose(art),phase:(p.id*.39)%1,id:'',progress:1,drawn:false,height,heading:p.heading})
+    views.set(p.id,{art,rig:setupPose(art),phase:(p.id*.39)%1,id:'',progress:1,drawn:false,baseScale:art.root.scale.clone(),heading:p.heading})
   }
   let rect={x:0,y:0,w:1,h:1}
   let w=41,h=33,cx=0,cz=0,baseDepth=0,positioned=false,cameraDirty=true
   let portrait=true
   let groundRows=null
-  let options=CAMERA_DEFAULTS
-  const controls=new URLSearchParams(location.search).get('camera')==='1'
-    ? mountCameraControls(gameCanvas, values=>{
-      options={...values}
-      fitFrustum()
-      cameraDirty=true
-    })
+  let options=VISUAL_DEFAULTS
+  let appearanceDirty=false
+  const controls=new URLSearchParams(location.search).get('editor')==='1'
+    ? mountVisualEditor(gameCanvas,applySettings)
     : null
   let disposed=false
   let shadowCount=0
   gameCanvas.before(layer)
+
+  function setKeyDirection(settings) {
+    const azimuth=T.MathUtils.degToRad(settings.keyAzimuth)
+    const elevation=T.MathUtils.degToRad(settings.keyElevation)
+    const radius=LAB_KEY_DISTANCE*Math.cos(elevation)
+    sun.position.set(Math.sin(azimuth)*radius,Math.sin(elevation)*LAB_KEY_DISTANCE,Math.cos(azimuth)*radius)
+  }
+
+  function applySettings(next) {
+    const previous=options
+    if(next===previous)return
+    options=next
+    if(next.elevation!==previous.elevation||next.zoom!==previous.zoom||next.framing!==previous.framing){
+      fitFrustum()
+      cameraDirty=true
+    }
+    if(next.playerScale!==previous.playerScale){
+      for(const {art,baseScale} of views.values())art.root.scale.copy(baseScale).multiplyScalar(next.playerScale/100)
+    }
+    ambient.intensity=next.ambientIntensity
+    sun.intensity=next.keyIntensity
+    if(next.keyAzimuth!==previous.keyAzimuth||next.keyElevation!==previous.keyElevation)setKeyDirection(next)
+    fieldShadows.material.opacity=next.shadowOpacity/100
+    fieldShadows.visible=next.shadowOpacity>0
+    if(next.grassSaturation!==previous.grassSaturation||next.grassLightness!==previous.grassLightness){
+      stadium.setTurfAppearance(next.grassSaturation/100,next.grassLightness/100)
+    }
+    appearanceDirty=true
+  }
 
   function fitFrustum() {
     // The old Reborn framing set the ground depth independently of the horizontal field span.
@@ -97,12 +126,13 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     const near=groundRows?.near??rect.y+rect.h*.90
     const verticalCentre=(far+near)/2-rect.y
     const zoom=options.zoom/100
-    const defaultPitch=Math.sin(CAMERA_DEFAULTS.elevation*Math.PI/180)
+    const defaultPitch=Math.sin(VISUAL_DEFAULTS.elevation*Math.PI/180)
     h=rect.h*dimensions.width*defaultPitch/Math.max(1,near-far)/zoom
     w=(portrait?41:62.4)/zoom
     const pitch=Math.sin(options.elevation*Math.PI/180)
     baseDepth=(rect.h/2-verticalCentre)*h/(rect.h*pitch)
-    camera.left=-w/2;camera.right=w/2;camera.top=h/2;camera.bottom=-h/2
+    const offset=h*options.framing/100
+    camera.left=-w/2;camera.right=w/2;camera.top=h/2+offset;camera.bottom=-h/2+offset
     camera.updateProjectionMatrix()
   }
 
@@ -110,6 +140,7 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     rect=view
     groundRows=rows
     portrait=layout.w<layout.h
+    if(controls)applySettings(controls.setOrientation(portrait?'portrait':'landscape'))
     fitFrustum()
     cameraDirty=true
     const game=gameCanvas.getBoundingClientRect()
@@ -127,7 +158,7 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     const elevation=options.elevation*Math.PI/180
     const cap=Math.max(0,bx+3.5-w/2)
     const targetX=clamp(x-bx,-cap,cap)
-    const centre=baseDepth+options.framing
+    const centre=baseDepth
     const safeDepth=(h/2-1.2)/Math.sin(elevation)
     const nearCorrection=Math.max(0,y-bz-centre-safeDepth)
     const targetZ=centre+nearCorrection
@@ -136,6 +167,7 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     cz+=(targetZ-cz)*blend
     positioned=true
     cameraDirty=false
+    appearanceDirty=false
     // Identical camera and target X: the field's length is the screen's horizontal axis.
     camera.position.set(cx,Math.sin(elevation)*96,cz+Math.cos(elevation)*96)
     camera.lookAt(cx,0,cz)
@@ -196,7 +228,8 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
       }
     }
     v.drawn=true
-    stampShadow(x-bx,y-bz,1.58,1.24)
+    const scale=options.playerScale/100
+    stampShadow(x-bx,y-bz,1.58*scale,1.24*scale)
   }
 
   function setBall(x,y,z,roll,hidden) {
@@ -234,5 +267,5 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
   function stats() {
     return {draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height}
   }
-  return {resize,cameraAt,cameraChanged:()=>cameraDirty,project,player,setBall,render,dispose,stats}
+  return {resize,cameraAt,needsFrame:()=>cameraDirty||appearanceDirty,playerScale:()=>options.playerScale/100,project,player,setBall,render,dispose,stats}
 }

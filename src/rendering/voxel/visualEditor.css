@@ -1,0 +1,44 @@
+[data-p90-visual-editor] {
+  position: fixed;
+  z-index: 5;
+  top: max(55px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: min(296px, calc(100vw - 24px));
+  border: 1px solid #7d94ad;
+  border-radius: 9px;
+  background: #14253af5;
+  color: #f3f6fc;
+  font: 13px/1.35 system-ui, sans-serif;
+  box-shadow: 0 6px 20px #10162550;
+}
+
+[data-p90-visual-editor]:not([open]) { width: max-content; }
+[data-p90-visual-editor] summary { cursor: pointer; }
+[data-p90-visual-editor] > summary { padding: 8px 11px; font-size: 14px; font-weight: 750; }
+[data-p90-visual-editor] :focus-visible { outline: 2px solid #ffd676; outline-offset: 2px; }
+.p90-editor-shell { padding: 0 10px 10px; max-height: calc(100dvh - 98px); overflow-y: auto; }
+.p90-editor-orientation { margin: 0 0 5px; color: #f1c777; font-weight: 700; }
+.p90-editor-shell > details { border-top: 1px solid #63778c; }
+.p90-editor-shell > details > summary { padding: 4px 0; font-weight: 700; }
+.p90-editor-rows { display: grid; gap: 3px; margin: 1px 0 5px; }
+.p90-editor-rows label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 2.7em minmax(80px, 36%);
+  gap: 5px;
+  font-size: 12px;
+  min-height: 19px;
+}
+.p90-editor-rows output { color: #f1c777; text-align: right; font-variant-numeric: tabular-nums; }
+.p90-editor-rows input { width: 100%; margin: 0; accent-color: #f1c777; }
+.p90-editor-actions { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 6px; }
+.p90-editor-actions button {
+  padding: 4px 7px;
+  border: 1px solid #93a9bd;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.p90-editor-actions button:last-child { background: #f1c777; color: #132338; border-color: #f1c777; font-weight: 700; }

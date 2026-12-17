@@ -122,7 +122,7 @@ export class VoxelMatchRenderer {
   }
 
   update(s: MatchState, alpha: number, now: number): void {
-    this.frame = this.dirty || this.surface.cameraChanged() || s.timeMs !== this.lastTime || alpha !== this.lastAlpha
+    this.frame = this.dirty || this.surface.needsFrame() || s.timeMs !== this.lastTime || alpha !== this.lastAlpha
     const dt = this.lastReal < 0 ? .016 : Math.min(.045, Math.max(0, (now - this.lastReal) / 1000))
     this.lastReal = now
     if (!this.frame) return
@@ -172,7 +172,7 @@ export class VoxelMatchRenderer {
     this.name.setVisible(false)
     this.icon.setVisible(false)
     if (show && actor) {
-      const q = this.anchor(actor, alpha, 3.03)
+      const q = this.anchor(actor, alpha, 3.03 * this.surface.playerScale())
       if (this.inside(q)) {
         this.g.fillStyle(this.markTint, .96).fillTriangle(q.x - 4.2, q.y - 4.5, q.x + 4.2, q.y - 4.5, q.x, q.y + 1.5)
         if (state.timeMs < this.nameUntil) {

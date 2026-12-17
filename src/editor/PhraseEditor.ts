@@ -13,7 +13,7 @@ import { webStore } from "../platform/Storage"
 import { PREVIEW_KEY } from "../training/preview"
 
 /**
- * Internal phrase editor (developer tool, only with ?editor=1; never linked from the game).
+ * Internal phrase editor (developer tool, only with ?editor=phrases; never linked from the game).
  * Timeline per difficulty and variation, BPM preview, eighth or sixteenth grid, taps, holds,
  * chords, gold notes and safe points; live validation (the same rules as the catalog) and the
  * football the chart compiles to; audio preview; drafts kept on the device; import / export in
