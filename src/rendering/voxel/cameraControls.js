@@ -1,4 +1,4 @@
-export const CAMERA_DEFAULTS = Object.freeze({ elevation: 25, zoom: 100, framing: -7 })
+export const CAMERA_DEFAULTS = Object.freeze({ elevation: 12, zoom: 100, framing: 0 })
 
 /** Only mounted for the temporary approval view (?camera=1). */
 export function mountCameraControls(canvas, update) {
@@ -11,7 +11,7 @@ export function mountCameraControls(canvas, update) {
   const form = document.createElement("div")
   form.style.cssText = "display:grid;gap:9px;padding:3px 11px 11px"
   const controls = [
-    ["elevation", "Elevação", 16, 36, "°"],
+    ["elevation", "Elevação", 7, 30, "°"],
     ["zoom", "Zoom", 75, 135, "%"],
     ["framing", "Enquadramento · profundidade", -18, 10, " m"],
   ]

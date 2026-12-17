@@ -30,7 +30,7 @@ export interface VoxelPlayer {
 }
 
 export function createFieldSurface(canvas: HTMLCanvasElement, field: typeof FIELD, players: VoxelPlayer[]): {
-  resize(layout: { w: number; h: number }, view: Rect, fade: number): void
+  resize(layout: { w: number; h: number }, view: Rect, fade: number, rows: { far: number; near: number } | null): void
   cameraAt(x: number, y: number, dt: number): void
   cameraChanged(): boolean
   project(x: number, y: number, z: number, out: Projected): Projected

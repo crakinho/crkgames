@@ -76,8 +76,9 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     views.set(p.id,{art,rig:setupPose(art),phase:(p.id*.39)%1,id:'',progress:1,drawn:false,height,heading:p.heading})
   }
   let rect={x:0,y:0,w:1,h:1}
-  let w=48,h=33,cx=0,cz=0,positioned=false,cameraDirty=true
+  let w=41,h=33,cx=0,cz=0,baseDepth=0,positioned=false,cameraDirty=true
   let portrait=true
+  let groundRows=null
   let options=CAMERA_DEFAULTS
   const controls=new URLSearchParams(location.search).get('camera')==='1'
     ? mountCameraControls(gameCanvas, values=>{
@@ -91,16 +92,23 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
   gameCanvas.before(layer)
 
   function fitFrustum() {
-    const aspect=rect.w/rect.h
-    const defaultWidth=portrait?48:76
-    h=Math.max(defaultWidth/aspect,33)*100/options.zoom
-    w=h*aspect
+    // The old Reborn framing set the ground depth independently of the horizontal field span.
+    const far=groundRows?.far??rect.y+rect.h*.23
+    const near=groundRows?.near??rect.y+rect.h*.90
+    const verticalCentre=(far+near)/2-rect.y
+    const zoom=options.zoom/100
+    const defaultPitch=Math.sin(CAMERA_DEFAULTS.elevation*Math.PI/180)
+    h=rect.h*dimensions.width*defaultPitch/Math.max(1,near-far)/zoom
+    w=(portrait?41:62.4)/zoom
+    const pitch=Math.sin(options.elevation*Math.PI/180)
+    baseDepth=(rect.h/2-verticalCentre)*h/(rect.h*pitch)
     camera.left=-w/2;camera.right=w/2;camera.top=h/2;camera.bottom=-h/2
     camera.updateProjectionMatrix()
   }
 
-  function resize(layout,view,fade) {
+  function resize(layout,view,fade,rows) {
     rect=view
+    groundRows=rows
     portrait=layout.w<layout.h
     fitFrustum()
     cameraDirty=true
@@ -117,12 +125,12 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
 
   function cameraAt(x,y,dt) {
     const elevation=options.elevation*Math.PI/180
-    const cap=Math.max(19,bx+9-w/2)
+    const cap=Math.max(0,bx+3.5-w/2)
     const targetX=clamp(x-bx,-cap,cap)
-    // Bias the framing toward the stands and keep the near touchline in play.
+    const centre=baseDepth+options.framing
     const safeDepth=(h/2-1.2)/Math.sin(elevation)
-    const nearCorrection=Math.max(0,y-bz-options.framing-safeDepth)
-    const targetZ=options.framing+nearCorrection
+    const nearCorrection=Math.max(0,y-bz-centre-safeDepth)
+    const targetZ=centre+nearCorrection
     const blend=positioned&&!cameraDirty?1-Math.exp(-dt*4.2):1
     cx+=(targetX-cx)*blend
     cz+=(targetZ-cz)*blend

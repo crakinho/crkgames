@@ -6,6 +6,7 @@ import type { HudLayout } from "../../ui/layout/HudLayout"
 import { FONT } from "../../ui/theme/Typography"
 import { BallFx } from "../BallFx"
 import type { Projected } from "../WorldProjection"
+import { SideProjection } from "../side/SideProjection"
 import { createFieldSurface, type VoxelPlayer } from "./fieldSurface.js"
 import { voxelClip, voxelFraction } from "./VoxelPose"
 
@@ -79,9 +80,10 @@ export class VoxelMatchRenderer {
   resize(layout: HudLayout): void {
     const { view, track, h } = layout
     const reverse = track.kind === "reverse"
-    const height = reverse ? Math.round(track.hitY + h * (layout.orientation === "portrait" ? .05 : .17)) : view.h
-    this.bounds = { ...view, h: height }
-    this.surface.resize(layout, this.bounds, reverse ? Math.round(h * .06) : 0)
+    const oldView = reverse ? new SideProjection(layout.w, h, track.hitY) : null
+    this.bounds = { ...view, h: oldView?.fieldBottom ?? view.h }
+    const groundRows = oldView ? { far: oldView.yFar, near: oldView.yNear } : null
+    this.surface.resize(layout, this.bounds, reverse ? Math.round(h * .06) : 0, groundRows)
     this.dirty = true
   }
 
