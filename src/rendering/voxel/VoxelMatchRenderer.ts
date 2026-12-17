@@ -120,7 +120,7 @@ export class VoxelMatchRenderer {
   }
 
   update(s: MatchState, alpha: number, now: number): void {
-    this.frame = this.dirty || s.timeMs !== this.lastTime || alpha !== this.lastAlpha
+    this.frame = this.dirty || this.surface.cameraChanged() || s.timeMs !== this.lastTime || alpha !== this.lastAlpha
     const dt = this.lastReal < 0 ? .016 : Math.min(.045, Math.max(0, (now - this.lastReal) / 1000))
     this.lastReal = now
     if (!this.frame) return

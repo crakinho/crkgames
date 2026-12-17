@@ -2,6 +2,7 @@ import * as T from 'three'
 import { athlete, ballMesh } from './athletes.js'
 import { gaitDistance, pose } from './motion.js'
 import { buildStadium } from './stadium.js'
+import { CAMERA_DEFAULTS, mountCameraControls } from './cameraControls.js'
 
 const MODEL_SCALE=.72
 const BALL_SCALE=.81
@@ -75,18 +76,34 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
     views.set(p.id,{art,rig:setupPose(art),phase:(p.id*.39)%1,id:'',progress:1,drawn:false,height,heading:p.heading})
   }
   let rect={x:0,y:0,w:1,h:1}
-  let w=51,h=38, cx=0,cz=0, positioned=false
+  let w=48,h=33,cx=0,cz=0,positioned=false,cameraDirty=true
+  let portrait=true
+  let options=CAMERA_DEFAULTS
+  const controls=new URLSearchParams(location.search).get('camera')==='1'
+    ? mountCameraControls(gameCanvas, values=>{
+      options={...values}
+      fitFrustum()
+      cameraDirty=true
+    })
+    : null
   let disposed=false
   let shadowCount=0
   gameCanvas.before(layer)
 
-  function resize(layout,view,fade) {
-    rect=view
-    w=layout.w<layout.h?51:78
-    h=Math.max(w*view.h/view.w,28.5)
-    w=h*view.w/view.h
+  function fitFrustum() {
+    const aspect=rect.w/rect.h
+    const defaultWidth=portrait?48:76
+    h=Math.max(defaultWidth/aspect,33)*100/options.zoom
+    w=h*aspect
     camera.left=-w/2;camera.right=w/2;camera.top=h/2;camera.bottom=-h/2
     camera.updateProjectionMatrix()
+  }
+
+  function resize(layout,view,fade) {
+    rect=view
+    portrait=layout.w<layout.h
+    fitFrustum()
+    cameraDirty=true
     const game=gameCanvas.getBoundingClientRect()
     const sx=game.width/layout.w,sy=game.height/layout.h
     const cssW=Math.max(1,view.w*sx),cssH=Math.max(1,view.h*sy)
@@ -99,17 +116,21 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
   }
 
   function cameraAt(x,y,dt) {
-    const cap=Math.max(0,bx+5-w/2)
+    const elevation=options.elevation*Math.PI/180
+    const cap=Math.max(19,bx+9-w/2)
     const targetX=clamp(x-bx,-cap,cap)
-    const depthLimit=Math.max(2,bz-(h/2-4)/.62)
-    const targetZ=clamp((y-bz)*.82,-depthLimit,depthLimit)
-    const blend=positioned?1-Math.exp(-dt*4.2):1
+    // Bias the framing toward the stands and keep the near touchline in play.
+    const safeDepth=(h/2-1.2)/Math.sin(elevation)
+    const nearCorrection=Math.max(0,y-bz-options.framing-safeDepth)
+    const targetZ=options.framing+nearCorrection
+    const blend=positioned&&!cameraDirty?1-Math.exp(-dt*4.2):1
     cx+=(targetX-cx)*blend
     cz+=(targetZ-cz)*blend
     positioned=true
-    // Fixed elevated side view. Only the target translates.
-    camera.position.set(cx+5,54,cz+68)
-    camera.lookAt(cx,0,cz-2)
+    cameraDirty=false
+    // Identical camera and target X: the field's length is the screen's horizontal axis.
+    camera.position.set(cx,Math.sin(elevation)*96,cz+Math.cos(elevation)*96)
+    camera.lookAt(cx,0,cz)
     camera.updateMatrixWorld()
     shadowCount=0
   }
@@ -187,6 +208,7 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
   function dispose() {
     if(disposed)return
     disposed=true
+    controls?.remove()
     layer.remove()
     const geometries=new Set(), materials=new Set()
     scene.traverse(o=>{
@@ -204,5 +226,5 @@ export function createFieldSurface(gameCanvas,dimensions,players) {
   function stats() {
     return {draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height}
   }
-  return {resize,cameraAt,project,player,setBall,render,dispose,stats}
+  return {resize,cameraAt,cameraChanged:()=>cameraDirty,project,player,setBall,render,dispose,stats}
 }
